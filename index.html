@@ -174,16 +174,25 @@
             <span class="bento-kicker" data-i18n="about.langLabel">LANGUAGES &amp; BACKGROUND</span>
             <div class="lang-rows">
               <div class="lang-row">
-                <span class="lang-name">Bahasa Indonesia</span>
-                <span class="lang-badge badge-blue" data-i18n="about.langId">Native</span>
+                <div class="lang-row-top">
+                  <span class="lang-name">Bahasa Indonesia</span>
+                  <span class="lang-badge badge-blue" data-i18n="about.langId">Native</span>
+                </div>
+                <div class="lang-bar"><span data-width="100%"></span></div>
               </div>
               <div class="lang-row">
-                <span class="lang-name">العربية (Arabic)</span>
-                <span class="lang-badge badge-dark" data-i18n="about.langAr">Fluent / Conversational</span>
+                <div class="lang-row-top">
+                  <span class="lang-name">العربية (Arabic)</span>
+                  <span class="lang-badge badge-dark" data-i18n="about.langAr">Fluent / Conversational</span>
+                </div>
+                <div class="lang-bar"><span data-width="88%"></span></div>
               </div>
               <div class="lang-row">
-                <span class="lang-name">English</span>
-                <span class="lang-badge badge-muted" data-i18n="about.langEn">Working Proficiency</span>
+                <div class="lang-row-top">
+                  <span class="lang-name">English</span>
+                  <span class="lang-badge badge-muted" data-i18n="about.langEn">Working Proficiency</span>
+                </div>
+                <div class="lang-bar"><span data-width="76%"></span></div>
               </div>
             </div>
             <p class="bento-note" data-i18n="about.tahfidzNote">
@@ -387,7 +396,8 @@
     <!-- DARK ROUNDED CONTACT BANNER (Signature Antigravity Scroll-Scale Block) -->
     <section id="contact" class="section contact-section">
       <div class="container">
-        <div class="dark-contact-banner reveal" id="darkContactBanner">
+        <div class="dark-contact-banner reveal-scale" id="darkContactBanner">
+          <canvas id="contactParticles" class="contact-particles" aria-hidden="true"></canvas>
           <div class="contact-banner-grid">
             <div class="contact-banner-left">
               <span class="mono-tag-light">// LET'S WORK TOGETHER</span>
@@ -445,7 +455,7 @@
   <!-- Monumental Antigravity-Style Footer -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-wordmark" aria-hidden="true">MAHENDRA</div>
+      <div class="footer-wordmark reveal" aria-hidden="true">MAHENDRA</div>
       <div class="footer-bottom">
         <span>&copy; 2026 Dimmas Ahsan Mahendra</span>
         <div class="footer-links">

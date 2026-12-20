@@ -308,7 +308,7 @@ window.addEventListener(
   { passive: true }
 );
 
-// Scroll Reveal
+// Scroll Reveal + Scroll-Scale Banner
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -320,7 +320,100 @@ const revealObserver = new IntersectionObserver(
   },
   { threshold: 0.12 }
 );
-document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+document.querySelectorAll(".reveal, .reveal-scale").forEach((el) => revealObserver.observe(el));
+
+// Staggered Cascade Across About, Expertise & Journey
+(function initStaggeredSections() {
+  const groups = document.querySelectorAll(".pillars-list, .skills-bento, .journey-list-wrap");
+  groups.forEach((group) => {
+    Array.from(group.children).forEach((child, idx) => {
+      child.classList.add("stagger-item");
+      child.style.transitionDelay = `${idx * 95}ms`;
+    });
+  });
+
+  const staggerObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          staggerObs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll(".stagger-item").forEach((el) => staggerObs.observe(el));
+})();
+
+// Animated Language Progress Bars in About Me
+(function initLangBars() {
+  const bars = document.querySelectorAll(".lang-bar span[data-width]");
+  const barObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.width = entry.target.dataset.width;
+          barObs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+  bars.forEach((b) => barObs.observe(b));
+})();
+
+// Floating Particle Dashes Inside Dark Contact Banner (Antigravity Style)
+(function initContactParticles() {
+  const canvas = document.getElementById("contactParticles");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W, H;
+
+  function resize() {
+    W = canvas.clientWidth || 900;
+    H = canvas.clientHeight || 420;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  const dots = Array.from({ length: 40 }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: (Math.random() - 0.5) * 0.35,
+    vy: -0.2 - Math.random() * 0.35,
+    len: 5 + Math.random() * 8,
+    color: Math.random() > 0.35 ? "#60a5fa" : "#fbbf24",
+    alpha: 0.18 + Math.random() * 0.35,
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    dots.forEach((d) => {
+      d.x += d.vx;
+      d.y += d.vy;
+      if (d.y < -10) {
+        d.y = H + 10;
+        d.x = Math.random() * W;
+      }
+      ctx.beginPath();
+      ctx.moveTo(d.x, d.y);
+      ctx.lineTo(d.x, d.y + d.len);
+      ctx.strokeStyle = d.color;
+      ctx.globalAlpha = d.alpha;
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = "round";
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
 
 // Animated Metric Counters
 const counters = document.querySelectorAll(".s-metric-val[data-count]");
