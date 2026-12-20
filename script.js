@@ -262,50 +262,52 @@ window.addEventListener("load", () => {
   }));
 
   function draw() {
-    ctx.clearRect(0, 0, W, H);
-    const cx = W / 2;
-    const cy = H * 0.45;
-    particles.forEach((p) => {
-      p.radius += p.speed;
-      if (p.radius > Math.max(W, H) * 0.68) {
-        p.radius = 65 + Math.random() * 60;
-        p.angle = Math.random() * Math.PI * 2;
-        p.ox = 0;
-        p.oy = 0;
-      }
+    if (!document.querySelector(".modal-backdrop.open")) {
+      ctx.clearRect(0, 0, W, H);
+      const cx = W / 2;
+      const cy = H * 0.45;
+      particles.forEach((p) => {
+        p.radius += p.speed;
+        if (p.radius > Math.max(W, H) * 0.68) {
+          p.radius = 65 + Math.random() * 60;
+          p.angle = Math.random() * Math.PI * 2;
+          p.ox = 0;
+          p.oy = 0;
+        }
 
-      const baseX = cx + Math.cos(p.angle) * p.radius;
-      const baseY = cy + Math.sin(p.angle) * p.radius * 0.68;
+        const baseX = cx + Math.cos(p.angle) * p.radius;
+        const baseY = cy + Math.sin(p.angle) * p.radius * 0.68;
 
-      // Antigravity cursor repulsion field
-      const dx = baseX + p.ox - mouse.x;
-      const dy = baseY + p.oy - mouse.y;
-      const dist = Math.hypot(dx, dy);
-      const influence = 140;
-      if (dist < influence && dist > 1) {
-        const force = ((influence - dist) / influence) * 18;
-        p.ox += (dx / dist) * force * 0.22;
-        p.oy += (dy / dist) * force * 0.22;
-      }
-      // Smooth spring back
-      p.ox *= 0.9;
-      p.oy *= 0.9;
+        // Antigravity cursor repulsion field
+        const dx = baseX + p.ox - mouse.x;
+        const dy = baseY + p.oy - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        const influence = 140;
+        if (dist < influence && dist > 1) {
+          const force = ((influence - dist) / influence) * 18;
+          p.ox += (dx / dist) * force * 0.22;
+          p.oy += (dy / dist) * force * 0.22;
+        }
+        // Smooth spring back
+        p.ox *= 0.9;
+        p.oy *= 0.9;
 
-      const x1 = baseX + p.ox;
-      const y1 = baseY + p.oy;
-      const x2 = x1 + Math.cos(p.angle) * p.len;
-      const y2 = y1 + Math.sin(p.angle) * p.len * 0.68;
+        const x1 = baseX + p.ox;
+        const y1 = baseY + p.oy;
+        const x2 = x1 + Math.cos(p.angle) * p.len;
+        const y2 = y1 + Math.sin(p.angle) * p.len * 0.68;
 
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.strokeStyle = p.color;
-      ctx.globalAlpha = dist < influence ? Math.min(0.95, p.alpha + 0.35) : p.alpha;
-      ctx.lineWidth = dist < influence ? 2.6 : 2;
-      ctx.lineCap = "round";
-      ctx.stroke();
-    });
-    ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.strokeStyle = p.color;
+        ctx.globalAlpha = dist < influence ? Math.min(0.95, p.alpha + 0.35) : p.alpha;
+        ctx.lineWidth = dist < influence ? 2.6 : 2;
+        ctx.lineCap = "round";
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+    }
     requestAnimationFrame(draw);
   }
   draw();
@@ -437,24 +439,26 @@ document.querySelectorAll(".reveal, .reveal-scale").forEach((el) => revealObserv
   }));
 
   function draw() {
-    ctx.clearRect(0, 0, W, H);
-    dots.forEach((d) => {
-      d.x += d.vx;
-      d.y += d.vy;
-      if (d.y < -10) {
-        d.y = H + 10;
-        d.x = Math.random() * W;
-      }
-      ctx.beginPath();
-      ctx.moveTo(d.x, d.y);
-      ctx.lineTo(d.x, d.y + d.len);
-      ctx.strokeStyle = d.color;
-      ctx.globalAlpha = d.alpha;
-      ctx.lineWidth = 1.6;
-      ctx.lineCap = "round";
-      ctx.stroke();
-    });
-    ctx.globalAlpha = 1;
+    if (!document.querySelector(".modal-backdrop.open")) {
+      ctx.clearRect(0, 0, W, H);
+      dots.forEach((d) => {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.y < -10) {
+          d.y = H + 10;
+          d.x = Math.random() * W;
+        }
+        ctx.beginPath();
+        ctx.moveTo(d.x, d.y);
+        ctx.lineTo(d.x, d.y + d.len);
+        ctx.strokeStyle = d.color;
+        ctx.globalAlpha = d.alpha;
+        ctx.lineWidth = 1.6;
+        ctx.lineCap = "round";
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+    }
     requestAnimationFrame(draw);
   }
   draw();
@@ -780,6 +784,14 @@ function openVentureModal(key) {
   const videoEl = ventureStage.querySelector("video");
   if (videoEl) {
     videoEl.muted = true;
+    videoEl.loop = true;
+    videoEl.playsInline = true;
+    videoEl.addEventListener("ended", () => {
+      videoEl.currentTime = 0;
+      const replay = videoEl.play();
+      if (replay && typeof replay.catch === "function") replay.catch(() => {});
+    });
+    videoEl.load();
     const p = videoEl.play();
     if (p && typeof p.catch === "function") p.catch(() => {});
   }
