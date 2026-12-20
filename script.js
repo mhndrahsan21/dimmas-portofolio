@@ -820,3 +820,27 @@ function initHero3D() {
 }
 
 window.addEventListener("load", initHero3D);
+
+// Smooth Typewriter Animation for Hero Name
+(function initNameTyping() {
+  const firstEl = document.getElementById("heroNameFirst");
+  const lastEl = document.getElementById("heroNameLast");
+  if (!firstEl || !lastEl) return;
+
+  const firstPart = "Dimmas Ahsan ";
+  const lastPart = "Mahendra";
+  let i = 0;
+
+  function step() {
+    if (i < firstPart.length) {
+      firstEl.textContent += firstPart[i];
+      i++;
+      setTimeout(step, 55);
+    } else if (i < firstPart.length + lastPart.length) {
+      lastEl.textContent += lastPart[i - firstPart.length];
+      i++;
+      setTimeout(step, 65);
+    }
+  }
+  setTimeout(step, 260);
+})();
