@@ -11,6 +11,14 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Minimalist Preloader Intro -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-logo">DAM<span class="accent-dot">.</span></div>
+      <div class="preloader-bar"><span></span></div>
+    </div>
+  </div>
+
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -30,6 +38,7 @@
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <span class="nav-pill-slider" id="navPillSlider" aria-hidden="true"></span>
         <a href="#home" class="nav-link active" data-section="home" data-i18n="nav.home">HOME</a>
         <a href="#about" class="nav-link" data-section="about" data-i18n="nav.about">ABOUT</a>
         <a href="#ventures" class="nav-link" data-section="ventures" data-i18n="nav.ventures">VENTURES</a>
@@ -220,19 +229,19 @@
             <!-- 4 Metrics -->
             <div class="metrics-grid">
               <div class="metric-card glow-card">
-                <div class="metric-value text-teal">3</div>
+                <div class="metric-value text-teal" data-count="3">0</div>
                 <div class="metric-label" data-i18n="about.m1">Business Units</div>
               </div>
               <div class="metric-card glow-card">
-                <div class="metric-value text-amber">1 Yr</div>
+                <div class="metric-value text-amber" data-count="1" data-suffix=" Yr">0 Yr</div>
                 <div class="metric-label" data-i18n="about.m2">Saudi Arabia Exp.</div>
               </div>
               <div class="metric-card glow-card">
-                <div class="metric-value text-teal">3</div>
+                <div class="metric-value text-teal" data-count="3">0</div>
                 <div class="metric-label" data-i18n="about.m3">Languages Spoken</div>
               </div>
               <div class="metric-card glow-card">
-                <div class="metric-value text-amber">Sem 6</div>
+                <div class="metric-value text-amber" data-count="6" data-prefix="Sem ">Sem 0</div>
                 <div class="metric-label" data-i18n="about.m4">Ready for Intern</div>
               </div>
             </div>

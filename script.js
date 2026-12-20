@@ -220,9 +220,18 @@ accCards.forEach((card) => {
   });
 });
 
-// Sticky Navbar Active Pill Tracking
+// Sticky Navbar Active Pill Tracking + Sliding Pill
 const sections = document.querySelectorAll("section[id]");
 const navLinks = document.querySelectorAll(".nav-link, .mobile-link");
+const navPillSlider = document.getElementById("navPillSlider");
+
+function moveNavPill() {
+  if (!navPillSlider) return;
+  const activeLink = document.querySelector(".nav-links .nav-link.active");
+  if (!activeLink) return;
+  navPillSlider.style.width = `${activeLink.offsetWidth}px`;
+  navPillSlider.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+}
 
 const sectionObserver = new IntersectionObserver(
   (entries) => {
@@ -232,6 +241,7 @@ const sectionObserver = new IntersectionObserver(
         navLinks.forEach((link) => {
           link.classList.toggle("active", link.dataset.section === id);
         });
+        moveNavPill();
       }
     });
   },
@@ -239,6 +249,8 @@ const sectionObserver = new IntersectionObserver(
 );
 
 sections.forEach((sec) => sectionObserver.observe(sec));
+window.addEventListener("load", moveNavPill);
+window.addEventListener("resize", moveNavPill);
 
 // Scroll Reveal Animation
 const revealObserver = new IntersectionObserver(
@@ -855,6 +867,85 @@ window.addEventListener("load", initHero3D);
 
   document.querySelectorAll(".stagger-item").forEach((el) => staggerObserver.observe(el));
 })();
+
+// 1. Minimalist Preloader Intro (~0.9s)
+window.addEventListener("load", () => {
+  const preloader = document.getElementById("preloader");
+  if (preloader) {
+    setTimeout(() => preloader.classList.add("done"), 820);
+  }
+});
+
+// 2. Animated Metric Counters in About Me
+(function initMetricCounters() {
+  const counters = document.querySelectorAll(".metric-value[data-count]");
+  if (!counters.length) return;
+
+  const counterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        const prefix = el.dataset.prefix || "";
+        const suffix = el.dataset.suffix || "";
+        const duration = 900;
+        const start = performance.now();
+
+        function tick(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = Math.round(eased * target);
+          el.textContent = `${prefix}${val}${suffix}`;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(el);
+      });
+    },
+    { threshold: 0.4 }
+  );
+
+  counters.forEach((c) => counterObserver.observe(c));
+})();
+
+// 3. Lightweight Smooth Momentum Scroll (Desktop Wheel Only)
+if (window.matchMedia("(pointer: fine)").matches) {
+  let targetScroll = window.scrollY;
+  let currentScroll = window.scrollY;
+  let scrolling = false;
+
+  window.addEventListener(
+    "wheel",
+    (e) => {
+      // Allow native scroll inside open modals
+      if (document.querySelector(".modal-backdrop.open")) return;
+      if (Math.abs(e.deltaY) < 4) return;
+      e.preventDefault();
+      if (!scrolling) {
+        currentScroll = window.scrollY;
+        targetScroll = window.scrollY;
+      }
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      targetScroll = Math.max(0, Math.min(maxScroll, targetScroll + e.deltaY * 0.9));
+      if (!scrolling) {
+        scrolling = true;
+        requestAnimationFrame(smoothStep);
+      }
+    },
+    { passive: false }
+  );
+
+  function smoothStep() {
+    currentScroll += (targetScroll - currentScroll) * 0.12;
+    window.scrollTo(0, currentScroll);
+    if (Math.abs(targetScroll - currentScroll) > 0.5) {
+      requestAnimationFrame(smoothStep);
+    } else {
+      scrolling = false;
+    }
+  }
+}
 
 // Smooth Typewriter Animation for Hero Name
 (function initNameTyping() {
