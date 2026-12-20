@@ -909,44 +909,6 @@ window.addEventListener("load", () => {
   counters.forEach((c) => counterObserver.observe(c));
 })();
 
-// 3. Lightweight Smooth Momentum Scroll (Desktop Wheel Only)
-if (window.matchMedia("(pointer: fine)").matches) {
-  let targetScroll = window.scrollY;
-  let currentScroll = window.scrollY;
-  let scrolling = false;
-
-  window.addEventListener(
-    "wheel",
-    (e) => {
-      // Allow native scroll inside open modals
-      if (document.querySelector(".modal-backdrop.open")) return;
-      if (Math.abs(e.deltaY) < 4) return;
-      e.preventDefault();
-      if (!scrolling) {
-        currentScroll = window.scrollY;
-        targetScroll = window.scrollY;
-      }
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      targetScroll = Math.max(0, Math.min(maxScroll, targetScroll + e.deltaY * 0.9));
-      if (!scrolling) {
-        scrolling = true;
-        requestAnimationFrame(smoothStep);
-      }
-    },
-    { passive: false }
-  );
-
-  function smoothStep() {
-    currentScroll += (targetScroll - currentScroll) * 0.12;
-    window.scrollTo(0, currentScroll);
-    if (Math.abs(targetScroll - currentScroll) > 0.5) {
-      requestAnimationFrame(smoothStep);
-    } else {
-      scrolling = false;
-    }
-  }
-}
-
 // Smooth Typewriter Animation for Hero Name
 (function initNameTyping() {
   const firstEl = document.getElementById("heroNameFirst");
