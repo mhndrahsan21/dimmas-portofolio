@@ -601,15 +601,66 @@ function closeVentureModal() {
   ventureModal.setAttribute("aria-hidden", "true");
 }
 
-document.querySelectorAll(".venture-card").forEach((card) => {
-  card.addEventListener("click", () => openVentureModal(card.dataset.venture));
-  card.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
+// Horizontal Expanding Accordion Gallery Interaction
+const accCards = document.querySelectorAll(".acc-card");
+function activateCard(targetCard) {
+  accCards.forEach((card) => card.classList.remove("active"));
+  targetCard.classList.add("active");
+}
+
+accCards.forEach((card) => {
+  card.addEventListener("mouseenter", () => {
+    if (window.innerWidth > 960) activateCard(card);
+  });
+  card.addEventListener("click", () => {
+    if (!card.classList.contains("active")) {
+      activateCard(card);
+    } else {
       openVentureModal(card.dataset.venture);
     }
   });
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      activateCard(card);
+    }
+  });
 });
+
+document.querySelectorAll(".btn-venture-play").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openVentureModal(btn.dataset.venture);
+  });
+});
+
+// Subtle 3D Tilt on Profile Photo & Magnetic Buttons (Desktop)
+if (window.matchMedia("(pointer: fine)").matches) {
+  const photoWrap = document.querySelector(".showcase-photo-wrap");
+  if (photoWrap) {
+    photoWrap.addEventListener("mousemove", (e) => {
+      const rect = photoWrap.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      photoWrap.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+    });
+    photoWrap.addEventListener("mouseleave", () => {
+      photoWrap.style.transform = "";
+    });
+  }
+
+  document.querySelectorAll(".btn-dark, .btn-white").forEach((btn) => {
+    btn.addEventListener("mousemove", (e) => {
+      const rect = btn.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
+      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.14;
+      btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+    });
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "";
+    });
+  });
+}
 
 document.getElementById("closeVentureBtn")?.addEventListener("click", closeVentureModal);
 document.getElementById("closeVentureBtnFooter")?.addEventListener("click", closeVentureModal);
