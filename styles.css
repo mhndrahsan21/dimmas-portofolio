@@ -121,6 +121,34 @@ body {
   pointer-events: none;
 }
 
+/* Subtle Trailing Cursor Ring (Desktop Only, Native Cursor Preserved) */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(26, 115, 232, 0.45);
+  background: rgba(26, 115, 232, 0.04);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background 0.22s ease, opacity 0.25s ease;
+}
+
+.cursor-ring.active {
+  opacity: 1;
+}
+
+.cursor-ring.hovering {
+  width: 42px;
+  height: 42px;
+  border-color: rgba(26, 115, 232, 0.8);
+  background: rgba(26, 115, 232, 0.1);
+}
+
 .container {
   width: 100%;
   max-width: 1180px;

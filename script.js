@@ -753,6 +753,41 @@ if (window.matchMedia("(pointer: fine)").matches) {
       btn.style.transform = "";
     });
   });
+
+  // Subtle Trailing Cursor Ring (Native Cursor Preserved)
+  const cursorRing = document.getElementById("cursorRing");
+  if (cursorRing) {
+    let mx = -100;
+    let my = -100;
+    let rx = -100;
+    let ry = -100;
+    let ringVisible = false;
+
+    window.addEventListener("mousemove", (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      if (!ringVisible) {
+        ringVisible = true;
+        cursorRing.classList.add("active");
+      }
+      const interactive = e.target.closest("a, button, .acc-card, input, textarea");
+      cursorRing.classList.toggle("hovering", Boolean(interactive));
+    });
+
+    document.addEventListener("mouseleave", () => {
+      ringVisible = false;
+      cursorRing.classList.remove("active");
+    });
+
+    function animateRing() {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      const half = cursorRing.classList.contains("hovering") ? 21 : 13;
+      cursorRing.style.transform = `translate3d(${rx - half}px, ${ry - half}px, 0)`;
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+  }
 }
 
 document.getElementById("closeVentureBtn")?.addEventListener("click", closeVentureModal);
