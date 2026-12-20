@@ -207,7 +207,7 @@ window.addEventListener("load", () => {
   setTimeout(step, 350);
 })();
 
-// Signature Antigravity Hero Radial Particle Dashes (Canvas)
+// Signature Antigravity Hero Interactive Particle Field (Reacts to Mouse!)
 (function initHeroParticles() {
   const canvas = document.getElementById("heroParticles");
   if (!canvas) return;
@@ -217,7 +217,7 @@ window.addEventListener("load", () => {
 
   function resize() {
     W = canvas.clientWidth || window.innerWidth;
-    H = canvas.clientHeight || 600;
+    H = canvas.clientHeight || 620;
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -225,15 +225,28 @@ window.addEventListener("load", () => {
   resize();
   window.addEventListener("resize", resize);
 
+  const mouse = { x: -999, y: -999 };
+  window.addEventListener("mousemove", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  });
+  document.addEventListener("mouseleave", () => {
+    mouse.x = -999;
+    mouse.y = -999;
+  });
+
   const colors = ["#1a73e8", "#4285f4", "#ea4335", "#fbbc05", "#34a853", "#8b5cf6"];
-  const count = window.innerWidth < 768 ? 42 : 78;
+  const count = window.innerWidth < 768 ? 48 : 96;
   const particles = Array.from({ length: count }, () => ({
     angle: Math.random() * Math.PI * 2,
-    radius: 90 + Math.random() * 440,
-    speed: 0.15 + Math.random() * 0.35,
+    radius: 80 + Math.random() * 460,
+    speed: 0.14 + Math.random() * 0.32,
     len: 7 + Math.random() * 11,
     color: colors[Math.floor(Math.random() * colors.length)],
     alpha: 0.25 + Math.random() * 0.45,
+    ox: 0,
+    oy: 0,
   }));
 
   function draw() {
@@ -242,21 +255,41 @@ window.addEventListener("load", () => {
     const cy = H * 0.45;
     particles.forEach((p) => {
       p.radius += p.speed;
-      if (p.radius > Math.max(W, H) * 0.65) {
-        p.radius = 70 + Math.random() * 60;
+      if (p.radius > Math.max(W, H) * 0.68) {
+        p.radius = 65 + Math.random() * 60;
         p.angle = Math.random() * Math.PI * 2;
+        p.ox = 0;
+        p.oy = 0;
       }
-      const x1 = cx + Math.cos(p.angle) * p.radius;
-      const y1 = cy + Math.sin(p.angle) * p.radius * 0.68;
-      const x2 = cx + Math.cos(p.angle) * (p.radius + p.len);
-      const y2 = cy + Math.sin(p.angle) * (p.radius + p.len) * 0.68;
+
+      const baseX = cx + Math.cos(p.angle) * p.radius;
+      const baseY = cy + Math.sin(p.angle) * p.radius * 0.68;
+
+      // Antigravity cursor repulsion field
+      const dx = baseX + p.ox - mouse.x;
+      const dy = baseY + p.oy - mouse.y;
+      const dist = Math.hypot(dx, dy);
+      const influence = 140;
+      if (dist < influence && dist > 1) {
+        const force = ((influence - dist) / influence) * 18;
+        p.ox += (dx / dist) * force * 0.22;
+        p.oy += (dy / dist) * force * 0.22;
+      }
+      // Smooth spring back
+      p.ox *= 0.9;
+      p.oy *= 0.9;
+
+      const x1 = baseX + p.ox;
+      const y1 = baseY + p.oy;
+      const x2 = x1 + Math.cos(p.angle) * p.len;
+      const y2 = y1 + Math.sin(p.angle) * p.len * 0.68;
 
       ctx.beginPath();
       ctx.moveTo(x1, y1);
       ctx.lineTo(x2, y2);
       ctx.strokeStyle = p.color;
-      ctx.globalAlpha = p.alpha;
-      ctx.lineWidth = 2;
+      ctx.globalAlpha = dist < influence ? Math.min(0.95, p.alpha + 0.35) : p.alpha;
+      ctx.lineWidth = dist < influence ? 2.6 : 2;
       ctx.lineCap = "round";
       ctx.stroke();
     });
@@ -753,41 +786,6 @@ if (window.matchMedia("(pointer: fine)").matches) {
       btn.style.transform = "";
     });
   });
-
-  // Subtle Trailing Cursor Ring (Native Cursor Preserved)
-  const cursorRing = document.getElementById("cursorRing");
-  if (cursorRing) {
-    let mx = -100;
-    let my = -100;
-    let rx = -100;
-    let ry = -100;
-    let ringVisible = false;
-
-    window.addEventListener("mousemove", (e) => {
-      mx = e.clientX;
-      my = e.clientY;
-      if (!ringVisible) {
-        ringVisible = true;
-        cursorRing.classList.add("active");
-      }
-      const interactive = e.target.closest("a, button, .acc-card, input, textarea");
-      cursorRing.classList.toggle("hovering", Boolean(interactive));
-    });
-
-    document.addEventListener("mouseleave", () => {
-      ringVisible = false;
-      cursorRing.classList.remove("active");
-    });
-
-    function animateRing() {
-      rx += (mx - rx) * 0.16;
-      ry += (my - ry) * 0.16;
-      const half = cursorRing.classList.contains("hovering") ? 21 : 13;
-      cursorRing.style.transform = `translate3d(${rx - half}px, ${ry - half}px, 0)`;
-      requestAnimationFrame(animateRing);
-    }
-    animateRing();
-  }
 }
 
 document.getElementById("closeVentureBtn")?.addEventListener("click", closeVentureModal);
