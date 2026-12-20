@@ -719,3 +719,104 @@ if (window.matchMedia("(pointer: fine)").matches) {
     });
   });
 }
+
+// Subtle Interactive 3D Ambient Scene (Three.js) in Hero
+function initHero3D() {
+  const canvas = document.getElementById("hero3dCanvas");
+  if (!canvas || typeof THREE === "undefined") return;
+
+  const isMobile = window.innerWidth < 768;
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isMobile });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.z = 7.5;
+
+  function resize() {
+    const w = canvas.clientWidth || window.innerWidth;
+    const h = canvas.clientHeight || window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  const group = new THREE.Group();
+  group.position.set(isMobile ? 0 : 1.9, 0.1, 0);
+  scene.add(group);
+
+  // Subtle Wireframe Geometric Core
+  const icoGeo = new THREE.IcosahedronGeometry(1.55, 1);
+  const icoMat = new THREE.MeshBasicMaterial({
+    color: 0x14b8a6,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.14,
+  });
+  const ico = new THREE.Mesh(icoGeo, icoMat);
+  group.add(ico);
+
+  // Intersecting Architectural Orbital Rings
+  const ring1 = new THREE.Mesh(
+    new THREE.TorusGeometry(2.35, 0.012, 16, 100),
+    new THREE.MeshBasicMaterial({ color: 0x2dd4bf, transparent: true, opacity: 0.28 })
+  );
+  ring1.rotation.x = Math.PI * 0.36;
+  ring1.rotation.y = Math.PI * 0.15;
+  group.add(ring1);
+
+  const ring2 = new THREE.Mesh(
+    new THREE.TorusGeometry(2.85, 0.01, 16, 100),
+    new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.22 })
+  );
+  ring2.rotation.x = -Math.PI * 0.28;
+  ring2.rotation.y = -Math.PI * 0.22;
+  group.add(ring2);
+
+  // Minimalist 3D Floating Dust Particles
+  const pCount = isMobile ? 35 : 65;
+  const positions = new Float32Array(pCount * 3);
+  for (let i = 0; i < pCount; i++) {
+    positions[i * 3] = (Math.random() - 0.5) * 9;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 6;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 5;
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  const pMat = new THREE.PointsMaterial({
+    color: 0x2dd4bf,
+    size: 0.038,
+    transparent: true,
+    opacity: 0.45,
+  });
+  const particles = new THREE.Points(pGeo, pMat);
+  scene.add(particles);
+
+  let mouseX = 0;
+  let mouseY = 0;
+  window.addEventListener("mousemove", (e) => {
+    mouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (window.scrollY > window.innerHeight * 1.4) return;
+
+    ico.rotation.y += 0.0022;
+    ico.rotation.x += 0.0011;
+    ring1.rotation.z += 0.0025;
+    ring2.rotation.z -= 0.0018;
+    particles.rotation.y += 0.0005;
+
+    group.rotation.y += (mouseX - group.rotation.y) * 0.04;
+    group.rotation.x += (mouseY - group.rotation.x) * 0.04;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+window.addEventListener("load", initHero3D);
