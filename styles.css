@@ -152,53 +152,39 @@ body {
 }
 
 .brand-logo {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 1.32rem;
+  font-size: 1.42rem;
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.04em;
   color: var(--ink-primary);
   text-decoration: none;
+  padding: 2px 0;
 }
 
-.brand-icon-wrap {
-  width: 30px;
-  height: 24px;
-  display: inline-flex;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.brand-svg {
+.brand-logo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
   width: 100%;
-  height: 100%;
-  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, #1a73e8, #8b5cf6, #f59e0b);
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.brand-m-path {
-  stroke-dasharray: 72;
-  stroke-dashoffset: 0;
-}
-
-.brand-logo:hover .brand-icon-wrap {
-  transform: translateY(-2px) scale(1.06);
-}
-
-.brand-logo:hover .brand-m-path {
-  animation: drawM 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes drawM {
-  0% { stroke-dashoffset: 72; }
-  100% { stroke-dashoffset: 0; }
+.brand-logo:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .brand-dot {
-  background: linear-gradient(135deg, #1a73e8, #8b5cf6, #f59e0b);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--blue);
 }
 
 .nav-links {
