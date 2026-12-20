@@ -36,6 +36,7 @@ const translations = {
     "ventures.subtitle":
       "Klik kartu mana saja untuk menonton cuplikan video HD dan membaca detail peran saya di setiap bidang.",
     "ventures.playPill": "Putar Video & Detail &rarr;",
+    "ventures.casePill": "Lihat Studi Kasus &rarr;",
     "v1.cat": "Otomotif",
     "v1.role": "Bisnis Keluarga • Marketing & Operasional",
     "v1.desc":
@@ -53,6 +54,10 @@ const translations = {
     "v4.role": "Hospitality & Kolaborasi Muthawwif",
     "v4.desc":
       "1 tahun penuh di Arab Saudi menangani jamaah umroh secara langsung, berkolaborasi dengan Muthawwif, dan berkomunikasi aktif dalam Bahasa Arab.",
+    "v5.cat": "UI/UX & ISAD",
+    "v5.role": "Studi Kasus Kuliah • Analisis Sistem & UI/UX",
+    "v5.desc":
+      "Perancangan sistem booking & antrean barbershop end-to-end: mulai dari riset pengguna, BPO & flowchart, ERD, hingga desain UI/UX (Booking, Queue, E-Ticket).",
     "skills.title": "Keahlian & perjalanan pengalaman.",
     "skills.lead":
       "Kombinasi kekuatan pemasaran langsung, operasional bisnis harian, dan pelayanan lapangan bertaraf internasional.",
@@ -116,6 +121,7 @@ const translations = {
     "ventures.subtitle":
       "Click any card to watch an HD showcase clip and explore my hands-on role in each industry.",
     "ventures.playPill": "Watch Video & Details &rarr;",
+    "ventures.casePill": "View Case Study &rarr;",
     "v1.cat": "Automotive",
     "v1.role": "Family Business • Marketing & Operations",
     "v1.desc":
@@ -133,6 +139,10 @@ const translations = {
     "v4.role": "Hospitality & Muthawwif Collaboration",
     "v4.desc":
       "One full year in Saudi Arabia serving Umrah pilgrims directly, collaborating with Muthawwifs, and communicating actively in Arabic.",
+    "v5.cat": "UI/UX & ISAD",
+    "v5.role": "Academic Case Study • System Analysis & UI/UX",
+    "v5.desc":
+      "End-to-end barbershop booking & queue management system design: user research, BPO & flowcharts, ERD, and interactive UI/UX screens (Booking, Queue, E-Ticket).",
     "skills.title": "Skills & experience journey.",
     "skills.lead":
       "Combining direct sales strength, daily business operations, and international on-site hospitality.",
@@ -511,10 +521,11 @@ cvModal?.addEventListener("click", (e) => {
 
 // Venture Detail Modal + 4 Real HD Videos
 const ventureVideos = {
-  auto: { src: "videos/auto.mp4", poster: "images/bg-auto.jpg", tag: "// AUTOMOTIVE • MAHENDRA AUTO HOUSE" },
-  kost: { src: "videos/kost.mp4", poster: "images/bg-kost.jpg", tag: "// RESIDENTIAL • KOST ENDANG SUPRAPTI" },
-  meat: { src: "videos/meat.mp4", poster: "images/bg-meat.jpg", tag: "// FRESH SUPPLY • RUMINI MEAT SUPPLY" },
-  umrah: { src: "videos/umrah.mp4", poster: "images/bg-umrah.jpg", tag: "// TAWAF • MASJIDIL HARAM, MAKKAH" },
+  auto: { type: "video", src: "videos/auto.mp4", poster: "images/bg-auto.jpg", tag: "// AUTOMOTIVE • MAHENDRA AUTO HOUSE" },
+  kost: { type: "video", src: "videos/kost.mp4", poster: "images/bg-kost.jpg", tag: "// RESIDENTIAL • KOST ENDANG SUPRAPTI" },
+  meat: { type: "video", src: "videos/meat.mp4", poster: "images/bg-meat.jpg", tag: "// FRESH SUPPLY • RUMINI MEAT SUPPLY" },
+  umrah: { type: "video", src: "videos/umrah.mp4", poster: "images/bg-umrah.jpg", tag: "// TAWAF • MASJIDIL HARAM, MAKKAH" },
+  trimme: { type: "image", src: "images/trimme-booking.png", src2: "images/trimme-queue.png", tag: "// UI/UX & SYSTEM ANALYSIS • TRIMME APP" },
 };
 
 const ventureDetails = {
@@ -678,6 +689,46 @@ const ventureDetails = {
       waText: "Hello Dimmas, I would love to hear more about your 1-year Umrah handling experience in Saudi Arabia.",
     },
   },
+  trimme: {
+    id: {
+      badge: "UI/UX & ISAD",
+      role: "Final Project • Sistem Informasi",
+      title: "TRIMME — Barbershop Booking & Queue System",
+      summary:
+        "Studi kasus perancangan sistem informasi dan UI/UX untuk aplikasi pemesanan & manajemen antrean barbershop. Dirancang secara menyeluruh dari riset pengguna, pemodelan proses bisnis, hingga antarmuka aplikasi.",
+      highlights: [
+        { val: "User Research", lbl: "Interview & Kuesioner" },
+        { val: "BPO & ERD", lbl: "Analisis Sistem" },
+        { val: "5+ Screens", lbl: "UI/UX Prototype" },
+      ],
+      listTitle: "Ruang Lingkup & Hasil Kerja",
+      bullets: [
+        "Melakukan riset pengguna melalui kuesioner dan wawancara untuk memetakan masalah antrean barbershop.",
+        "Menyusun Business Process Overview (BPO), Flowchart, Use Case, serta ERD & Normalisasi database.",
+        "Merancang alur antarmuka utama: Login OTP, Booking Jadwal, Barber Queue real-time, Digital E-Ticket, dan Rating & Feedback.",
+      ],
+      waText: "Halo Dimmas, saya tertarik dengan studi kasus UI/UX & System Analysis TRIMME App Anda.",
+    },
+    en: {
+      badge: "UI/UX & ISAD",
+      role: "Final Project • Information Systems",
+      title: "TRIMME — Barbershop Booking & Queue System",
+      summary:
+        "End-to-end Information Systems & UI/UX case study for a barbershop booking and queue management app—covering user research, business process modeling, database design, and interface prototyping.",
+      highlights: [
+        { val: "User Research", lbl: "Surveys & Interviews" },
+        { val: "BPO & ERD", lbl: "System Analysis" },
+        { val: "5+ Screens", lbl: "UI/UX Prototype" },
+      ],
+      listTitle: "Scope & Deliverables",
+      bullets: [
+        "Conducted user research via surveys and interviews to identify real barbershop queueing pain points.",
+        "Designed Business Process Overview (BPO), Flowcharts, Use Cases, and normalized ERD specifications.",
+        "Crafted core UI/UX flows: OTP Login, Appointment Booking, Live Barber Queue, Digital E-Ticket, and Rating & Feedback.",
+      ],
+      waText: "Hello Dimmas, I would like to discuss your TRIMME App UI/UX & System Analysis case study.",
+    },
+  },
 };
 
 const ventureModal = document.getElementById("ventureModal");
@@ -688,17 +739,29 @@ function openVentureModal(key) {
   const vid = ventureVideos[key];
   if (!data || !vid) return;
 
-  ventureStage.innerHTML = `
-    <div class="v-scene">
-      <video class="v-scene-video" autoplay loop muted playsinline preload="auto" poster="${vid.poster}">
-        <source src="${vid.src}" type="video/mp4" />
-      </video>
-      <div class="v-scene-vignette"></div>
-      <div class="v-scene-hud">
-        <span class="v-hud-tag">${vid.tag}</span>
+  if (vid.type === "image") {
+    ventureStage.innerHTML = `
+      <div class="v-scene" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:#0b0d12;">
+        <img src="${vid.src}" alt="${data.title} Booking" style="width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,0.12);" />
+        <img src="${vid.src2}" alt="${data.title} Queue" style="width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,0.12);" />
+        <div class="v-scene-hud" style="position:absolute;inset:0;pointer-events:none;">
+          <span class="v-hud-tag">${vid.tag}</span>
+        </div>
       </div>
-    </div>
-  `;
+    `;
+  } else {
+    ventureStage.innerHTML = `
+      <div class="v-scene">
+        <video class="v-scene-video" autoplay loop muted playsinline preload="auto" poster="${vid.poster}">
+          <source src="${vid.src}" type="video/mp4" />
+        </video>
+        <div class="v-scene-vignette"></div>
+        <div class="v-scene-hud">
+          <span class="v-hud-tag">${vid.tag}</span>
+        </div>
+      </div>
+    `;
+  }
 
   document.getElementById("ventureModalBadge").textContent = data.badge;
   document.getElementById("ventureModalRole").textContent = data.role;
