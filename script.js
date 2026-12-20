@@ -7,10 +7,10 @@ const translations = {
     "nav.expertise": "Expertise",
     "nav.contact": "Contact",
     "nav.resume": "View CV",
-    "hero.announcement": "Siap Magang Semester 6 • Marketing, Business & Hospitality",
+    "hero.announcement": "Mahasiswa Sistem Informasi Sem. 6 • UI/UX, Business Process & Marketing",
     "hero.greeting": "Halo, saya",
     "hero.bio":
-      "Mahasiswa semester 6 yang aktif membantu operasional & pemasaran di tiga lini bisnis keluarga (Otomotif, Properti, dan Suplai Daging), serta berpengalaman 1 tahun menangani jamaah umroh di Arab Saudi bersama Muthawwif.",
+      "Mahasiswa Sistem Informasi semester 6 dengan fokus pada UI/UX Design, Business Process, dan Marketing. Aktif membantu tiga lini bisnis keluarga serta berpengalaman 1 tahun menangani jamaah umroh di Arab Saudi.",
     "hero.ctaWa": "Hubungi WhatsApp",
     "hero.ctaProjects": "Eksplorasi Ventures",
     "showcase.heading": "Pengalaman bisnis nyata, komunikasi lintas budaya, dan eksekusi penjualan.",
@@ -56,6 +56,7 @@ const translations = {
     "skills.title": "Keahlian & perjalanan pengalaman.",
     "skills.lead":
       "Kombinasi kekuatan pemasaran langsung, operasional bisnis harian, dan pelayanan lapangan bertaraf internasional.",
+    "skills.s0Title": "UI/UX & Business Process",
     "skills.s1Title": "Marketing & Sales",
     "skills.s2Title": "Business Operations",
     "skills.s3Title": "Hospitality & Field Ops",
@@ -67,10 +68,10 @@ const translations = {
     "exp.t2": "Operasional & Marketing Bisnis Keluarga",
     "exp.d2":
       "Membantu pemasaran, komunikasi pelanggan, dan kelancaran operasional di MahendraAutoHouse (otomotif), Kost Endang Suprapti (properti), dan RUMINI Meat Supply (distribusi daging segar).",
-    "exp.p3": "Semester 6 • Siap Magang",
-    "exp.t3": "Mahasiswa Aktif & Tahfidz Al-Qur'an",
+    "exp.p3": "S1 Sistem Informasi • Semester 6",
+    "exp.t3": "Mahasiswa Sistem Informasi & Tahfidz Al-Qur'an",
     "exp.d3":
-      "Siap berkontribusi dalam program magang di bidang Marketing, Business Development, Operations, maupun Hospitality dengan etos kerja disiplin dan integritas tinggi.",
+      "Mempelajari UI/UX Design, Business Process Modeling, dan analisis sistem informasi untuk memecahkan masalah bisnis secara terstruktur. Siap magang di bidang UI/UX, Business Analyst, Marketing, maupun Operations.",
     "contact.heading": "Mari berdiskusi soal peluang magang atau kolaborasi bisnis.",
     "contact.sub": "Klik langsung WhatsApp atau Gmail di bawah ini untuk terhubung dengan saya secara instan.",
     "contact.nameLabel": "Nama Anda",
@@ -86,10 +87,10 @@ const translations = {
     "nav.expertise": "Expertise",
     "nav.contact": "Contact",
     "nav.resume": "View CV",
-    "hero.announcement": "Open for Semester 6 Internship • Marketing, Business & Hospitality",
+    "hero.announcement": "Information Systems Student (Sem. 6) • UI/UX, Business Process & Marketing",
     "hero.greeting": "Hello, I'm",
     "hero.bio":
-      "6th-semester student actively supporting operations & marketing across three family business units (Automotive, Property, and Meat Supply), plus 1 year of on-site Umrah pilgrim handling in Saudi Arabia with Muthawwifs.",
+      "6th-semester Information Systems student focused on UI/UX Design, Business Process, and Marketing. Actively supporting three family businesses alongside 1 year of on-site Umrah pilgrim handling in Saudi Arabia.",
     "hero.ctaWa": "Chat on WhatsApp",
     "hero.ctaProjects": "Explore Ventures",
     "showcase.heading": "Real-world business experience, cross-cultural communication, and sales execution.",
@@ -135,6 +136,7 @@ const translations = {
     "skills.title": "Skills & experience journey.",
     "skills.lead":
       "Combining direct sales strength, daily business operations, and international on-site hospitality.",
+    "skills.s0Title": "UI/UX & Business Process",
     "skills.s1Title": "Marketing & Sales",
     "skills.s2Title": "Business Operations",
     "skills.s3Title": "Hospitality & Field Ops",
@@ -146,10 +148,10 @@ const translations = {
     "exp.t2": "Family Business Operations & Marketing",
     "exp.d2":
       "Supporting marketing, customer communication, and daily operations across MahendraAutoHouse (automotive), Kost Endang Suprapti (property), and RUMINI Meat Supply.",
-    "exp.p3": "Semester 6 • Open for Intern",
-    "exp.t3": "Undergraduate Student & Tahfidz Al-Qur'an",
+    "exp.p3": "B.Sc. Information Systems • Sem. 6",
+    "exp.t3": "Information Systems Student & Tahfidz Al-Qur'an",
     "exp.d3":
-      "Ready to contribute to internship roles in Marketing, Business Development, Operations, or Hospitality with discipline and integrity.",
+      "Studying UI/UX Design, Business Process Modeling, and Information Systems analysis to solve real business problems. Ready for internships in UI/UX, Business Analysis, Marketing, or Operations.",
     "contact.heading": "Let's discuss internship opportunities or business collaborations.",
     "contact.sub": "Click WhatsApp or Gmail below to connect with me directly in one click.",
     "contact.nameLabel": "Your Name",
