@@ -948,7 +948,7 @@ body {
 
 .venture-stage {
   position: relative;
-  height: 235px;
+  height: 280px;
   background: #080b0c;
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
@@ -961,30 +961,24 @@ body {
   overflow: hidden;
 }
 
-.v-scene-bg {
-  position: absolute;
-  inset: -6%;
-  background-size: cover;
-  background-position: center;
-  animation: kenBurns 14s ease-in-out infinite alternate;
-  filter: brightness(0.45) contrast(1.08);
-}
-
-.v-scene-canvas {
+.v-scene-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 1;
-  pointer-events: none;
+  object-fit: cover;
+  filter: brightness(0.82) contrast(1.06);
+  display: block;
 }
 
 .v-scene-vignette {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
-    linear-gradient(to top, #12171a 0%, rgba(18, 23, 26, 0.45) 42%, rgba(10, 13, 14, 0.35) 100%),
-    radial-gradient(circle at center, transparent 40%, rgba(8, 11, 12, 0.72) 100%);
+    linear-gradient(to top, #12171a 0%, rgba(18, 23, 26, 0.32) 34%, rgba(10, 13, 14, 0.22) 100%),
+    radial-gradient(circle at center, transparent 48%, rgba(8, 11, 12, 0.58) 100%);
+  pointer-events: none;
 }
 
 /* Sleek Editorial Light Sweep */
