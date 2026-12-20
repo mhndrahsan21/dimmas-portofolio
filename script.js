@@ -353,16 +353,16 @@ if (cursorGlow && window.matchMedia("(pointer: fine)").matches) {
   animateGlow();
 }
 
-// Venture Detail Modal & Editorial Cinematic Scenes
+// Venture Detail Modal & Editorial Cinematic Canvas Scenes
 const ventureStages = {
   auto: `
     <div class="v-scene">
       <div class="v-scene-bg" style="background-image: url('images/bg-auto.jpg');"></div>
       <div class="v-scene-vignette"></div>
-      <div class="v-scene-sweep"></div>
+      <canvas class="v-scene-canvas" id="ventureCanvas"></canvas>
       <div class="v-scene-hud">
         <div class="v-hud-top">
-          <span class="v-hud-tag">// AUTOMOTIVE SHOWROOM</span>
+          <span class="v-hud-tag">// AUTOMOTIVE &bull; AERODYNAMIC MOTION</span>
         </div>
         <div class="v-hud-bottom">
           <span class="v-hud-caption">UNIT CURATION &bull; DIRECT SALES &bull; CLIENT TRUST</span>
@@ -377,11 +377,11 @@ const ventureStages = {
     <div class="v-scene">
       <div class="v-scene-bg" style="background-image: url('images/bg-kost.jpg');"></div>
       <div class="v-scene-vignette"></div>
-      <div class="v-scene-sweep"></div>
+      <canvas class="v-scene-canvas" id="ventureCanvas"></canvas>
       <div class="v-kost-frame" aria-hidden="true"></div>
       <div class="v-scene-hud">
         <div class="v-hud-top">
-          <span class="v-hud-tag">// RESIDENTIAL PROPERTY</span>
+          <span class="v-hud-tag">// RESIDENTIAL &bull; LIVING SPACE</span>
         </div>
         <div class="v-hud-bottom">
           <span class="v-hud-caption">COMFORTABLE LIVING &bull; TENANT CARE &bull; OCCUPANCY</span>
@@ -393,7 +393,7 @@ const ventureStages = {
     <div class="v-scene">
       <div class="v-scene-bg" style="background-image: url('images/bg-meat.jpg');"></div>
       <div class="v-scene-vignette"></div>
-      <div class="v-scene-sweep"></div>
+      <canvas class="v-scene-canvas" id="ventureCanvas"></canvas>
       <div class="v-scene-hud">
         <div class="v-hud-top">
           <span class="v-hud-tag">// FRESH MEAT DISTRIBUTION</span>
@@ -409,12 +409,10 @@ const ventureStages = {
     <div class="v-scene">
       <div class="v-scene-bg" style="background-image: url('images/bg-umrah.jpg');"></div>
       <div class="v-scene-vignette"></div>
-      <div class="v-bokeh v-bokeh-1" aria-hidden="true"></div>
-      <div class="v-bokeh v-bokeh-2" aria-hidden="true"></div>
-      <div class="v-bokeh v-bokeh-3" aria-hidden="true"></div>
+      <canvas class="v-scene-canvas" id="ventureCanvas"></canvas>
       <div class="v-scene-hud">
         <div class="v-hud-top">
-          <span class="v-hud-tag">// 21.4225° N, 39.8262° E &bull; MAKKAH</span>
+          <span class="v-hud-tag">// TAWAF &bull; 21.4225° N, 39.8262° E</span>
         </div>
         <div class="v-hud-bottom">
           <span class="v-hud-caption">1 YEAR ON-SITE &bull; MUTHAWWIF COLLABORATION</span>
@@ -424,6 +422,295 @@ const ventureStages = {
     </div>
   `,
 };
+
+let ventureAnimFrame = null;
+
+function stopVentureAnimation() {
+  if (ventureAnimFrame) {
+    cancelAnimationFrame(ventureAnimFrame);
+    ventureAnimFrame = null;
+  }
+}
+
+function startVentureAnimation(key) {
+  stopVentureAnimation();
+  const canvas = document.getElementById("ventureCanvas");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.getBoundingClientRect();
+  const W = rect.width || 640;
+  const H = rect.height || 235;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  let t = 0;
+
+  if (key === "umrah") {
+    // Elegant aerial Tawaf: luminous pilgrim dots orbiting Ka'bah counter-clockwise
+    const cx = W * 0.5;
+    const cy = H * 0.52;
+    const pilgrims = [];
+    const ringCount = 6;
+    for (let r = 0; r < ringCount; r++) {
+      const radius = 34 + r * 14;
+      const count = 20 + r * 10;
+      for (let i = 0; i < count; i++) {
+        pilgrims.push({
+          angle: (Math.PI * 2 * i) / count + Math.random() * 0.15,
+          radius: radius + (Math.random() - 0.5) * 5,
+          speed: (0.0045 + Math.random() * 0.0022) * (1 - r * 0.08),
+          size: 1.1 + Math.random() * 1.1,
+          gold: Math.random() > 0.72,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+
+    function drawUmrah() {
+      ctx.clearRect(0, 0, W, H);
+      t += 0.016;
+
+      // Subtle Mataf circular floor rings
+      for (let r = 0; r < 4; r++) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, 38 + r * 24, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // Hijr Ismail (Hatim) subtle golden arc
+      ctx.beginPath();
+      ctx.arc(cx, cy - 16, 15, Math.PI * 1.12, Math.PI * 1.88);
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Pilgrims orbiting counter-clockwise (Tawaf direction)
+      pilgrims.forEach((p) => {
+        p.angle -= p.speed;
+        const x = cx + Math.cos(p.angle) * p.radius * 1.15;
+        const y = cy + Math.sin(p.angle) * p.radius * 0.78;
+        const alpha = 0.45 + 0.45 * Math.sin(t * 2 + p.phase);
+        ctx.beginPath();
+        ctx.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.gold
+          ? `rgba(251, 191, 36, ${alpha})`
+          : `rgba(255, 255, 255, ${alpha})`;
+        ctx.fill();
+      });
+
+      // Sacred Ka'bah center monument (minimal top-down architectural)
+      const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, 34);
+      glow.addColorStop(0, "rgba(251, 191, 36, 0.35)");
+      glow.addColorStop(1, "rgba(251, 191, 36, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = "#090b0c";
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 1.8;
+      ctx.fillRect(-13, -13, 26, 26);
+      ctx.strokeRect(-13, -13, 26, 26);
+      // Inner Kiswah golden band accent
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
+      ctx.lineWidth = 0.8;
+      ctx.strokeRect(-9, -9, 18, 18);
+      ctx.restore();
+
+      ventureAnimFrame = requestAnimationFrame(drawUmrah);
+    }
+    drawUmrah();
+  } else if (key === "auto") {
+    // Sleek Automotive Wind-Tunnel & Night Headlight Ribbons
+    const streams = Array.from({ length: 14 }, (_, i) => ({
+      y: H * (0.2 + (i / 14) * 0.65),
+      amp: 10 + (i % 4) * 7,
+      speed: 1.8 + (i % 5) * 0.55,
+      offset: Math.random() * W,
+      len: 90 + Math.random() * 140,
+      amber: i % 4 === 0,
+    }));
+
+    function drawAuto() {
+      ctx.clearRect(0, 0, W, H);
+      t += 0.025;
+
+      // Subtle aerodynamic airflow curves
+      streams.forEach((s) => {
+        s.offset -= s.speed * 2.2;
+        if (s.offset < -s.len) s.offset = W + 40;
+
+        const grad = ctx.createLinearGradient(s.offset, s.y, s.offset + s.len, s.y);
+        const col = s.amber ? "245, 158, 11" : "45, 212, 191";
+        grad.addColorStop(0, `rgba(${col}, 0)`);
+        grad.addColorStop(0.5, `rgba(${col}, 0.55)`);
+        grad.addColorStop(1, `rgba(${col}, 0)`);
+
+        ctx.beginPath();
+        for (let x = 0; x <= s.len; x += 8) {
+          const px = s.offset + x;
+          const norm = (px - W * 0.5) / (W * 0.35);
+          const lift = Math.exp(-norm * norm * 2.2) * -s.amp;
+          const py = s.y + lift + Math.sin(t + px * 0.015) * 1.5;
+          if (x === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = s.amber ? 1.8 : 1.3;
+        ctx.stroke();
+      });
+
+      // Subtle precision RPM arc at right
+      const rx = W - 66;
+      const ry = H * 0.44;
+      const sweep = Math.PI * (0.75 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.1)));
+      ctx.beginPath();
+      ctx.arc(rx, ry, 26, Math.PI * 0.75, Math.PI * 2.25);
+      ctx.strokeStyle = "rgba(255,255,255,0.1)";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(rx, ry, 26, Math.PI * 0.75, sweep);
+      ctx.strokeStyle = "#2dd4bf";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ventureAnimFrame = requestAnimationFrame(drawAuto);
+    }
+    drawAuto();
+  } else if (key === "kost") {
+    // Architectural Living Grid: blueprint lines + warm glowing room nodes
+    const rooms = [
+      { x: W * 0.24, y: H * 0.38, w: 68, h: 42, phase: 0 },
+      { x: W * 0.39, y: H * 0.38, w: 68, h: 42, phase: 1.4 },
+      { x: W * 0.54, y: H * 0.38, w: 68, h: 42, phase: 2.8 },
+      { x: W * 0.69, y: H * 0.38, w: 68, h: 42, phase: 4.1 },
+      { x: W * 0.24, y: H * 0.62, w: 68, h: 42, phase: 2.1 },
+      { x: W * 0.39, y: H * 0.62, w: 68, h: 42, phase: 0.7 },
+      { x: W * 0.54, y: H * 0.62, w: 68, h: 42, phase: 3.5 },
+      { x: W * 0.69, y: H * 0.62, w: 68, h: 42, phase: 5.0 },
+    ];
+
+    function drawKost() {
+      ctx.clearRect(0, 0, W, H);
+      t += 0.02;
+
+      // Architectural corridor center line
+      ctx.beginPath();
+      ctx.moveTo(W * 0.16, H * 0.5);
+      ctx.lineTo(W * 0.84, H * 0.5);
+      ctx.strokeStyle = "rgba(45, 212, 191, 0.22)";
+      ctx.setLineDash([4, 6]);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      rooms.forEach((rm) => {
+        const warmth = 0.18 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.2 + rm.phase));
+        const rx = rm.x - rm.w / 2;
+        const ry = rm.y - rm.h / 2;
+
+        // Soft warm ambient glow per occupied room
+        const g = ctx.createRadialGradient(rm.x, rm.y, 4, rm.x, rm.y, 44);
+        g.addColorStop(0, `rgba(245, 158, 11, ${warmth * 0.38})`);
+        g.addColorStop(1, "rgba(245, 158, 11, 0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(rx - 14, ry - 14, rm.w + 28, rm.h + 28);
+
+        // Minimal blueprint room outline
+        ctx.strokeStyle = `rgba(245, 158, 11, ${0.22 + warmth * 0.5})`;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(rx, ry, rm.w, rm.h);
+
+        // Warm indicator dot inside room
+        ctx.beginPath();
+        ctx.arc(rm.x, rm.y, 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(251, 191, 36, ${0.4 + warmth * 0.6})`;
+        ctx.fill();
+      });
+
+      ventureAnimFrame = requestAnimationFrame(drawKost);
+    }
+    drawKost();
+  } else if (key === "meat") {
+    // Fresh Supply Distribution Network: central hub sending glowing order pulses to buyers
+    const hub = { x: W * 0.5, y: H * 0.52 };
+    const buyers = [
+      { x: W * 0.18, y: H * 0.34 },
+      { x: W * 0.22, y: H * 0.72 },
+      { x: W * 0.82, y: H * 0.34 },
+      { x: W * 0.78, y: H * 0.72 },
+      { x: W * 0.36, y: H * 0.28 },
+      { x: W * 0.66, y: H * 0.28 },
+    ];
+    const pulses = buyers.map((b, i) => ({
+      target: b,
+      progress: i / buyers.length,
+      speed: 0.0065 + (i % 3) * 0.0015,
+    }));
+
+    function drawMeat() {
+      ctx.clearRect(0, 0, W, H);
+      t += 0.025;
+
+      // Curved supply routes & moving order pulses
+      pulses.forEach((p) => {
+        p.progress = (p.progress + p.speed) % 1;
+        const midX = (hub.x + p.target.x) / 2;
+        const midY = (hub.y + p.target.y) / 2 - 22;
+
+        ctx.beginPath();
+        ctx.moveTo(hub.x, hub.y);
+        ctx.quadraticCurveTo(midX, midY, p.target.x, p.target.y);
+        ctx.strokeStyle = "rgba(245, 158, 11, 0.2)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Point along quadratic bezier
+        const u = p.progress;
+        const px = (1 - u) * (1 - u) * hub.x + 2 * (1 - u) * u * midX + u * u * p.target.x;
+        const py = (1 - u) * (1 - u) * hub.y + 2 * (1 - u) * u * midY + u * u * p.target.y;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 3, 0, Math.PI * 2);
+        ctx.fillStyle = "#2dd4bf";
+        ctx.fill();
+
+        // Buyer node
+        ctx.beginPath();
+        ctx.arc(p.target.x, p.target.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(251, 191, 36, 0.75)";
+        ctx.fill();
+      });
+
+      // Central RUMINI Supply Hub with pulsing ring
+      const ringR = 14 + (t * 14) % 24;
+      const ringAlpha = Math.max(0, 0.55 - (ringR - 14) / 42);
+      ctx.beginPath();
+      ctx.arc(hub.x, hub.y, ringR, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(245, 158, 11, ${ringAlpha})`;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(hub.x, hub.y, 8, 0, Math.PI * 2);
+      ctx.fillStyle = "#f59e0b";
+      ctx.fill();
+
+      ventureAnimFrame = requestAnimationFrame(drawMeat);
+    }
+    drawMeat();
+  }
+}
 
 const ventureDetails = {
   auto: {
@@ -620,9 +907,11 @@ function openVentureModal(key) {
 
   ventureModal.classList.add("open");
   ventureModal.setAttribute("aria-hidden", "false");
+  requestAnimationFrame(() => startVentureAnimation(key));
 }
 
 function closeVentureModal() {
+  stopVentureAnimation();
   ventureModal.classList.remove("open");
   ventureModal.setAttribute("aria-hidden", "true");
 }
