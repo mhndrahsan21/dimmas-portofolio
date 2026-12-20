@@ -803,16 +803,23 @@ function initHero3D() {
 
   function animate() {
     requestAnimationFrame(animate);
-    if (window.scrollY > window.innerHeight * 1.4) return;
 
+    const scrollRatio = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+    // Continuous smooth 3D rotation + scroll-reactive positioning across all sections
     ico.rotation.y += 0.0022;
     ico.rotation.x += 0.0011;
     ring1.rotation.z += 0.0025;
     ring2.rotation.z -= 0.0018;
     particles.rotation.y += 0.0005;
 
-    group.rotation.y += (mouseX - group.rotation.y) * 0.04;
-    group.rotation.x += (mouseY - group.rotation.x) * 0.04;
+    const targetPosX = isMobile ? 0 : Math.cos(scrollRatio * Math.PI * 2) * 2.0;
+    const targetPosY = 0.2 - scrollRatio * 0.6;
+    group.position.x += (targetPosX - group.position.x) * 0.03;
+    group.position.y += (targetPosY - group.position.y) * 0.03;
+
+    group.rotation.y += (mouseX + scrollRatio * 1.4 - group.rotation.y) * 0.04;
+    group.rotation.x += (mouseY + scrollRatio * 0.6 - group.rotation.x) * 0.04;
 
     renderer.render(scene, camera);
   }
@@ -820,6 +827,34 @@ function initHero3D() {
 }
 
 window.addEventListener("load", initHero3D);
+
+// Staggered Cascade Reveal for Cards Across All Sections
+(function initStaggerReveal() {
+  const groups = document.querySelectorAll(
+    ".pillars-grid, .metrics-grid, .skills-grid, .journey-stack, .contact-cards"
+  );
+  groups.forEach((group) => {
+    const items = group.children;
+    Array.from(items).forEach((item, idx) => {
+      item.classList.add("stagger-item");
+      item.style.transitionDelay = `${idx * 90}ms`;
+    });
+  });
+
+  const staggerObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          staggerObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll(".stagger-item").forEach((el) => staggerObserver.observe(el));
+})();
 
 // Smooth Typewriter Animation for Hero Name
 (function initNameTyping() {
