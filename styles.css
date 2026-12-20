@@ -1567,7 +1567,7 @@ body {
   transition-delay: 0.12s;
 }
 
-/* Responsive */
+/* Responsive — Tablet & Mobile */
 @media (max-width: 960px) {
   .nav-links,
   .nav-actions .btn-resume {
@@ -1582,6 +1582,7 @@ body {
   .about-grid,
   .contact-grid {
     grid-template-columns: 1fr;
+    gap: 32px;
   }
 
   .hero-visual {
@@ -1600,22 +1601,208 @@ body {
   .accordion-gallery {
     flex-direction: column;
     height: auto;
+    gap: 12px;
   }
 
   .acc-card {
-    min-height: 76px;
+    min-height: 74px;
     flex: none;
   }
 
   .acc-card.active {
-    min-height: 310px;
+    min-height: 340px;
     flex: none;
   }
 
   .acc-vertical-label {
-    transform: translate(-50%, -50%) rotate(0deg);
-    left: 24px;
-    top: 38px;
-    transform: translateY(-50%);
+    left: 22px;
+    top: 37px;
+    transform: translateY(-50%) rotate(0deg);
+    font-size: 0.95rem;
+  }
+}
+
+/* Mobile-First Polish (Phones <= 640px) */
+@media (max-width: 640px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .nav-inner {
+    height: 64px;
+  }
+
+  .brand-logo {
+    font-size: 1.3rem;
+  }
+
+  .hero-section {
+    min-height: auto;
+    padding: 28px 0 36px;
+  }
+
+  .watermark-text {
+    font-size: 3.4rem;
+    top: -16px;
+  }
+
+  .portrait-card {
+    max-width: 320px;
+    padding: 14px;
+  }
+
+  .portrait-avatar {
+    height: 310px;
+  }
+
+  .hero-badges {
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .pill-badge {
+    font-size: 0.68rem;
+    padding: 4px 10px;
+  }
+
+  .hero-title {
+    font-size: 2.15rem;
+  }
+
+  .hero-role {
+    font-size: 0.78rem;
+    margin-bottom: 14px;
+  }
+
+  .hero-bio {
+    font-size: 0.93rem;
+    margin-bottom: 22px;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero-cta .btn,
+  .form-actions .btn,
+  .modal-footer .btn {
+    width: 100%;
+    padding: 13px 20px;
+  }
+
+  .scroll-indicator {
+    display: none;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .section-header {
+    margin-bottom: 26px;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .quote-card,
+  .languages-card,
+  .skill-card,
+  .journey-card,
+  .contact-form {
+    padding: 20px;
+  }
+
+  .acc-content {
+    padding: 20px;
+  }
+
+  .acc-title {
+    font-size: 1.35rem;
+  }
+
+  .acc-desc {
+    font-size: 0.88rem;
+    margin-bottom: 14px;
+  }
+
+  .btn-venture-detail {
+    width: 100%;
+    justify-content: center;
+    padding: 11px 16px;
+  }
+
+  .contact-heading {
+    font-size: 1.35rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 16px;
+  }
+
+  /* Mobile Modal Sheet */
+  .modal-backdrop {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .modal-box {
+    max-height: 90vh;
+    border-radius: 18px;
+  }
+
+  .venture-stage {
+    height: 200px;
+  }
+
+  .v-scene-hud {
+    padding: 14px 16px;
+  }
+
+  .v-hud-tag {
+    font-size: 0.62rem;
+    padding: 4px 9px;
+  }
+
+  .v-hud-caption {
+    font-size: 0.64rem;
+  }
+
+  .venture-modal-content {
+    padding: 20px 18px 22px;
+  }
+
+  .venture-modal-title {
+    font-size: 1.35rem;
+  }
+
+  .venture-highlights {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .v-highlight-card {
+    padding: 10px 6px;
+  }
+
+  .v-highlight-val {
+    font-size: 0.88rem;
+  }
+
+  .v-highlight-lbl {
+    font-size: 0.65rem;
+  }
+
+  .modal-footer {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
   }
 }
