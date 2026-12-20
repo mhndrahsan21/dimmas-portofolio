@@ -525,7 +525,7 @@ const ventureVideos = {
   kost: { type: "video", src: "videos/kost.mp4", poster: "images/bg-kost.jpg", tag: "// RESIDENTIAL • KOST ENDANG SUPRAPTI" },
   meat: { type: "video", src: "videos/meat.mp4", poster: "images/bg-meat.jpg", tag: "// FRESH SUPPLY • RUMINI MEAT SUPPLY" },
   umrah: { type: "video", src: "videos/umrah.mp4", poster: "images/bg-umrah.jpg", tag: "// TAWAF • MASJIDIL HARAM, MAKKAH" },
-  trimme: { type: "image", src: "images/trimme-booking.png", src2: "images/trimme-queue.png", tag: "// UI/UX & SYSTEM ANALYSIS • TRIMME APP" },
+  trimme: { type: "video", src: "videos/trimme.mp4", poster: "images/bg-trimme.jpg", tag: "// UI/UX & SYSTEM ANALYSIS • TRIMME APP" },
 };
 
 const ventureDetails = {
