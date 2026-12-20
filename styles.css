@@ -64,6 +64,20 @@ body {
   position: relative;
 }
 
+/* Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal-light), var(--amber));
+  box-shadow: 0 0 12px var(--teal-glow);
+  z-index: 300;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
 /* Ambient Background — Creative, Refined & Subtle */
 .bg-grid {
   position: fixed;
@@ -322,18 +336,111 @@ body {
   width: 100%;
 }
 
-/* Glow Card Base (Amber Hover Border like reference) */
+/* Glow Card Base — Interactive Cursor Spotlight + Amber Hover Border */
 .glow-card {
+  position: relative;
   background: rgba(18, 23, 26, 0.78);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+  overflow: hidden;
+}
+
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(245, 158, 11, 0.11),
+    rgba(20, 184, 166, 0.05) 45%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glow-card:hover::before {
+  opacity: 1;
 }
 
 .glow-card:hover {
   border-color: rgba(245, 158, 11, 0.65);
   box-shadow: 0 0 28px rgba(245, 158, 11, 0.14), inset 0 0 16px rgba(245, 158, 11, 0.04);
   transform: translateY(-2px);
+}
+
+/* Editorial Marquee Strip */
+.marquee-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.015);
+  padding: 15px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  width: max-content;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.m-dot {
+  color: var(--teal-light);
+  opacity: 0.6;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Portrait 3D Tilt */
+.portrait-card {
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* Button Sheen */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary:hover::after {
+  left: 140%;
 }
 
 /* Badges & Chips */

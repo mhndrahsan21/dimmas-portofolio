@@ -662,3 +662,60 @@ document.addEventListener("keydown", (e) => {
     closeModal();
   }
 });
+
+// Top Scroll Progress Bar & Subtle Watermark Parallax
+const scrollProgress = document.getElementById("scrollProgress");
+const watermarkText = document.querySelector(".watermark-text");
+
+window.addEventListener(
+  "scroll",
+  () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (scrollProgress && docHeight > 0) {
+      scrollProgress.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+    }
+    if (watermarkText && scrollTop < 800) {
+      watermarkText.style.transform = `translateY(${scrollTop * 0.14}px)`;
+    }
+  },
+  { passive: true }
+);
+
+// Interactive Card Surface Spotlight (Desktop)
+if (window.matchMedia("(pointer: fine)").matches) {
+  document.querySelectorAll(".glow-card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // Subtle 3D Perspective Tilt on Hero Portrait Card
+  const portraitCard = document.querySelector(".portrait-card");
+  if (portraitCard) {
+    portraitCard.addEventListener("mousemove", (e) => {
+      const rect = portraitCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      portraitCard.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-3px)`;
+    });
+    portraitCard.addEventListener("mouseleave", () => {
+      portraitCard.style.transform = "";
+    });
+  }
+
+  // Subtle Magnetic Pull on Primary Buttons
+  document.querySelectorAll(".btn-primary, .btn-resume").forEach((btn) => {
+    btn.addEventListener("mousemove", (e) => {
+      const rect = btn.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.16;
+      btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+    });
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "";
+    });
+  });
+}
