@@ -228,8 +228,8 @@ window.addEventListener("load", () => {
   let W, H;
 
   function resize() {
-    W = canvas.clientWidth || window.innerWidth;
-    H = canvas.clientHeight || 680;
+    W = window.innerWidth;
+    H = window.innerHeight;
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -239,9 +239,8 @@ window.addEventListener("load", () => {
 
   const mouse = { x: -999, y: -999 };
   window.addEventListener("mousemove", (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mouse.x = e.clientX - rect.left;
-    mouse.y = e.clientY - rect.top;
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
   });
   document.addEventListener("mouseleave", () => {
     mouse.x = -999;

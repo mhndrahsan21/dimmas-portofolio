@@ -401,15 +401,20 @@ body {
   overflow: hidden;
 }
 
-.hero-network {
-  position: absolute;
+.global-network {
+  position: fixed;
   inset: 0;
   width: 100%;
-  height: 680px;
+  height: 100vh;
   pointer-events: none;
   z-index: 0;
-  mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+  opacity: 0.78;
+}
+
+main,
+.footer {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-center {
@@ -637,7 +642,7 @@ body {
 }
 
 .section-tinted {
-  background: var(--bg-soft);
+  background: rgba(244, 245, 247, 0.72);
 }
 
 .split-header {
