@@ -219,16 +219,90 @@ window.addEventListener("load", () => {
   setTimeout(step, 350);
 })();
 
-// Subtle Cursor-Reactive Parallax for Hero Aurora Mesh
-(function initHeroAuroraParallax() {
-  const aurora = document.getElementById("heroAurora");
-  if (!aurora || !window.matchMedia("(pointer: fine)").matches) return;
+// Interactive Constellation Network in Hero (Clean Sistem Informasi & Business Vibe)
+(function initHeroNetwork() {
+  const canvas = document.getElementById("heroNetwork");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W, H;
 
+  function resize() {
+    W = canvas.clientWidth || window.innerWidth;
+    H = canvas.clientHeight || 680;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  const mouse = { x: -999, y: -999 };
   window.addEventListener("mousemove", (e) => {
-    const x = (e.clientX / window.innerWidth - 0.5) * 24;
-    const y = (e.clientY / window.innerHeight - 0.5) * 18;
-    aurora.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
   });
+  document.addEventListener("mouseleave", () => {
+    mouse.x = -999;
+    mouse.y = -999;
+  });
+
+  const count = window.innerWidth < 768 ? 30 : 58;
+  const nodes = Array.from({ length: count }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: (Math.random() - 0.5) * 0.45,
+    vy: (Math.random() - 0.5) * 0.45,
+    r: 2 + Math.random() * 1.6,
+    blue: Math.random() > 0.45,
+  }));
+
+  function draw() {
+    if (!document.querySelector(".modal-backdrop.open")) {
+      ctx.clearRect(0, 0, W, H);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > W) a.vx *= -1;
+        if (a.y < 0 || a.y > H) a.vy *= -1;
+
+        // Connect nearby nodes
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 135) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(26, 115, 232, ${(1 - d / 135) * 0.18})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        // Connect to cursor
+        const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (dm < 170) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(26, 115, 232, ${(1 - dm / 170) * 0.38})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = a.blue ? "rgba(26, 115, 232, 0.55)" : "rgba(17, 24, 39, 0.25)";
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
 })();
 
 // Sliding Navbar Pill
