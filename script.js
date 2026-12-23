@@ -262,7 +262,7 @@ document.getElementById("langSwitchBtn")?.addEventListener("click", () => {
   }, 55);
 })();
 
-// 2. THREE.JS SCROLL-SCRUBBED 3D PARTICLE VORTEX + SPIRAL FLYING VENTURE CARDS + BLOOM FLASH
+// 2. THREE.JS TRUE 3D SPIRAL GALAXY -> DEEP GRAVITATIONAL VORTEX -> FLYING TUNNEL -> SUPERNOVA BLOOM
 function initHeroVortex() {
   const canvas = document.getElementById("vortexCanvas");
   const track = document.getElementById("home");
@@ -273,14 +273,14 @@ function initHeroVortex() {
 
   const isMobile = window.innerWidth < 768;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isMobile });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2));
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x000000, 0.045);
+  scene.fog = new THREE.FogExp2(0x000000, 0.032);
 
-  const camera = new THREE.PerspectiveCamera(52, 1, 0.1, 100);
-  camera.position.set(0, 2.2, 8.6);
-  camera.lookAt(0, 0, 0);
+  const camera = new THREE.PerspectiveCamera(56, 1, 0.1, 140);
+  camera.position.set(0, 3.6, 10.5);
+  camera.lookAt(0, -0.4, 0);
 
   function resize() {
     const w = canvas.clientWidth || window.innerWidth;
@@ -292,48 +292,127 @@ function initHeroVortex() {
   resize();
   window.addEventListener("resize", resize);
 
-  // A. Swirling Particle Galaxy / Funnel
-  const count = isMobile ? 750 : 1550;
+  // Soft Glowing Circular Star Sprite (Additive Cosmic Glow)
+  function createStarSprite() {
+    const c = document.createElement("canvas");
+    c.width = 64;
+    c.height = 64;
+    const g = c.getContext("2d");
+    const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, "rgba(255,255,255,1)");
+    grad.addColorStop(0.22, "rgba(225,235,255,0.85)");
+    grad.addColorStop(0.55, "rgba(140,175,255,0.22)");
+    grad.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(c);
+  }
+  const starTex = createStarSprite();
+
+  // A. True 5-Arm Logarithmic Spiral Galaxy + Deep Black-Hole Singularity Funnel
+  const count = isMobile ? 2000 : 4200;
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
   const radii = new Float32Array(count);
-  const angles = new Float32Array(count);
+  const baseAngles = new Float32Array(count);
+  const yOffsets = new Float32Array(count);
   const speeds = new Float32Array(count);
 
-  const cWhite = new THREE.Color(0xffffff);
-  const cSilver = new THREE.Color(0x9ca3af);
-  const cRed = new THREE.Color(0xef4444);
+  const arms = 5;
+  const colCore = new THREE.Color(0xffffff);
+  const colMid = new THREE.Color(0x93c5fd);
+  const colOuter = new THREE.Color(0x6366f1);
+  const colRed = new THREE.Color(0xef4444);
 
   for (let i = 0; i < count; i++) {
-    const r = 0.7 + Math.pow(Math.random(), 1.3) * 7.4;
-    const angle = Math.random() * Math.PI * 2;
-    const funnelY = -2.6 / (r * 0.52 + 0.45) + (Math.random() - 0.5) * 0.4;
+    // Keep clean dark singularity eye in the center (min r = 0.65)
+    const t = Math.pow(Math.random(), 1.45);
+    const r = 0.65 + t * 11.5;
+    const armIndex = i % arms;
+    const armAngle = (armIndex / arms) * Math.PI * 2;
+    const spiralTwist = r * 0.62;
+    const scatter = (Math.random() - 0.5) * (0.45 + r * 0.14);
+    const angle = armAngle + spiralTwist + scatter;
 
     radii[i] = r;
-    angles[i] = angle;
-    speeds[i] = 0.002 + 0.0065 / (r + 0.6);
+    baseAngles[i] = angle;
+    yOffsets[i] = (Math.random() - 0.5) * (0.28 + r * 0.08);
+    speeds[i] = 0.0014 + 0.0085 / (r * 0.7 + 0.45);
 
     positions[i * 3] = Math.cos(angle) * r;
-    positions[i * 3 + 1] = funnelY;
+    positions[i * 3 + 1] = yOffsets[i];
     positions[i * 3 + 2] = Math.sin(angle) * r;
 
-    const pick = Math.random();
-    const col = pick > 0.91 ? cRed : pick > 0.45 ? cWhite : cSilver;
-    colors[i * 3] = col.r;
-    colors[i * 3 + 1] = col.g;
-    colors[i * 3 + 2] = col.b;
+    // Galaxy color gradient: luminous white core -> ice-blue arms -> indigo outer dust + rare red accents
+    const mixed = colCore.clone();
+    if (Math.random() > 0.94) {
+      mixed.copy(colRed);
+    } else if (t < 0.38) {
+      mixed.lerp(colMid, t / 0.38);
+    } else {
+      mixed.copy(colMid).lerp(colOuter, (t - 0.38) / 0.62);
+    }
+    colors[i * 3] = mixed.r;
+    colors[i * 3 + 1] = mixed.g;
+    colors[i * 3 + 2] = mixed.b;
   }
 
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  const points = new THREE.Points(
-    geo,
-    new THREE.PointsMaterial({ size: isMobile ? 0.048 : 0.038, vertexColors: true, transparent: true, opacity: 0.88 })
-  );
-  scene.add(points);
+  const galaxyGeo = new THREE.BufferGeometry();
+  galaxyGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  galaxyGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
-  // B. 3D Spiral Flying Venture Cards Tunnel (Real Textures from Dimmas's 5 Ventures!)
+  const galaxyMat = new THREE.PointsMaterial({
+    size: isMobile ? 0.16 : 0.135,
+    map: starTex,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.92,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+
+  const galaxy = new THREE.Points(galaxyGeo, galaxyMat);
+  scene.add(galaxy);
+
+  // Subtle Dark Event-Horizon Ring around the Black-Hole Center
+  const horizonRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.55, 0.78, 64),
+    new THREE.MeshBasicMaterial({
+      color: 0x93c5fd,
+      transparent: true,
+      opacity: 0.35,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+    })
+  );
+  horizonRing.rotation.x = -Math.PI / 2;
+  galaxy.add(horizonRing);
+
+  // Deep Background Ambient Cosmic Starfield
+  const bgCount = isMobile ? 350 : 750;
+  const bgPos = new Float32Array(bgCount * 3);
+  for (let i = 0; i < bgCount; i++) {
+    bgPos[i * 3] = (Math.random() - 0.5) * 44;
+    bgPos[i * 3 + 1] = (Math.random() - 0.5) * 32;
+    bgPos[i * 3 + 2] = -6 - Math.random() * 34;
+  }
+  const bgGeo = new THREE.BufferGeometry();
+  bgGeo.setAttribute("position", new THREE.BufferAttribute(bgPos, 3));
+  const bgStars = new THREE.Points(
+    bgGeo,
+    new THREE.PointsMaterial({
+      size: 0.09,
+      map: starTex,
+      color: 0xe2e8f0,
+      transparent: true,
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    })
+  );
+  scene.add(bgStars);
+
+  // B. 3D Spiral Flying Venture Cards Tunnel (15 cards spiraling out of the wormhole!)
   const loader = new THREE.TextureLoader();
   const cardImages = [
     "images/bg-auto.jpg",
@@ -344,9 +423,9 @@ function initHeroVortex() {
   ];
   const tunnelGroup = new THREE.Group();
   const tunnelMeshes = [];
-  const cardGeo = new THREE.PlaneGeometry(2.35, 1.48);
+  const cardGeo = new THREE.PlaneGeometry(2.6, 1.62);
 
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 15; i++) {
     const tex = loader.load(cardImages[i % cardImages.length]);
     const mat = new THREE.MeshBasicMaterial({
       map: tex,
@@ -355,12 +434,13 @@ function initHeroVortex() {
       side: THREE.DoubleSide,
     });
     const mesh = new THREE.Mesh(cardGeo, mat);
-    const theta = (i / 10) * Math.PI * 2 * 1.6;
-    const rad = 2.9 + (i % 2) * 0.75;
-    mesh.position.set(Math.cos(theta) * rad, Math.sin(theta) * rad * 0.65, -2.5 - i * 1.55);
-    mesh.rotation.y = -Math.cos(theta) * 0.35;
-    mesh.rotation.x = Math.sin(theta) * 0.2;
-    mesh.userData = { baseZ: mesh.position.z, theta, rad };
+    const theta = (i / 15) * Math.PI * 2 * 2.2;
+    const rad = 3.1 + (i % 3) * 0.65;
+    const baseZ = -4 - i * 1.9;
+    mesh.position.set(Math.cos(theta) * rad, Math.sin(theta) * rad * 0.62, baseZ);
+    mesh.rotation.y = -Math.cos(theta) * 0.42;
+    mesh.rotation.x = Math.sin(theta) * 0.22;
+    mesh.userData = { baseZ, theta, rad };
     tunnelGroup.add(mesh);
     tunnelMeshes.push(mesh);
   }
@@ -369,9 +449,12 @@ function initHeroVortex() {
   let mx = 0;
   let my = 0;
   window.addEventListener("mousemove", (e) => {
-    mx = (e.clientX / window.innerWidth - 0.5) * 0.65;
-    my = (e.clientY / window.innerHeight - 0.5) * 0.45;
+    mx = (e.clientX / window.innerWidth - 0.5) * 0.8;
+    my = (e.clientY / window.innerHeight - 0.5) * 0.55;
   });
+
+  // Smoothly Damped Scroll Progress (Weighty, Cinematic Choreography!)
+  let lerpedP = 0;
 
   function animate() {
     requestAnimationFrame(animate);
@@ -379,58 +462,80 @@ function initHeroVortex() {
 
     const trackRect = track.getBoundingClientRect();
     const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-    if (trackRect.bottom < -120) return;
+    if (trackRect.bottom < -160) return;
 
-    const p = Math.min(1, Math.max(0, -trackRect.top / scrollable));
+    const rawP = Math.min(1, Math.max(0, -trackRect.top / scrollable));
+    lerpedP += (rawP - lerpedP) * 0.068;
+    const p = lerpedP;
 
-    // Update vortex particle swirl
-    const pos = geo.attributes.position.array;
+    // Deep Gravitational Funnel Depth increases dramatically as you scroll!
+    const funnelDepth = 2.8 + p * 11.5;
+    const pos = galaxyGeo.attributes.position.array;
     for (let i = 0; i < count; i++) {
-      angles[i] += speeds[i] * (1 + p * 2.6);
+      baseAngles[i] += speeds[i] * (1 + p * 3.8);
       const r = radii[i];
-      pos[i * 3] = Math.cos(angles[i]) * r;
-      pos[i * 3 + 2] = Math.sin(angles[i]) * r;
+      const ang = baseAngles[i];
+      pos[i * 3] = Math.cos(ang) * r;
+      // True parabolic black-hole funnel plunging down the center
+      pos[i * 3 + 1] = yOffsets[i] - funnelDepth / (r * 0.62 + 0.42);
+      pos[i * 3 + 2] = Math.sin(ang) * r;
     }
-    geo.attributes.position.needsUpdate = true;
+    galaxyGeo.attributes.position.needsUpdate = true;
 
-    // Tilt vortex into deep funnel as user scrolls
-    points.rotation.x += (0.24 + p * 1.15 + my * 0.4 - points.rotation.x) * 0.06;
-    points.rotation.z += (mx * 0.3 - points.rotation.z) * 0.06;
-    points.position.z = p * 5.2;
+    // Galaxy tilts from wide angled spiral -> straight vertical wormhole dive!
+    const targetRotX = 0.34 + p * 1.24 + my * 0.25;
+    const targetRotZ = mx * 0.28 + p * 0.45;
+    galaxy.rotation.x += (targetRotX - galaxy.rotation.x) * 0.07;
+    galaxy.rotation.z += (targetRotZ - galaxy.rotation.z) * 0.07;
+    galaxy.position.y = 0.6 - p * 1.4;
+    galaxy.position.z = p * 6.5;
 
-    // Animate 3D Flying Venture Cards Tunnel during mid-scroll (p: 0.28 -> 0.88)
-    const tunnelAlpha = p < 0.24 ? 0 : p < 0.42 ? (p - 0.24) / 0.18 : p < 0.82 ? 1 : Math.max(0, (0.94 - p) / 0.12);
-    tunnelGroup.rotation.z = p * 1.6 + mx * 0.25;
+    horizonRing.position.y = -funnelDepth / 0.85;
+    horizonRing.material.opacity = 0.25 + p * 0.5;
+
+    bgStars.rotation.z += 0.0004;
+    bgStars.position.z = p * 10;
+
+    // Camera dives deeply into the swirling center
+    camera.position.z = 10.5 - p * 6.8;
+    camera.position.y = 3.6 - p * 3.6;
+    camera.position.x += (mx * 1.2 - camera.position.x) * 0.05;
+    camera.lookAt(0, -0.4 * (1 - p), -4 * p);
+
+    // 3D Flying Venture Cards Spiral Tunnel (p: 0.22 -> 0.86)
+    const tunnelVis =
+      p < 0.2 ? 0 : p < 0.36 ? (p - 0.2) / 0.16 : p < 0.8 ? 1 : Math.max(0, (0.9 - p) / 0.1);
+    tunnelGroup.rotation.z = p * 2.4 + mx * 0.2;
     tunnelMeshes.forEach((m) => {
-      m.position.z = m.userData.baseZ + p * 16.5;
-      m.material.opacity = tunnelAlpha * 0.94;
+      const z = m.userData.baseZ + p * 31;
+      m.position.z = z;
+      // Smoothly fade cards in far away and out as they fly behind camera
+      const zFade = z > 4.2 ? Math.max(0, (6.2 - z) / 2) : z < -18 ? Math.max(0, (z + 24) / 6) : 1;
+      m.material.opacity = tunnelVis * zFade * 0.95;
     });
 
-    // Stage A (Hero Intro) fades & scales out smoothly (p: 0 -> 0.34)
+    // Stage A (Hero Headline) glides up & dissolves smoothly (p: 0 -> 0.26)
     if (introEl) {
-      const introFade = Math.max(0, 1 - p * 3.1);
+      const introFade = Math.max(0, 1 - p * 4.2);
       introEl.style.opacity = String(introFade);
-      introEl.style.transform = `translateY(${-p * 90}px) scale(${1 - p * 0.08})`;
+      introEl.style.transform = `translate3d(0, ${-p * 130}px, 0) scale(${1 - p * 0.1})`;
       introEl.style.pointerEvents = introFade > 0.2 ? "auto" : "none";
     }
 
-    // Stage B (Tunnel Showreel Overlay) appears in mid-scroll (p: 0.38 -> 0.78)
+    // Stage B (Tunnel Showreel Pill)
     if (tunnelEl) {
-      const tVis = p > 0.36 && p < 0.82 ? Math.min(1, (p - 0.36) * 5, (0.82 - p) * 5) : 0;
+      const tVis = p > 0.32 && p < 0.8 ? Math.min(1, (p - 0.32) * 5, (0.8 - p) * 5) : 0;
       tunnelEl.style.opacity = String(tVis);
-      tunnelEl.style.transform = `translateY(${(1 - tVis) * 24}px)`;
+      tunnelEl.style.transform = `translate3d(0, ${(1 - tVis) * 28}px, 0)`;
       tunnelEl.classList.toggle("interactive", tVis > 0.35);
     }
 
-    // Stage C (White Bloom Flash into Selected Works at end of track: p: 0.84 -> 1.0)
+    // Stage C (Supernova White Bloom Flash: p: 0.82 -> 1.0)
     if (bloomEl) {
       const bloom = p > 0.82 ? Math.min(1, (p - 0.82) / 0.16) : 0;
       bloomEl.style.opacity = String(bloom);
+      bloomEl.style.transform = `scale(${0.4 + bloom * 1.4})`;
     }
-
-    camera.position.z = 8.6 - p * 3.2;
-    camera.position.y = 2.2 - p * 2.1;
-    camera.lookAt(0, 0, -2 * p);
 
     renderer.render(scene, camera);
   }
