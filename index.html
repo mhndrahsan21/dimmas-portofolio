@@ -26,18 +26,19 @@
     <div class="preloader-caption">MAHENDRA &bull; PORTFOLIO 2026</div>
   </div>
 
-  <!-- FLOATING FROSTED-GLASS PILL NAVBAR (ADAPTS DARK / LIGHT) -->
+  <!-- FLOATING FROSTED-GLASS NAVBAR (EXACT WELLSPIN MINIMAL BAR) -->
   <header class="floating-nav dark-theme" id="floatingNav">
-    <button type="button" class="fnav-btn" id="menuToggleBtn" aria-expanded="false" aria-label="Menu">
+    <button type="button" class="fnav-icon-btn" id="menuToggleBtn" aria-expanded="false" aria-label="Menu">
       <span class="fnav-dots" aria-hidden="true"><span></span><span></span></span>
-      <span data-i18n="nav.menu">Menu</span>
     </button>
 
     <a href="#home" class="fnav-brand">Mahendra<span class="red-dot-inline">.</span></a>
 
     <div class="fnav-right">
       <button type="button" class="fnav-lang" id="langSwitchBtn" title="Switch Language">ID</button>
-      <a href="#contact" class="fnav-cta" data-i18n="nav.contact">Contact</a>
+      <a href="#contact" class="fnav-icon-btn" aria-label="Contact" title="Contact">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      </a>
     </div>
   </header>
 
@@ -69,45 +70,51 @@
       <div class="hero-sticky-viewport">
         <canvas id="vortexCanvas" class="vortex-canvas" aria-hidden="true"></canvas>
 
-        <!-- Stage A: Hero Display Headline (fades out as funnel dives in) -->
+        <!-- Stage A: Exact Wellspin Centered 3-Line Display Headline + Bottom Centered Mono Caption -->
         <div class="container hero-stage-intro" id="heroStageIntro">
-          <div class="hero-top-meta">
-            <span class="mono-meta"><span class="red-pulse"></span> OPEN FOR INTERNSHIP &bull; SEM. 6</span>
-            <span class="mono-meta hide-sm">S1 SISTEM INFORMASI &bull; INDONESIA</span>
-          </div>
+          <div class="hero-spacer"></div>
 
-          <div class="hero-headline-wrap">
-            <p class="hero-kicker" data-i18n="hero.greeting">Halo, saya</p>
+          <div class="hero-center-stack">
             <h1 class="hero-display">
-              Dimmas Ahsan<br/>Mahendra<span class="asterisk-red">*</span>
+              Dimmas Ahsan
+              <span class="inline-wire-box" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <circle cx="18" cy="18" r="11"/>
+                  <ellipse cx="18" cy="18" rx="5.5" ry="11"/>
+                  <line x1="7" y1="18" x2="29" y2="18"/>
+                  <path d="M9.5 12.5C13 14 23 14 26.5 12.5"/>
+                  <path d="M9.5 23.5C13 22 23 22 26.5 23.5"/>
+                </svg>
+              </span><br/>
+              Mahendra<br/>
+              <span class="inline-wire-circle" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <circle cx="18" cy="18" r="11"/>
+                  <line x1="11.5" y1="24.5" x2="24.5" y2="11.5"/>
+                </svg>
+              </span>
+              <span data-i18n="hero.line3">Business &amp; Systems.</span>
             </h1>
-            <p class="hero-lead" data-i18n="hero.bio">
-              Menggabungkan pengalaman nyata di 3 bisnis keluarga, 1 tahun handling jamaah umroh di Arab Saudi, serta keahlian UI/UX Design, Business Process &amp; Marketing.
-            </p>
-
-            <div class="hero-actions">
-              <a href="#works" class="btn btn-white" data-i18n="hero.ctaWorks">Lihat Selected Works &darr;</a>
-              <button type="button" class="btn btn-outline-dark" id="openCvBtnHero" data-i18n="nav.resume">View CV</button>
-            </div>
           </div>
 
-          <div class="hero-bottom-bar">
-            <div class="hero-stat-strip">
-              <span><strong>03</strong> <em data-i18n="about.m1">Family Ventures</em></span>
-              <span><strong>1 YR</strong> <em data-i18n="about.m2">Saudi Arabia</em></span>
-              <span><strong>03</strong> <em data-i18n="about.m3">Languages</em></span>
-            </div>
-            <a href="#works" class="scroll-cue">SCROLL TO DIVE IN &darr;</a>
+          <div class="hero-bottom-caption">
+            <p class="hero-mono-sub" data-i18n="hero.monoSub">
+              S1 SISTEM INFORMASI SEMESTER 6 &bull; UI/UX, BUSINESS PROCESS &amp; MARKETING<br/>
+              3 FAMILY VENTURES (MAHENDRA AUTO HOUSE, KOST, RUMINI) &bull; 1 YEAR SAUDI ARABIA
+            </p>
           </div>
         </div>
 
-        <!-- Stage B: Mid-Scroll 3D Tunnel Overlay & Showreel Pill -->
+        <!-- Stage B: Connected Scroll Beat 2 — Editorial Statement + Sleek Monochrome 3D Wireframe Tunnel -->
         <div class="tunnel-overlay" id="tunnelOverlay">
-          <span class="mono-meta"><span class="red-pulse"></span> VENTURES SHOWCASE TUNNEL</span>
-          <h2 class="tunnel-title" data-i18n="tunnel.title">5 Real Ventures &amp; Case Studies</h2>
-          <button type="button" class="showreel-pill" id="openShowreelBtn">
-            <span class="sr-dot"></span> SHOWREEL &bull; UMRAH &amp; VENTURES
-          </button>
+          <span class="mono-meta"><span class="red-pulse"></span> SYSTEM &bull; STRATEGY &bull; EXECUTION</span>
+          <h2 class="tunnel-title" data-i18n="tunnel.title">From business process to real-world execution.</h2>
+          <div class="tunnel-btn-row">
+            <a href="#works" class="showreel-pill" data-i18n="hero.ctaWorks">
+              <span class="sr-dot"></span> EXPLORE SELECTED WORKS &darr;
+            </a>
+            <button type="button" class="btn btn-outline-dark btn-sm-pill" id="openCvBtnHero" data-i18n="nav.resume">View CV</button>
+          </div>
         </div>
 
         <!-- Stage C: White Bloom Flash into Selected Works -->

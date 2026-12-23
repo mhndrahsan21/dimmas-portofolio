@@ -11,8 +11,10 @@ const translations = {
     "hero.greeting": "Halo, saya",
     "hero.bio":
       "Menggabungkan pengalaman nyata di 3 bisnis keluarga, 1 tahun handling jamaah umroh di Arab Saudi, serta keahlian UI/UX Design, Business Process & Marketing.",
-    "hero.ctaWorks": "Lihat Selected Works &darr;",
-    "tunnel.title": "5 Real Ventures & Case Studies",
+    "hero.line3": "Business & Systems.",
+    "hero.monoSub": "S1 SISTEM INFORMASI SEMESTER 6 &bull; UI/UX, BUSINESS PROCESS &amp; MARKETING<br/>3 FAMILY VENTURES (MAHENDRA AUTO HOUSE, KOST, RUMINI) &bull; 1 YEAR SAUDI ARABIA",
+    "hero.ctaWorks": "EXPLORE SELECTED WORKS &darr;",
+    "tunnel.title": "From business process to real-world execution.",
     "about.m1": "Family Ventures",
     "about.m2": "Saudi Arabia",
     "about.m3": "Languages",
@@ -87,8 +89,10 @@ const translations = {
     "hero.greeting": "Hello, I'm",
     "hero.bio":
       "Combining hands-on experience across 3 family businesses, 1 year of Umrah pilgrim handling in Saudi Arabia, and Information Systems expertise in UI/UX, Business Process & Marketing.",
-    "hero.ctaWorks": "Explore Selected Works &darr;",
-    "tunnel.title": "5 Real Ventures & Case Studies",
+    "hero.line3": "Business & Systems.",
+    "hero.monoSub": "B.SC. INFORMATION SYSTEMS SEM. 6 &bull; UI/UX, BUSINESS PROCESS &amp; MARKETING<br/>3 FAMILY VENTURES (MAHENDRA AUTO HOUSE, KOST, RUMINI) &bull; 1 YEAR SAUDI ARABIA",
+    "hero.ctaWorks": "EXPLORE SELECTED WORKS &darr;",
+    "tunnel.title": "From business process to real-world execution.",
     "about.m1": "Family Ventures",
     "about.m2": "Saudi Arabia",
     "about.m3": "Languages",
@@ -262,7 +266,71 @@ document.getElementById("langSwitchBtn")?.addEventListener("click", () => {
   }, 55);
 })();
 
-// 2. THREE.JS TRUE 3D SPIRAL GALAXY -> DEEP GRAVITATIONAL VORTEX -> FLYING TUNNEL -> SUPERNOVA BLOOM
+// 2. THREE.JS SILKY WELLSPIN ACCRETION-DISK GALAXY + MONOCHROME 3D WIREFRAME TUNNEL + SUPERNOVA BLOOM
+function createWireframeCardTexture(num, title, subtitle, tags) {
+  const c = document.createElement("canvas");
+  c.width = 560;
+  c.height = 350;
+  const g = c.getContext("2d");
+
+  // Sleek frosted dark carbon glass card
+  const bg = g.createLinearGradient(0, 0, 560, 350);
+  bg.addColorStop(0, "rgba(18, 18, 22, 0.94)");
+  bg.addColorStop(1, "rgba(9, 9, 12, 0.96)");
+  g.fillStyle = bg;
+  g.fillRect(0, 0, 560, 350);
+
+  // Subtle architectural grid lines
+  g.strokeStyle = "rgba(255, 255, 255, 0.05)";
+  g.lineWidth = 1;
+  for (let x = 40; x < 560; x += 40) {
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 350); g.stroke();
+  }
+  for (let y = 40; y < 350; y += 40) {
+    g.beginPath(); g.moveTo(0, y); g.lineTo(560, y); g.stroke();
+  }
+
+  // Crisp white outer border
+  g.strokeStyle = "rgba(255, 255, 255, 0.24)";
+  g.lineWidth = 2;
+  g.strokeRect(2, 2, 556, 346);
+
+  // Top header bar
+  g.fillStyle = "#ef4444";
+  g.font = "700 18px JetBrains Mono, monospace";
+  g.fillText(num, 32, 48);
+
+  g.fillStyle = "rgba(255,255,255,0.45)";
+  g.font = "500 14px JetBrains Mono, monospace";
+  g.fillText("MAHENDRA // PORTFOLIO", 315, 48);
+
+  // Abstract UI / Process wireframe bars
+  g.strokeStyle = "rgba(255,255,255,0.16)";
+  g.lineWidth = 1.5;
+  g.strokeRect(32, 76, 496, 120);
+  g.fillStyle = "rgba(255,255,255,0.06)";
+  g.fillRect(48, 94, 170, 84);
+  g.fillRect(236, 94, 276, 34);
+  g.fillRect(236, 142, 190, 36);
+
+  // Main title & subtitle
+  g.fillStyle = "#ffffff";
+  g.font = "800 32px Plus Jakarta Sans, sans-serif";
+  g.fillText(title, 32, 246);
+
+  g.fillStyle = "#a1a1aa";
+  g.font = "500 17px Inter, sans-serif";
+  g.fillText(subtitle, 32, 278);
+
+  g.fillStyle = "rgba(255,255,255,0.7)";
+  g.font = "600 13px JetBrains Mono, monospace";
+  g.fillText(tags, 32, 316);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.anisotropy = 4;
+  return tex;
+}
+
 function initHeroVortex() {
   const canvas = document.getElementById("vortexCanvas");
   const track = document.getElementById("home");
@@ -276,11 +344,11 @@ function initHeroVortex() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2));
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x000000, 0.032);
+  scene.fog = new THREE.FogExp2(0x000000, 0.03);
 
-  const camera = new THREE.PerspectiveCamera(56, 1, 0.1, 140);
-  camera.position.set(0, 3.6, 10.5);
-  camera.lookAt(0, -0.4, 0);
+  const camera = new THREE.PerspectiveCamera(54, 1, 0.1, 140);
+  camera.position.set(0, 3.2, 9.6);
+  camera.lookAt(0, -0.35, 0);
 
   function resize() {
     const w = canvas.clientWidth || window.innerWidth;
@@ -292,151 +360,109 @@ function initHeroVortex() {
   resize();
   window.addEventListener("resize", resize);
 
-  // Soft Glowing Monochrome White/Silver Star Sprite (Exact Wellspin Palette)
-  function createStarSprite() {
-    const c = document.createElement("canvas");
-    c.width = 64;
-    c.height = 64;
-    const g = c.getContext("2d");
-    const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grad.addColorStop(0, "rgba(255,255,255,1)");
-    grad.addColorStop(0.24, "rgba(240,240,245,0.82)");
-    grad.addColorStop(0.58, "rgba(180,180,190,0.18)");
-    grad.addColorStop(1, "rgba(0,0,0,0)");
-    g.fillStyle = grad;
-    g.fillRect(0, 0, 64, 64);
-    return new THREE.CanvasTexture(c);
-  }
-  const starTex = createStarSprite();
+  const vortexGroup = new THREE.Group();
+  scene.add(vortexGroup);
 
-  // A. Pure Monochrome White & Cool-Silver Spiral Galaxy + Deep Black-Hole Singularity Funnel
-  const count = isMobile ? 2000 : 4200;
-  const positions = new Float32Array(count * 3);
-  const colors = new Float32Array(count * 3);
-  const radii = new Float32Array(count);
-  const baseAngles = new Float32Array(count);
-  const yOffsets = new Float32Array(count);
-  const speeds = new Float32Array(count);
+  // A1. Silky Concentric Accretion-Disk Orbital Light Streaks (EXACT Wellspin Look!)
+  const ringCount = isMobile ? 28 : 54;
+  const orbitalLines = [];
+  for (let i = 0; i < ringCount; i++) {
+    const t = i / ringCount;
+    const r = 1.05 + Math.pow(t, 1.35) * 11.2;
+    const segments = 96;
+    const arcLen = Math.PI * (0.55 + Math.random() * 1.15);
+    const startA = Math.random() * Math.PI * 2;
+    const pts = [];
+    const baseY = -2.2 / (r * 0.65 + 0.3) + (Math.random() - 0.5) * 0.18;
 
-  const arms = 5;
-  const colCore = new THREE.Color(0xffffff);
-  const colMid = new THREE.Color(0xd4d4d8);
-  const colOuter = new THREE.Color(0x71717a);
-
-  for (let i = 0; i < count; i++) {
-    const t = Math.pow(Math.random(), 1.45);
-    const r = 0.65 + t * 11.5;
-    const armIndex = i % arms;
-    const armAngle = (armIndex / arms) * Math.PI * 2;
-    const spiralTwist = r * 0.62;
-    const scatter = (Math.random() - 0.5) * (0.45 + r * 0.14);
-    const angle = armAngle + spiralTwist + scatter;
-
-    radii[i] = r;
-    baseAngles[i] = angle;
-    yOffsets[i] = (Math.random() - 0.5) * (0.28 + r * 0.08);
-    speeds[i] = 0.0014 + 0.0085 / (r * 0.7 + 0.45);
-
-    positions[i * 3] = Math.cos(angle) * r;
-    positions[i * 3 + 1] = yOffsets[i];
-    positions[i * 3 + 2] = Math.sin(angle) * r;
-
-    // Pure monochrome chrome/white/silver galaxy matching Wellspin.design
-    const mixed = colCore.clone();
-    if (t < 0.42) {
-      mixed.lerp(colMid, t / 0.42);
-    } else {
-      mixed.copy(colMid).lerp(colOuter, (t - 0.42) / 0.58);
+    for (let s = 0; s <= segments; s++) {
+      const a = startA + (s / segments) * arcLen;
+      pts.push(new THREE.Vector3(Math.cos(a) * r, baseY, Math.sin(a) * r));
     }
-    colors[i * 3] = mixed.r;
-    colors[i * 3 + 1] = mixed.g;
-    colors[i * 3 + 2] = mixed.b;
-  }
-
-  const galaxyGeo = new THREE.BufferGeometry();
-  galaxyGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  galaxyGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-
-  const galaxyMat = new THREE.PointsMaterial({
-    size: isMobile ? 0.13 : 0.105,
-    map: starTex,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.9,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-
-  const galaxy = new THREE.Points(galaxyGeo, galaxyMat);
-  scene.add(galaxy);
-
-  // Subtle Monochrome Chrome Event-Horizon Ring
-  const horizonRing = new THREE.Mesh(
-    new THREE.RingGeometry(0.55, 0.74, 64),
-    new THREE.MeshBasicMaterial({
+    const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+    const opacity = (1 - t * 0.62) * (0.22 + Math.random() * 0.35);
+    const lineMat = new THREE.LineBasicMaterial({
       color: 0xffffff,
       transparent: true,
-      opacity: 0.22,
-      side: THREE.DoubleSide,
-      blending: THREE.AdditiveBlending,
-    })
-  );
-  horizonRing.rotation.x = -Math.PI / 2;
-  galaxy.add(horizonRing);
-
-  // Deep Background Ambient Cosmic Starfield
-  const bgCount = isMobile ? 350 : 750;
-  const bgPos = new Float32Array(bgCount * 3);
-  for (let i = 0; i < bgCount; i++) {
-    bgPos[i * 3] = (Math.random() - 0.5) * 44;
-    bgPos[i * 3 + 1] = (Math.random() - 0.5) * 32;
-    bgPos[i * 3 + 2] = -6 - Math.random() * 34;
+      opacity,
+    });
+    const line = new THREE.Line(lineGeo, lineMat);
+    line.userData = { speed: 0.002 + 0.008 / (r * 0.7 + 0.4), baseR: r };
+    vortexGroup.add(line);
+    orbitalLines.push(line);
   }
-  const bgGeo = new THREE.BufferGeometry();
-  bgGeo.setAttribute("position", new THREE.BufferAttribute(bgPos, 3));
-  const bgStars = new THREE.Points(
-    bgGeo,
+
+  // A2. Ultra-Fine Crisp Micro-Starlight Dust (Thousands of 1px–2px silver-white cosmic grains)
+  const dustCount = isMobile ? 2200 : 5200;
+  const dPos = new Float32Array(dustCount * 3);
+  const dRadii = new Float32Array(dustCount);
+  const dAngles = new Float32Array(dustCount);
+  const dY = new Float32Array(dustCount);
+  const dSpeeds = new Float32Array(dustCount);
+
+  for (let i = 0; i < dustCount; i++) {
+    const t = Math.pow(Math.random(), 1.35);
+    const r = 0.95 + t * 13.5;
+    const angle = Math.random() * Math.PI * 2;
+    dRadii[i] = r;
+    dAngles[i] = angle;
+    dY[i] = (Math.random() - 0.5) * (0.22 + r * 0.06);
+    dSpeeds[i] = 0.0012 + 0.007 / (r * 0.7 + 0.45);
+
+    dPos[i * 3] = Math.cos(angle) * r;
+    dPos[i * 3 + 1] = dY[i] - 2.2 / (r * 0.65 + 0.3);
+    dPos[i * 3 + 2] = Math.sin(angle) * r;
+  }
+
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute("position", new THREE.BufferAttribute(dPos, 3));
+  const dustPoints = new THREE.Points(
+    dustGeo,
     new THREE.PointsMaterial({
-      size: 0.09,
-      map: starTex,
-      color: 0xe2e8f0,
+      size: isMobile ? 0.042 : 0.028,
+      color: 0xe4e4e7,
       transparent: true,
-      opacity: 0.55,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
+      opacity: 0.78,
     })
   );
-  scene.add(bgStars);
+  vortexGroup.add(dustPoints);
 
-  // B. 3D Spiral Flying Venture Cards Tunnel (15 cards spiraling out of the wormhole!)
-  const loader = new THREE.TextureLoader();
-  const cardImages = [
-    "images/bg-auto.jpg",
-    "images/bg-kost.jpg",
-    "images/bg-meat.jpg",
-    "images/bg-umrah.jpg",
-    "images/bg-trimme.jpg",
+  // Pitch-Black Event Horizon Core Sphere so center stays a clean dark void
+  const voidCore = new THREE.Mesh(
+    new THREE.SphereGeometry(0.92, 32, 32),
+    new THREE.MeshBasicMaterial({ color: 0x000000 })
+  );
+  voidCore.position.y = -1.6;
+  vortexGroup.add(voidCore);
+
+  // B. 3D Spiral Tunnel of Sleek Monochrome UI / System Architecture Cards (NO meat/car photos!)
+  const cardSpecs = [
+    ["(01)", "UI/UX & Prototyping", "Figma · User Flows · Wireframes", "TRIMME APP · SYSTEM DESIGN"],
+    ["(02)", "Business Process", "BPMN · BPO · Workflow Analysis", "INFORMATION SYSTEMS SEM. 6"],
+    ["(03)", "Direct Marketing", "Persuasive Sales · Negotiation", "3 FAMILY VENTURES"],
+    ["(04)", "Global Hospitality", "1 Year On-Site · Saudi Arabia", "MUTHAWWIF COLLAB · ARABIC"],
+    ["(05)", "Web & Database", "VS Code · HTML/CSS/JS · PHP · SQL", "FULL-STACK PROTOTYPING"],
   ];
+  const cardTextures = cardSpecs.map((s) => createWireframeCardTexture(...s));
   const tunnelGroup = new THREE.Group();
   const tunnelMeshes = [];
-  const cardGeo = new THREE.PlaneGeometry(2.6, 1.62);
+  const cardGeo = new THREE.PlaneGeometry(2.65, 1.65);
 
-  for (let i = 0; i < 15; i++) {
-    const tex = loader.load(cardImages[i % cardImages.length]);
+  for (let i = 0; i < 12; i++) {
     const mat = new THREE.MeshBasicMaterial({
-      map: tex,
+      map: cardTextures[i % cardTextures.length],
       transparent: true,
       opacity: 0,
       side: THREE.DoubleSide,
     });
     const mesh = new THREE.Mesh(cardGeo, mat);
-    const theta = (i / 15) * Math.PI * 2 * 2.2;
-    const rad = 3.1 + (i % 3) * 0.65;
-    const baseZ = -4 - i * 1.9;
+    const theta = (i / 12) * Math.PI * 2 * 1.9;
+    const rad = 3.15 + (i % 2) * 0.7;
+    const baseZ = -4 - i * 2.1;
     mesh.position.set(Math.cos(theta) * rad, Math.sin(theta) * rad * 0.62, baseZ);
-    mesh.rotation.y = -Math.cos(theta) * 0.42;
-    mesh.rotation.x = Math.sin(theta) * 0.22;
-    mesh.userData = { baseZ, theta, rad };
+    mesh.rotation.y = -Math.cos(theta) * 0.4;
+    mesh.rotation.x = Math.sin(theta) * 0.18;
+    mesh.userData = { baseZ };
     tunnelGroup.add(mesh);
     tunnelMeshes.push(mesh);
   }
@@ -445,11 +471,10 @@ function initHeroVortex() {
   let mx = 0;
   let my = 0;
   window.addEventListener("mousemove", (e) => {
-    mx = (e.clientX / window.innerWidth - 0.5) * 0.8;
-    my = (e.clientY / window.innerHeight - 0.5) * 0.55;
+    mx = (e.clientX / window.innerWidth - 0.5) * 0.7;
+    my = (e.clientY / window.innerHeight - 0.5) * 0.45;
   });
 
-  // Smoothly Damped Scroll Progress (Weighty, Cinematic Choreography!)
   let lerpedP = 0;
 
   function animate() {
@@ -461,74 +486,69 @@ function initHeroVortex() {
     if (trackRect.bottom < -160) return;
 
     const rawP = Math.min(1, Math.max(0, -trackRect.top / scrollable));
-    lerpedP += (rawP - lerpedP) * 0.068;
+    lerpedP += (rawP - lerpedP) * 0.065;
     const p = lerpedP;
 
-    // Deep Gravitational Funnel Depth increases dramatically as you scroll!
-    const funnelDepth = 2.8 + p * 11.5;
-    const pos = galaxyGeo.attributes.position.array;
-    for (let i = 0; i < count; i++) {
-      baseAngles[i] += speeds[i] * (1 + p * 3.8);
-      const r = radii[i];
-      const ang = baseAngles[i];
-      pos[i * 3] = Math.cos(ang) * r;
-      // True parabolic black-hole funnel plunging down the center
-      pos[i * 3 + 1] = yOffsets[i] - funnelDepth / (r * 0.62 + 0.42);
-      pos[i * 3 + 2] = Math.sin(ang) * r;
-    }
-    galaxyGeo.attributes.position.needsUpdate = true;
-
-    // Galaxy tilts from wide angled spiral -> straight vertical wormhole dive!
-    const targetRotX = 0.34 + p * 1.24 + my * 0.25;
-    const targetRotZ = mx * 0.28 + p * 0.45;
-    galaxy.rotation.x += (targetRotX - galaxy.rotation.x) * 0.07;
-    galaxy.rotation.z += (targetRotZ - galaxy.rotation.z) * 0.07;
-    galaxy.position.y = 0.6 - p * 1.4;
-    galaxy.position.z = p * 6.5;
-
-    horizonRing.position.y = -funnelDepth / 0.85;
-    horizonRing.material.opacity = 0.25 + p * 0.5;
-
-    bgStars.rotation.z += 0.0004;
-    bgStars.position.z = p * 10;
-
-    // Camera dives deeply into the swirling center
-    camera.position.z = 10.5 - p * 6.8;
-    camera.position.y = 3.6 - p * 3.6;
-    camera.position.x += (mx * 1.2 - camera.position.x) * 0.05;
-    camera.lookAt(0, -0.4 * (1 - p), -4 * p);
-
-    // 3D Flying Venture Cards Spiral Tunnel (p: 0.22 -> 0.86)
-    const tunnelVis =
-      p < 0.2 ? 0 : p < 0.36 ? (p - 0.2) / 0.16 : p < 0.8 ? 1 : Math.max(0, (0.9 - p) / 0.1);
-    tunnelGroup.rotation.z = p * 2.4 + mx * 0.2;
-    tunnelMeshes.forEach((m) => {
-      const z = m.userData.baseZ + p * 31;
-      m.position.z = z;
-      // Smoothly fade cards in far away and out as they fly behind camera
-      const zFade = z > 4.2 ? Math.max(0, (6.2 - z) / 2) : z < -18 ? Math.max(0, (z + 24) / 6) : 1;
-      m.material.opacity = tunnelVis * zFade * 0.95;
+    // Spin silky concentric orbital arcs smoothly
+    orbitalLines.forEach((line) => {
+      line.rotation.y += line.userData.speed * (1 + p * 3.5);
     });
 
-    // Stage A (Hero Headline) glides up & dissolves smoothly (p: 0 -> 0.26)
+    // Update fine starlight dust & deepen gravitational funnel on scroll
+    const funnelDepth = 2.2 + p * 9.5;
+    const arr = dustGeo.attributes.position.array;
+    for (let i = 0; i < dustCount; i++) {
+      dAngles[i] += dSpeeds[i] * (1 + p * 3.2);
+      const r = dRadii[i];
+      arr[i * 3] = Math.cos(dAngles[i]) * r;
+      arr[i * 3 + 1] = dY[i] - funnelDepth / (r * 0.65 + 0.3);
+      arr[i * 3 + 2] = Math.sin(dAngles[i]) * r;
+    }
+    dustGeo.attributes.position.needsUpdate = true;
+
+    // Tilt disk smoothly from wide Wellspin angle -> steep wormhole dive
+    const targetRotX = 0.26 + p * 1.18 + my * 0.2;
+    const targetRotZ = -0.14 + mx * 0.22 + p * 0.3;
+    vortexGroup.rotation.x += (targetRotX - vortexGroup.rotation.x) * 0.065;
+    vortexGroup.rotation.z += (targetRotZ - vortexGroup.rotation.z) * 0.065;
+    vortexGroup.position.y = 0.2 - p * 1.1;
+    vortexGroup.position.z = p * 5.8;
+
+    camera.position.z = 9.6 - p * 5.6;
+    camera.position.y = 3.2 - p * 3.1;
+    camera.position.x += (mx * 0.9 - camera.position.x) * 0.05;
+    camera.lookAt(0, -0.35 * (1 - p), -3.5 * p);
+
+    // Spiral Wireframe Cards Tunnel (Beat 2: p 0.28 -> 0.84)
+    const tunnelVis =
+      p < 0.25 ? 0 : p < 0.4 ? (p - 0.25) / 0.15 : p < 0.78 ? 1 : Math.max(0, (0.88 - p) / 0.1);
+    tunnelGroup.rotation.z = p * 2.1 + mx * 0.2;
+    tunnelMeshes.forEach((m) => {
+      const z = m.userData.baseZ + p * 29;
+      m.position.z = z;
+      const zFade = z > 4.2 ? Math.max(0, (6.2 - z) / 2) : z < -18 ? Math.max(0, (z + 24) / 6) : 1;
+      m.material.opacity = tunnelVis * zFade * 0.94;
+    });
+
+    // Stage A fades smoothly
     if (introEl) {
-      const introFade = Math.max(0, 1 - p * 4.2);
+      const introFade = Math.max(0, 1 - p * 4.0);
       introEl.style.opacity = String(introFade);
-      introEl.style.transform = `translate3d(0, ${-p * 130}px, 0) scale(${1 - p * 0.1})`;
+      introEl.style.transform = `translate3d(0, ${-p * 110}px, 0) scale(${1 - p * 0.08})`;
       introEl.style.pointerEvents = introFade > 0.2 ? "auto" : "none";
     }
 
-    // Stage B (Tunnel Showreel Pill)
+    // Stage B appears cleanly in Beat 2
     if (tunnelEl) {
-      const tVis = p > 0.32 && p < 0.8 ? Math.min(1, (p - 0.32) * 5, (0.8 - p) * 5) : 0;
+      const tVis = p > 0.34 && p < 0.8 ? Math.min(1, (p - 0.34) * 5, (0.8 - p) * 5) : 0;
       tunnelEl.style.opacity = String(tVis);
-      tunnelEl.style.transform = `translate3d(0, ${(1 - tVis) * 28}px, 0)`;
+      tunnelEl.style.transform = `translate3d(0, ${(1 - tVis) * 26}px, 0)`;
       tunnelEl.classList.toggle("interactive", tVis > 0.35);
     }
 
-    // Stage C (Supernova White Bloom Flash: p: 0.82 -> 1.0)
+    // Stage C Supernova White Bloom Flash into Selected Works
     if (bloomEl) {
-      const bloom = p > 0.82 ? Math.min(1, (p - 0.82) / 0.16) : 0;
+      const bloom = p > 0.83 ? Math.min(1, (p - 0.83) / 0.15) : 0;
       bloomEl.style.opacity = String(bloom);
       bloomEl.style.transform = `scale(${0.4 + bloom * 1.4})`;
     }
@@ -539,11 +559,8 @@ function initHeroVortex() {
 }
 window.addEventListener("load", initHeroVortex);
 
-// Showreel Pill -> Opens Umrah HD Video Modal directly
-document.getElementById("openShowreelBtn")?.addEventListener("click", () => openVentureModal("umrah"));
-
-// 2B. SECOND DARK SWIRLING PARTICLE BACKDROP IN CHAPTER 4 (EXPERTISE & FAQ)
-(function initJourneyParticles() {
+// 2B. CONNECTED SECOND SCROLL-DRIVEN SILKY VORTEX IN CHAPTER 4 (EXPERTISE & FAQ)
+(function initJourneyVortex() {
   const canvas = document.getElementById("journeyVortexCanvas");
   const sec = document.getElementById("expertise");
   if (!canvas || !sec) return;
@@ -553,7 +570,7 @@ document.getElementById("openShowreelBtn")?.addEventListener("click", () => open
 
   function resize() {
     W = canvas.clientWidth || window.innerWidth;
-    H = canvas.clientHeight || 900;
+    H = canvas.clientHeight || 1000;
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -561,14 +578,16 @@ document.getElementById("openShowreelBtn")?.addEventListener("click", () => open
   resize();
   window.addEventListener("resize", resize);
 
-  const count = window.innerWidth < 768 ? 45 : 85;
-  const stars = Array.from({ length: count }, () => ({
-    angle: Math.random() * Math.PI * 2,
-    radius: 80 + Math.random() * Math.max(W, H) * 0.55,
-    speed: 0.0008 + Math.random() * 0.0018,
-    r: 1 + Math.random() * 1.4,
-    red: Math.random() > 0.88,
+  // Silky elliptical concentric orbital streaks matching Hero Galaxy!
+  const arcs = Array.from({ length: 34 }, (_, i) => ({
+    r: 70 + i * 24,
+    start: Math.random() * Math.PI * 2,
+    len: 0.7 + Math.random() * 1.6,
+    speed: 0.0012 + 0.003 / (i * 0.25 + 1),
+    alpha: Math.max(0.06, 0.32 - i * 0.007),
   }));
+
+  let lerpedSecP = 0;
 
   function draw() {
     requestAnimationFrame(draw);
@@ -576,17 +595,25 @@ document.getElementById("openShowreelBtn")?.addEventListener("click", () => open
     const rect = sec.getBoundingClientRect();
     if (rect.bottom < 0 || rect.top > window.innerHeight) return;
 
+    const rawSecP = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (rect.height + window.innerHeight)));
+    lerpedSecP += (rawSecP - lerpedSecP) * 0.06;
+
     ctx.clearRect(0, 0, W, H);
     const cx = W * 0.5;
-    const cy = H * 0.45;
-    stars.forEach((s) => {
-      s.angle += s.speed;
-      const x = cx + Math.cos(s.angle) * s.radius;
-      const y = cy + Math.sin(s.angle) * s.radius * 0.6;
+    const cy = H * (0.28 + lerpedSecP * 0.35);
+    const tiltY = 0.32 + lerpedSecP * 0.28;
+
+    arcs.forEach((a) => {
+      a.start += a.speed * (1 + lerpedSecP * 2.4);
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1, tiltY);
       ctx.beginPath();
-      ctx.arc(x, y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.48)";
-      ctx.fill();
+      ctx.arc(0, 0, a.r, a.start, a.start + a.len);
+      ctx.strokeStyle = `rgba(255, 255, 255, ${a.alpha})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
     });
   }
   draw();
