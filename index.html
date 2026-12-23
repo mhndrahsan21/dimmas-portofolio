@@ -12,18 +12,26 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- WELLSPIN-STYLE CIRCULAR RING PRELOADER -->
+  <!-- CINEMATIC SPLIT-CURTAIN KINETIC PRELOADER -->
   <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-ring-wrap">
-      <svg class="preloader-ring" viewBox="0 0 140 140">
-        <circle class="ring-bg" cx="70" cy="70" r="62" />
-        <circle class="ring-fg" id="preloaderRingFg" cx="70" cy="70" r="62" />
-      </svg>
-      <div class="preloader-center">
+    <div class="preloader-shutter preloader-shutter-top"></div>
+    <div class="preloader-shutter preloader-shutter-bottom"></div>
+    <div class="preloader-glow"></div>
+    <div class="preloader-stage" id="preloaderStage">
+      <div class="preloader-eyebrow">PORTFOLIO // 2026</div>
+      <div class="preloader-wordmark" aria-label="Mahendra.">
+        <span class="pw-ch" style="--d:0">M</span><span class="pw-ch" style="--d:1">A</span><span class="pw-ch" style="--d:2">H</span><span class="pw-ch" style="--d:3">E</span><span class="pw-ch" style="--d:4">N</span><span class="pw-ch" style="--d:5">D</span><span class="pw-ch" style="--d:6">R</span><span class="pw-ch" style="--d:7">A</span><span class="pw-ch pw-dot" style="--d:8">.</span>
+      </div>
+      <div class="preloader-rail">
+        <div class="preloader-rail-fill" id="preloaderFill">
+          <span class="preloader-spark"></span>
+        </div>
+      </div>
+      <div class="preloader-meta">
+        <span>DIMMAS AHSAN MAHENDRA</span>
         <span class="preloader-pct" id="preloaderPct">00%</span>
       </div>
     </div>
-    <div class="preloader-caption">MAHENDRA &bull; PORTFOLIO 2026</div>
   </div>
 
   <!-- FLOATING FROSTED-GLASS NAVBAR (EXACT WELLSPIN MINIMAL BAR) -->
@@ -469,9 +477,9 @@
           </div>
         </form>
 
-        <!-- Signature Wellspin Interactive Scroll & Click Open/Close 3D MacBook -->
+        <!-- Signature Scroll-Driven Open/Close 3D MacBook -->
         <div class="macbook-showcase-wrap" id="macbookSection">
-          <div class="macbook-3d-stage" id="macbookStage" role="button" tabindex="0" aria-label="Buka atau tutup laptop 3D">
+          <div class="macbook-3d-stage" id="macbookStage">
             <div class="macbook-rig" id="macbookRig">
               <div class="macbook-lid" id="macbookLid">
                 <div class="macbook-bezel">
@@ -503,11 +511,6 @@
             </div>
             <div class="macbook-shadow" id="macbookShadow"></div>
           </div>
-
-          <button type="button" class="macbook-toggle-pill" id="macbookToggleBtn">
-            <span class="macbook-led" id="macbookLed"></span>
-            <span id="macbookToggleText">Tutup Laptop</span>
-          </button>
 
           <div class="spin-again-wrap reveal">
             <div class="handwritten-note">

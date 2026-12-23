@@ -245,25 +245,33 @@ document.getElementById("langSwitchBtn")?.addEventListener("click", () => {
   applyLanguage(currentLang === "id" ? "en" : "id");
 });
 
-// 1. WELLSPIN CIRCULAR RING PRELOADER (00% -> 100%)
+// 1. CINEMATIC SPLIT-CURTAIN KINETIC PRELOADER (00% -> 100%)
 (function initPreloader() {
   const preloader = document.getElementById("preloader");
-  const ringFg = document.getElementById("preloaderRingFg");
+  const fillEl = document.getElementById("preloaderFill");
   const pctEl = document.getElementById("preloaderPct");
-  if (!preloader || !ringFg || !pctEl) return;
+  if (!preloader || !fillEl || !pctEl) return;
 
-  const circumference = 389.56;
   let pct = 0;
-  const timer = setInterval(() => {
-    pct += Math.floor(Math.random() * 14) + 10;
-    if (pct >= 100) {
-      pct = 100;
-      clearInterval(timer);
-      setTimeout(() => preloader.classList.add("done"), 260);
-    }
+  const startTime = performance.now();
+  const duration = 1150; // crisp ~1.15s eased progress ramp
+
+  function step(now) {
+    const t = Math.min(1, (now - startTime) / duration);
+    // Smooth ease-out-cubic progress curve
+    const eased = 1 - Math.pow(1 - t, 3);
+    pct = Math.round(eased * 100);
     pctEl.textContent = `${String(pct).padStart(2, "0")}%`;
-    ringFg.style.strokeDashoffset = String(circumference * (1 - pct / 100));
-  }, 55);
+    fillEl.style.width = `${pct}%`;
+
+    if (t < 1) {
+      requestAnimationFrame(step);
+    } else {
+      setTimeout(() => preloader.classList.add("reveal"), 180);
+      setTimeout(() => preloader.classList.add("done"), 1080);
+    }
+  }
+  requestAnimationFrame(step);
 })();
 
 // 2. EXACT WELLSPIN 3D BOWL + THROAT ACCRETION GALAXY (4-PASS GPU SHADER)
@@ -870,9 +878,8 @@ function initJourneyVortex() {
 }
 window.addEventListener("load", initJourneyVortex);
 
-// 2C. INTERACTIVE SCROLL & CLICK OPEN/CLOSE 3D MACBOOK LAPTOP IN FOOTER
+// 2C. PURE SCROLL-DRIVEN OPEN/CLOSE 3D MACBOOK LAPTOP (SCROLL DOWN -> OPEN, SCROLL UP -> CLOSE)
 (function initMacBookReveal() {
-  const sec = document.getElementById("macbookSection");
   const stage = document.getElementById("macbookStage");
   const rig = document.getElementById("macbookRig");
   const lid = document.getElementById("macbookLid");
@@ -880,117 +887,63 @@ window.addEventListener("load", initJourneyVortex);
   const sleepVeil = document.getElementById("macbookSleepVeil");
   const deckGlow = document.getElementById("macbookDeckGlow");
   const shadow = document.getElementById("macbookShadow");
-  const toggleBtn = document.getElementById("macbookToggleBtn");
-  const toggleText = document.getElementById("macbookToggleText");
-  if (!sec || !lid) return;
+  if (!stage || !lid) return;
 
-  // manualState: null = follow scroll smoothly, 0 = manually closed, 1 = manually open
-  let manualState = null;
   let currentP = 0;
-  let velocity = 0;
 
-  function getScrollTarget() {
-    const rect = sec.getBoundingClientRect();
+  function getScrollProgress() {
+    const rect = stage.getBoundingClientRect();
     const viewH = window.innerHeight;
-    // Opens smoothly from 0 (closed) to 1 (open) as laptop enters center; closes when scrolled away!
-    const enterP = Math.min(1, Math.max(0, (viewH * 0.96 - rect.top) / (viewH * 0.44)));
-    return enterP;
+    // Starts fully CLOSED when laptop enters lower viewport (top = 84% of viewH),
+    // smoothly OPENS to 100% as you scroll down toward footer bottom (top = 24% of viewH),
+    // and smoothly CLOSES back shut as you scroll back up!
+    const startY = viewH * 0.84;
+    const endY = viewH * 0.24;
+    const raw = (startY - rect.top) / Math.max(120, startY - endY);
+    const clamped = Math.min(1, Math.max(0, raw));
+    // Smoothstep S-curve for luxurious weighted hinge feel
+    return clamped * clamped * (3 - 2 * clamped);
   }
 
-  function updateToggleLabel(isOpen) {
-    if (!toggleBtn || !toggleText) return;
-    toggleBtn.classList.toggle("is-closed", !isOpen);
-    if (currentLang === "en") {
-      toggleText.textContent = isOpen ? "Close Laptop" : "Open Laptop";
-    } else {
-      toggleText.textContent = isOpen ? "Tutup Laptop" : "Buka Laptop";
-    }
-  }
-
-  function toggleManual() {
-    const currentlyOpen = currentP > 0.5;
-    manualState = currentlyOpen ? 0 : 1;
-    updateToggleLabel(manualState === 1);
-  }
-
-  stage?.addEventListener("click", toggleManual);
-  stage?.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      toggleManual();
-    }
-  });
-  toggleBtn?.addEventListener("click", toggleManual);
-
-  // Subtle 3D tilt following cursor over the MacBook stage
-  stage?.addEventListener("mousemove", (e) => {
+  // Subtle 3D tilt following cursor over the MacBook
+  stage.addEventListener("mousemove", (e) => {
     if (!rig) return;
     const r = stage.getBoundingClientRect();
     const nx = (e.clientX - r.left) / r.width - 0.5;
     const ny = (e.clientY - r.top) / r.height - 0.5;
     rig.style.transform = `rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(-ny * 6).toFixed(2)}deg)`;
   });
-  stage?.addEventListener("mouseleave", () => {
+  stage.addEventListener("mouseleave", () => {
     if (rig) rig.style.transform = "rotateY(0deg) rotateX(0deg)";
   });
 
-  // Reset manual override cleanly when user scrolls completely out of the footer
-  window.addEventListener(
-    "scroll",
-    () => {
-      const rect = sec.getBoundingClientRect();
-      if (rect.top > window.innerHeight + 120) {
-        manualState = null;
-      }
-    },
-    { passive: true }
-  );
-
-  // Keep button label synced when user toggles ID/EN language
-  document.getElementById("langSwitchBtn")?.addEventListener("click", () => {
-    setTimeout(() => updateToggleLabel(currentP > 0.5), 10);
-  });
-
-  let lastOpenState = null;
   function tick() {
     requestAnimationFrame(tick);
-    const rect = sec.getBoundingClientRect();
+    const rect = stage.getBoundingClientRect();
     if (rect.top > window.innerHeight + 240 || rect.bottom < -240) return;
 
-    const target = manualState !== null ? manualState : getScrollTarget();
-    // Smooth damped spring physics for buttery realistic hinge open/close
-    const force = (target - currentP) * 0.11;
-    velocity = (velocity + force) * 0.72;
-    currentP += velocity;
-    if (Math.abs(target - currentP) < 0.001 && Math.abs(velocity) < 0.001) {
-      currentP = target;
-      velocity = 0;
-    }
+    const target = getScrollProgress();
+    // Responsive silky damping tied directly to scroll up/down
+    currentP += (target - currentP) * 0.14;
+    if (Math.abs(target - currentP) < 0.0008) currentP = target;
 
-    const clamped = Math.min(1.03, Math.max(-0.01, currentP));
-    // Closed: -89.5deg (flush on aluminum base, zero clipping) -> Open: -3deg (natural viewing tilt)
-    const angle = -89.5 + clamped * 86.5;
+    // Closed: -89.5deg (flat shut onto base) <-> Open: -3deg (fully open display)
+    const angle = -89.5 + currentP * 86.5;
     lid.style.transform = `rotateX(${angle.toFixed(2)}deg)`;
 
-    // Screen smoothly wakes up as lid passes 22% open
-    const wake = Math.min(1, Math.max(0, (clamped - 0.18) / 0.52));
+    // Display smoothly wakes up while opening & sleeps while closing
+    const wake = Math.min(1, Math.max(0, (currentP - 0.18) / 0.52));
     if (sleepVeil) sleepVeil.style.opacity = String((1 - wake) * 0.94);
     if (deckGlow) deckGlow.style.opacity = String(wake * 0.85);
     if (glare) {
-      const gx = -42 + clamped * 76;
+      const gx = -42 + currentP * 76;
       glare.style.transform = `translateX(${gx.toFixed(1)}%)`;
       glare.style.opacity = String(0.35 + wake * 0.65);
     }
     if (shadow) {
-      const sx = 0.88 + clamped * 0.14;
+      const sx = 0.88 + currentP * 0.14;
       shadow.style.transform = `scaleX(${sx.toFixed(3)})`;
-      shadow.style.opacity = String(0.75 + clamped * 0.25);
-    }
-
-    const isOpen = clamped > 0.5;
-    if (isOpen !== lastOpenState) {
-      lastOpenState = isOpen;
-      updateToggleLabel(isOpen);
+      shadow.style.opacity = String(0.75 + currentP * 0.25);
     }
   }
   tick();
