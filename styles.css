@@ -487,6 +487,10 @@ body {
   text-align: center;
 }
 
+.hero-display-muted {
+  color: rgba(255, 255, 255, 0.78);
+}
+
 .inline-wire-box {
   display: inline-flex;
   align-items: center;
