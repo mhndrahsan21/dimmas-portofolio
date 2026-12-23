@@ -1320,20 +1320,38 @@ main,
   box-shadow: 0 10px 24px rgba(17, 24, 39, 0.06);
 }
 
-.t-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+.t-ico {
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
 }
 
-.dot-blue { background: #1a73e8; }
-.dot-purple { background: #8b5cf6; }
-.dot-amber { background: #f59e0b; }
-.dot-indigo { background: #4f46e5; }
-.dot-teal { background: #14b8a6; }
-.dot-green { background: #16a34a; }
-.dot-dark { background: #111827; }
+.t-ico .ic-l,
+.t-ico .ic-r,
+.t-ico .bar-1,
+.t-ico .bar-2,
+.t-ico .bar-3 {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+}
+
+/* Tool-Specific Subtle Hover Micro-Animations */
+.tool-vscode:hover .ic-l { transform: translateX(-2.2px); }
+.tool-vscode:hover .ic-r { transform: translateX(2.2px); }
+.tool-figma:hover .t-ico { transform: rotate(-12deg) scale(1.1); }
+.tool-web:hover .t-ico { transform: rotate(45deg); }
+.tool-php:hover .t-ico { transform: translateX(3px); }
+.tool-sql:hover .t-ico { transform: translateY(-2.5px) scale(1.06); }
+.tool-bpmn:hover .t-ico { transform: scale(1.12); }
+.tool-erd:hover .t-ico { transform: rotate(90deg); }
+.tool-git:hover .t-ico { transform: rotate(-14deg) scale(1.1); }
+.tool-stats:hover .bar-1 { transform-origin: bottom; transform: scaleY(1.25); }
+.tool-stats:hover .bar-2 { transform-origin: bottom; transform: scaleY(0.8); }
+.tool-stats:hover .bar-3 { transform-origin: bottom; transform: scaleY(1.15); }
+.tool-ai:hover .t-ico { transform: rotate(90deg) scale(1.18); filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.55)); }
+.tool-wa:hover .t-ico { transform: scale(1.16) rotate(-8deg); }
+.tool-gws:hover .t-ico { transform: rotate(90deg); }
 
 /* How I Can Help Grid */
 .help-grid {
