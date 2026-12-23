@@ -3,704 +3,559 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dimmas Ahsan Mahendra — Business, Marketing &amp; Hospitality Portfolio</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Cpath d='M8 22V10l8 7 8-7v12' fill='none' stroke='%2360a5fa' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <meta name="description" content="Portofolio Dimmas Ahsan Mahendra — Pebisnis, Marketing &amp; Sales, serta pengalaman 1 tahun handling jamaah umroh di Arab Saudi." />
+  <title>Mahendra. — Dimmas Ahsan Mahendra Portfolio</title>
+  <meta name="description" content="Portofolio Dimmas Ahsan Mahendra — Mahasiswa S1 Sistem Informasi Semester 6, UI/UX & Business Process, Marketing, 3 Bisnis Keluarga, dan 1 Tahun Umrah Hospitality Arab Saudi." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Cpath d='M8 22V10l8 7 8-7v12' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='22' r='2.2' fill='%23ef4444'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Minimalist Preloader -->
+  <!-- WELLSPIN-STYLE CIRCULAR RING PRELOADER -->
   <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <div class="preloader-logo">Mahendra<span class="accent-blue">.</span></div>
-      <div class="preloader-bar"><span></span></div>
-    </div>
-  </div>
-
-  <!-- Top Scroll Progress -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-  <!-- Global Interactive Constellation Network Background -->
-  <canvas id="heroNetwork" class="global-network" aria-hidden="true"></canvas>
-
-  <!-- Sticky Light Navbar -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-inner">
-      <a href="#home" class="brand-logo" aria-label="Mahendra Home">
-        <span class="brand-word">Mahendra<span class="brand-dot">.</span></span>
-      </a>
-
-      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-        <span class="nav-pill-slider" id="navPillSlider" aria-hidden="true"></span>
-        <a href="#home" class="nav-link active" data-section="home" data-i18n="nav.home">Home</a>
-        <a href="#about" class="nav-link" data-section="about" data-i18n="nav.about">About</a>
-        <a href="#ventures" class="nav-link" data-section="ventures" data-i18n="nav.ventures">Ventures</a>
-        <a href="#expertise" class="nav-link" data-section="expertise" data-i18n="nav.expertise">Expertise</a>
-        <a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact">Contact</a>
-      </nav>
-
-      <div class="nav-actions">
-        <div class="lang-toggle" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="id">ID</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-        </div>
-        <button type="button" class="btn-nav-cv" id="openCvBtn" data-i18n="nav.resume">View CV</button>
-        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+    <div class="preloader-ring-wrap">
+      <svg class="preloader-ring" viewBox="0 0 140 140">
+        <circle class="ring-bg" cx="70" cy="70" r="62" />
+        <circle class="ring-fg" id="preloaderRingFg" cx="70" cy="70" r="62" />
+      </svg>
+      <div class="preloader-center">
+        <svg class="turbine-mini spin-slow" viewBox="0 0 36 36" fill="none">
+          <path d="M18 3C21 9 23 13 18 18C13 13 15 9 18 3Z" fill="#ffffff"/>
+          <path d="M33 18C27 21 23 23 18 18C23 13 27 15 33 18Z" fill="#ffffff"/>
+          <path d="M18 33C15 27 13 23 18 18C23 23 21 27 18 33Z" fill="#ffffff"/>
+          <path d="M3 18C9 15 13 13 18 18C13 23 9 21 3 18Z" fill="#ffffff"/>
+          <circle cx="18" cy="18" r="3" fill="#ef4444"/>
+        </svg>
+        <span class="preloader-pct" id="preloaderPct">00%</span>
       </div>
     </div>
+    <div class="preloader-caption">MAHENDRA &bull; PORTFOLIO 2026</div>
+  </div>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#home" class="mobile-link active" data-section="home" data-i18n="nav.home">Home</a>
-      <a href="#about" class="mobile-link" data-section="about" data-i18n="nav.about">About</a>
-      <a href="#ventures" class="mobile-link" data-section="ventures" data-i18n="nav.ventures">Ventures</a>
-      <a href="#expertise" class="mobile-link" data-section="expertise" data-i18n="nav.expertise">Expertise</a>
-      <a href="#contact" class="mobile-link" data-section="contact" data-i18n="nav.contact">Contact</a>
-      <button type="button" class="btn btn-dark mobile-cv-btn" id="openCvBtnMobile" data-i18n="nav.resume">View CV</button>
+  <!-- FLOATING FROSTED-GLASS PILL NAVBAR (ADAPTS DARK / LIGHT) -->
+  <header class="floating-nav dark-theme" id="floatingNav">
+    <button type="button" class="fnav-btn" id="menuToggleBtn" aria-expanded="false" aria-label="Menu">
+      <span class="fnav-dots" aria-hidden="true"><span></span><span></span></span>
+      <span data-i18n="nav.menu">Menu</span>
+    </button>
+
+    <a href="#home" class="fnav-brand">Mahendra<span class="red-dot-inline">.</span></a>
+
+    <div class="fnav-right">
+      <button type="button" class="fnav-lang" id="langSwitchBtn" title="Switch Language">ID</button>
+      <a href="#contact" class="fnav-cta" data-i18n="nav.contact">Contact</a>
     </div>
   </header>
 
+  <!-- FLOATING MENU OVERLAY -->
+  <div class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <div class="nav-drawer-card">
+      <div class="drawer-eyebrow">// NAVIGATION</div>
+      <nav class="drawer-links">
+        <a href="#home" class="drawer-link"><span class="d-num">01</span><span data-i18n="nav.home">Home</span></a>
+        <a href="#works" class="drawer-link"><span class="d-num">02</span><span data-i18n="nav.works">Selected Works</span></a>
+        <a href="#profile" class="drawer-link"><span class="d-num">03</span><span data-i18n="nav.profile">Profile &amp; Strengths</span></a>
+        <a href="#expertise" class="drawer-link"><span class="d-num">04</span><span data-i18n="nav.expertise">Expertise &amp; FAQ</span></a>
+        <a href="#contact" class="drawer-link"><span class="d-num">05</span><span data-i18n="nav.contact">Contact</span></a>
+      </nav>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-white-sm" id="openCvBtnDrawer" data-i18n="nav.resume">View CV</button>
+        <div class="drawer-socials">
+          <a href="https://wa.me/6281327682644" target="_blank" rel="noopener noreferrer">WA</a>
+          <a href="https://instagram.com/mhndrahsan" target="_blank" rel="noopener noreferrer">IG</a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mhndrstory21@gmail.com" target="_blank" rel="noopener noreferrer">Gmail</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <main>
-    <!-- HERO SECTION (Airy White + Global Constellation Network) -->
-    <section id="home" class="hero-section">
+    <!-- CHAPTER 1: DARK VOID HERO + THREE.JS 3D PARTICLE VORTEX -->
+    <section id="home" class="chapter-dark hero-vortex-section" data-nav-theme="dark">
+      <canvas id="vortexCanvas" class="vortex-canvas" aria-hidden="true"></canvas>
 
-      <div class="container hero-center reveal">
-        <div class="announcement-pill">
-          <span class="pill-new">OPEN</span>
-          <span data-i18n="hero.announcement">Mahasiswa Sistem Informasi Sem. 6 &bull; UI/UX, Business Process &amp; Marketing</span>
+      <div class="container hero-vortex-inner">
+        <div class="hero-top-meta">
+          <span class="mono-meta"><span class="red-pulse"></span> OPEN FOR INTERNSHIP &bull; SEM. 6</span>
+          <span class="mono-meta hide-sm">S1 SISTEM INFORMASI &bull; INDONESIA</span>
         </div>
 
-        <p class="hero-greeting" data-i18n="hero.greeting">Halo, saya</p>
-        <h1 class="hero-title" aria-label="Dimmas Ahsan Mahendra">
-          <span id="heroNameFirst"></span><span id="heroNameLast" class="text-gradient"></span><span class="rainbow-caret" aria-hidden="true"></span>
-        </h1>
+        <div class="hero-headline-wrap">
+          <p class="hero-kicker" data-i18n="hero.greeting">Halo, saya</p>
+          <h1 class="hero-display">
+            Dimmas Ahsan
+            <span class="inline-emblem" aria-hidden="true">
+              <svg class="spin-slow" viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="18" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                <path d="M20 5C23 11 24 15 20 20C16 15 17 11 20 5Z" fill="#fff"/>
+                <path d="M35 20C29 23 25 24 20 20C25 16 29 17 35 20Z" fill="#fff"/>
+                <path d="M20 35C17 29 16 25 20 20C24 25 23 29 20 35Z" fill="#fff"/>
+                <path d="M5 20C11 17 15 16 20 20C15 24 11 23 5 20Z" fill="#fff"/>
+                <circle cx="20" cy="20" r="3" fill="#ef4444"/>
+              </svg>
+            </span>
+            Mahendra<span class="asterisk-red">*</span>
+          </h1>
+          <p class="hero-lead" data-i18n="hero.bio">
+            Menggabungkan pengalaman nyata di 3 bisnis keluarga, 1 tahun handling jamaah umroh di Arab Saudi, serta keahlian UI/UX Design, Business Process &amp; Marketing.
+          </p>
 
-        <p class="hero-subtitle" data-i18n="hero.bio">
-          Mahasiswa Sistem Informasi semester 6 dengan fokus pada UI/UX Design, Business Process, dan Marketing. Aktif membantu tiga lini bisnis keluarga serta berpengalaman 1 tahun menangani jamaah umroh di Arab Saudi.
-        </p>
+          <div class="hero-actions">
+            <a href="#works" class="btn btn-white" data-i18n="hero.ctaWorks">Lihat Selected Works &darr;</a>
+            <button type="button" class="btn btn-outline-dark" id="openCvBtnHero" data-i18n="nav.resume">View CV</button>
+          </div>
+        </div>
 
-        <div class="hero-cta">
-          <a
-            href="https://wa.me/6281327682644?text=Halo%20Dimmas%2C%20saya%20tertarik%20untuk%20berdiskusi%20mengenai%20peluang%20magang%20atau%20kolaborasi%20bisnis."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-dark"
-          >
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            <span data-i18n="hero.ctaWa">Hubungi WhatsApp</span>
+        <div class="hero-bottom-bar">
+          <div class="hero-stat-strip">
+            <span><strong>03</strong> <em data-i18n="about.m1">Family Ventures</em></span>
+            <span><strong>1 YR</strong> <em data-i18n="about.m2">Saudi Arabia</em></span>
+            <span><strong>03</strong> <em data-i18n="about.m3">Languages</em></span>
+          </div>
+          <a href="#works" class="scroll-cue">SCROLL TO SPIN &darr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: LIGHT EDITORIAL STATEMENT + STICKY DEPTH-STACKED SELECTED WORKS -->
+    <section id="works" class="chapter-light works-section" data-nav-theme="light">
+      <div class="container">
+        <div class="works-intro-grid reveal">
+          <div>
+            <div class="eyebrow-row">
+              <span class="red-square"></span>
+              <span class="mono-eyebrow">SELECTED WORKS &amp; VENTURES</span>
+            </div>
+            <h2 class="editorial-h2" data-i18n="works.heading">
+              Bisnis nyata, pelayanan lapangan, dan desain sistem yang bergerak maju.
+            </h2>
+          </div>
+
+          <div class="seal-col">
+            <div class="turbine-seal" aria-hidden="true">
+              <svg class="seal-text-ring spin-very-slow" viewBox="0 0 120 120">
+                <defs>
+                  <path id="sealCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+                </defs>
+                <text font-size="8.2" font-family="JetBrains Mono, monospace" letter-spacing="2.4" fill="#111113">
+                  <textPath href="#sealCircle">MAHENDRA &bull; SELECTED WORKS &bull; 2026 &bull;</textPath>
+                </text>
+              </svg>
+              <svg class="seal-turbine spin-slow" viewBox="0 0 36 36" fill="none">
+                <path d="M18 3C21 9 23 13 18 18C13 13 15 9 18 3Z" fill="#09090b"/>
+                <path d="M33 18C27 21 23 23 18 18C23 13 27 15 33 18Z" fill="#09090b"/>
+                <path d="M18 33C15 27 13 23 18 18C23 23 21 27 18 33Z" fill="#09090b"/>
+                <path d="M3 18C9 15 13 13 18 18C13 23 9 21 3 18Z" fill="#09090b"/>
+                <circle cx="18" cy="18" r="2.8" fill="#ef4444"/>
+              </svg>
+            </div>
+            <span class="mono-sub" data-i18n="works.sub">Klik kartu mana saja untuk menonton video HD &amp; detail studi kasus.</span>
+          </div>
+        </div>
+
+        <!-- STICKY DEPTH-STACKING CARDS -->
+        <div class="stack-track" id="stackTrack">
+          <!-- (01) MahendraAutoHouse -->
+          <article class="stack-card" data-venture="auto" tabindex="0">
+            <div class="stack-card-inner theme-slate">
+              <div class="stack-meta-col">
+                <div class="stack-top">
+                  <span class="stack-num">(01)</span>
+                  <span class="stack-tag" data-i18n="v1.cat">AUTOMOTIVE</span>
+                </div>
+                <div class="stack-mid">
+                  <h3 class="stack-title">MahendraAutoHouse</h3>
+                  <p class="stack-role" data-i18n="v1.role">Bisnis Keluarga &bull; Marketing &amp; Operasional</p>
+                  <p class="stack-desc" data-i18n="v1.desc">
+                    Membantu pemasaran unit kendaraan keluarga, komunikasi persuasif dengan calon pembeli, negosiasi penawaran, dan menjaga kepuasan pelanggan.
+                  </p>
+                </div>
+                <div class="stack-foot">
+                  <span class="stack-scope">Direct Sales &bull; Negotiation &bull; Trust</span>
+                  <button type="button" class="btn-case" data-venture="auto" data-i18n="works.watchBtn">Watch Video &amp; Case &rarr;</button>
+                </div>
+              </div>
+              <div class="stack-media-col">
+                <img src="images/bg-auto.jpg" alt="MahendraAutoHouse" loading="lazy" />
+                <span class="media-play-badge">HD VIDEO</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- (02) Kost Endang Suprapti -->
+          <article class="stack-card" data-venture="kost" tabindex="0">
+            <div class="stack-card-inner theme-warm">
+              <div class="stack-meta-col">
+                <div class="stack-top">
+                  <span class="stack-num">(02)</span>
+                  <span class="stack-tag" data-i18n="v2.cat">PROPERTY</span>
+                </div>
+                <div class="stack-mid">
+                  <h3 class="stack-title">Kost Endang Suprapti</h3>
+                  <p class="stack-role" data-i18n="v2.role">Bisnis Keluarga &bull; Pengelolaan Properti</p>
+                  <p class="stack-desc" data-i18n="v2.desc">
+                    Membantu pengelolaan properti hunian kos keluarga, promosi ketersediaan kamar, pelayanan penghuni, dan menjaga tingkat hunian optimal.
+                  </p>
+                </div>
+                <div class="stack-foot">
+                  <span class="stack-scope">Property Ops &bull; Occupancy &bull; Tenant Care</span>
+                  <button type="button" class="btn-case" data-venture="kost" data-i18n="works.watchBtn">Watch Video &amp; Case &rarr;</button>
+                </div>
+              </div>
+              <div class="stack-media-col">
+                <img src="images/bg-kost.jpg" alt="Kost Endang Suprapti" loading="lazy" />
+                <span class="media-play-badge">HD VIDEO</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- (03) RUMINI Meat Supply -->
+          <article class="stack-card" data-venture="meat" tabindex="0">
+            <div class="stack-card-inner theme-crimson">
+              <div class="stack-meta-col">
+                <div class="stack-top">
+                  <span class="stack-num">(03)</span>
+                  <span class="stack-tag" data-i18n="v3.cat">F&amp;B SUPPLY</span>
+                </div>
+                <div class="stack-mid">
+                  <h3 class="stack-title">RUMINI Meat Supply</h3>
+                  <p class="stack-role" data-i18n="v3.role">Bisnis Keluarga &bull; Penjualan &amp; Distribusi</p>
+                  <p class="stack-desc" data-i18n="v3.desc">
+                    Mendukung penjualan dan distribusi daging segar ke pelanggan rumah tangga maupun mitra usaha dengan ketepatan pesanan dan kualitas konsisten.
+                  </p>
+                </div>
+                <div class="stack-foot">
+                  <span class="stack-scope">B2B / B2C Sales &bull; Fulfillment &bull; Fresh QC</span>
+                  <button type="button" class="btn-case" data-venture="meat" data-i18n="works.watchBtn">Watch Video &amp; Case &rarr;</button>
+                </div>
+              </div>
+              <div class="stack-media-col">
+                <img src="images/bg-meat.jpg" alt="RUMINI Meat Supply" loading="lazy" />
+                <span class="media-play-badge">HD VIDEO</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- (04) Handling Jamaah Umroh -->
+          <article class="stack-card" data-venture="umrah" tabindex="0">
+            <div class="stack-card-inner theme-emerald">
+              <div class="stack-meta-col">
+                <div class="stack-top">
+                  <span class="stack-num">(04)</span>
+                  <span class="stack-tag" data-i18n="v4.cat">SAUDI ARABIA &bull; 1 YR</span>
+                </div>
+                <div class="stack-mid">
+                  <h3 class="stack-title" data-i18n="v4.title">Handling Jamaah Umroh</h3>
+                  <p class="stack-role" data-i18n="v4.role">Hospitality &amp; Kolaborasi Muthawwif</p>
+                  <p class="stack-desc" data-i18n="v4.desc">
+                    Pengalaman 1 tahun penuh di Arab Saudi melayani jamaah umroh secara langsung, berkolaborasi erat dengan Muthawwif, dan berkomunikasi aktif dalam Bahasa Arab.
+                  </p>
+                </div>
+                <div class="stack-foot">
+                  <span class="stack-scope">1 Year On-Site &bull; Fluent Arabic &bull; Muthawwif</span>
+                  <button type="button" class="btn-case" data-venture="umrah" data-i18n="works.watchBtn">Watch Video &amp; Case &rarr;</button>
+                </div>
+              </div>
+              <div class="stack-media-col">
+                <img src="images/bg-umrah.jpg" alt="Handling Jamaah Umroh" loading="lazy" />
+                <span class="media-play-badge">HD VIDEO</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- (05) TRIMME App -->
+          <article class="stack-card" data-venture="trimme" tabindex="0">
+            <div class="stack-card-inner theme-indigo">
+              <div class="stack-meta-col">
+                <div class="stack-top">
+                  <span class="stack-num">(05)</span>
+                  <span class="stack-tag" data-i18n="v5.cat">UI/UX &amp; ISAD</span>
+                </div>
+                <div class="stack-mid">
+                  <h3 class="stack-title">TRIMME App</h3>
+                  <p class="stack-role" data-i18n="v5.role">Academic Case Study &bull; System Analysis &amp; UI/UX</p>
+                  <p class="stack-desc" data-i18n="v5.desc">
+                    Perancangan sistem booking &amp; antrean barbershop end-to-end: riset pengguna, BPO &amp; flowchart, ERD &amp; normalisasi, hingga prototipe UI/UX interaktif.
+                  </p>
+                </div>
+                <div class="stack-foot">
+                  <span class="stack-scope">User Research &bull; BPMN &amp; ERD &bull; UI/UX</span>
+                  <button type="button" class="btn-case" data-venture="trimme" data-i18n="works.watchBtn">Watch Video &amp; Case &rarr;</button>
+                </div>
+              </div>
+              <div class="stack-media-col">
+                <img src="images/bg-trimme.jpg" alt="TRIMME App" loading="lazy" />
+                <span class="media-play-badge">HD VIDEO</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: LIGHT PROFILE & STRENGTHS SWITCHER (WELLSPIN TESTIMONIAL-STYLE + PIXEL SHUTTER) -->
+    <section id="profile" class="chapter-light profile-switcher-section" data-nav-theme="light">
+      <div class="container">
+        <div class="switcher-header reveal">
+          <div class="eyebrow-row">
+            <span class="red-square"></span>
+            <span class="mono-eyebrow">PROFILE &amp; STRENGTHS</span>
+          </div>
+          <div class="switcher-controls">
+            <span class="switcher-counter" id="switcherCounter">1/4</span>
+            <button type="button" class="sw-arrow" id="swPrev" aria-label="Previous">&larr;</button>
+            <button type="button" class="sw-arrow" id="swNext" aria-label="Next">&rarr;</button>
+          </div>
+        </div>
+
+        <!-- 4-Column Tab Strip with Red Active Progress Line -->
+        <div class="switcher-tabs" role="tablist">
+          <button type="button" class="sw-tab active" data-idx="0"><span class="sw-tab-num">01</span> <span data-i18n="sw.t0">Business &amp; Sales</span></button>
+          <button type="button" class="sw-tab" data-idx="1"><span class="sw-tab-num">02</span> <span data-i18n="sw.t1">UI/UX &amp; ISAD</span></button>
+          <button type="button" class="sw-tab" data-idx="2"><span class="sw-tab-num">03</span> <span data-i18n="sw.t2">Umrah &amp; Arabic</span></button>
+          <button type="button" class="sw-tab" data-idx="3"><span class="sw-tab-num">04</span> <span data-i18n="sw.t3">Languages &amp; Values</span></button>
+        </div>
+
+        <!-- Portrait (Pixel Shutter Reveal) + Editorial Pull Statement -->
+        <div class="switcher-stage reveal">
+          <div class="sw-portrait-box">
+            <img src="images/profile-hd.jpg" alt="Dimmas Ahsan Mahendra" class="sw-portrait-img" id="swPortraitImg" />
+            <div class="pixel-shutter" id="pixelShutter" aria-hidden="true"></div>
+            <div class="sw-portrait-caption">
+              <strong>Dimmas Ahsan Mahendra</strong>
+              <span>S1 Sistem Informasi &bull; Semester 6</span>
+            </div>
+          </div>
+
+          <div class="sw-copy-box">
+            <div class="sw-badge-row">
+              <span class="sw-kicker" id="swKicker">// ENTREPRENEURIAL MINDSET</span>
+            </div>
+            <blockquote class="sw-quote" id="swQuote"></blockquote>
+            <p class="sw-detail" id="swDetail"></p>
+            <div class="sw-pills" id="swPills"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: DARK CARBON EXPERTISE CARDS & INTERACTIVE FAQ / JOURNEY -->
+    <section id="expertise" class="chapter-dark carbon-section" data-nav-theme="dark">
+      <div class="container">
+        <div class="carbon-header reveal">
+          <div class="eyebrow-row">
+            <span class="red-square"></span>
+            <span class="mono-eyebrow-dark">CAPABILITIES &amp; TECH STACK</span>
+          </div>
+          <h2 class="editorial-h2-dark" data-i18n="exp.heading">
+            Dari analisis sistem hingga eksekusi pemasaran di lapangan.
+          </h2>
+        </div>
+
+        <!-- 2-Column Wellspin-Style Carbon Cards -->
+        <div class="carbon-grid">
+          <div class="carbon-card reveal">
+            <div class="carbon-card-top">
+              <span class="carbon-num">(01)</span>
+              <svg class="carbon-turbine spin-slow" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <path d="M18 3C21 9 23 13 18 18C13 13 15 9 18 3Z" fill="rgba(255,255,255,0.8)"/>
+                <path d="M33 18C27 21 23 23 18 18C23 13 27 15 33 18Z" fill="rgba(255,255,255,0.8)"/>
+                <path d="M18 33C15 27 13 23 18 18C23 23 21 27 18 33Z" fill="rgba(255,255,255,0.8)"/>
+                <path d="M3 18C9 15 13 13 18 18C13 23 9 21 3 18Z" fill="rgba(255,255,255,0.8)"/>
+                <circle cx="18" cy="18" r="2.8" fill="#ef4444"/>
+              </svg>
+            </div>
+            <h3 class="carbon-title" data-i18n="c1.title">UI/UX, Coding &amp; System Analysis</h3>
+            <p class="carbon-sub" data-i18n="c1.sub">Pondasi teknis S1 Sistem Informasi untuk merancang produk digital dan proses bisnis yang terstruktur.</p>
+            <ul class="carbon-list">
+              <li data-i18n="c1.b1">UI/UX Design, Wireframing &amp; Prototyping (Figma)</li>
+              <li data-i18n="c1.b2">Business Process Modeling (BPO / BPMN) &amp; Flowchart</li>
+              <li data-i18n="c1.b3">Database ERD, Normalization &amp; MySQL / SQL</li>
+              <li data-i18n="c1.b4">Web Development (VS Code, HTML/CSS/JS, PHP, Git)</li>
+            </ul>
+            <div class="carbon-tools">
+              <span>VS Code</span><span>Figma</span><span>HTML/CSS/JS</span><span>PHP</span><span>MySQL</span><span>BPMN</span><span>Git</span>
+            </div>
+          </div>
+
+          <div class="carbon-card reveal">
+            <div class="carbon-card-top">
+              <span class="carbon-num">(02)</span>
+              <svg class="carbon-turbine spin-slow" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="14" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <path d="M18 6C20.5 11 22 14 18 18C14 14 15.5 11 18 6Z" fill="#fff"/>
+                <path d="M30 18C25 20.5 22 22 18 18C22 14 25 15.5 30 18Z" fill="#fff"/>
+                <path d="M18 30C15.5 25 14 22 18 18C22 22 20.5 25 18 30Z" fill="#fff"/>
+                <path d="M6 18C11 15.5 14 14 18 18C14 22 11 20.5 6 18Z" fill="#fff"/>
+                <circle cx="18" cy="18" r="2.8" fill="#ef4444"/>
+              </svg>
+            </div>
+            <h3 class="carbon-title" data-i18n="c2.title">Marketing, Business Ops &amp; Hospitality</h3>
+            <p class="carbon-sub" data-i18n="c2.sub">Pengalaman lapangan langsung menjual produk, mengelola pelanggan, dan melayani jamaah internasional.</p>
+            <ul class="carbon-list">
+              <li data-i18n="c2.b1">Direct Selling, Persuasive Communication &amp; Negotiation</li>
+              <li data-i18n="c2.b2">Operasional 3 Bisnis Keluarga (Otomotif, Properti, Daging)</li>
+              <li data-i18n="c2.b3">1 Tahun Handling Jamaah Umroh &amp; Kolaborasi Muthawwif</li>
+              <li data-i18n="c2.b4">Komunikasi Lintas Budaya (Indonesia, Arab Fasih, Inggris)</li>
+            </ul>
+            <div class="carbon-tools">
+              <span>Direct Sales</span><span>WhatsApp Biz</span><span>Excel/Stats</span><span>AI Tools</span><span>Bahasa Arab</span><span>Hospitality</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE JOURNEY & FAQ ACCORDION -->
+        <div class="faq-block reveal">
+          <div class="eyebrow-row">
+            <span class="red-square"></span>
+            <span class="mono-eyebrow-dark">JOURNEY &amp; FAQ</span>
+          </div>
+
+          <div class="faq-list" id="faqList">
+            <div class="faq-item open">
+              <button type="button" class="faq-q">
+                <span data-i18n="faq.q1">01. Apa pengalaman terbesar saya di lapangan selama ini?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-a">
+                <p data-i18n="faq.a1">Selama 1 tahun di Arab Saudi, saya menangani jamaah umroh secara langsung dan berkolaborasi erat dengan para Muthawwif. Didukung kemampuan Bahasa Arab dari latar belakang menghafal Al-Qur'an, saya terbiasa menjaga ketenangan, koordinasi cepat, dan kepuasan jamaah di situasi nyata.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q">
+                <span data-i18n="faq.q2">02. Bagaimana peran saya di 3 unit bisnis keluarga?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-a">
+                <p data-i18n="faq.a2">Saya membantu operasional harian, komunikasi calon pembeli, dan pemasaran langsung di MahendraAutoHouse (otomotif), Kost Endang Suprapti (properti kos), dan RUMINI Meat Supply (distribusi daging segar)—melatih naluri penjualan, negosiasi, dan kepercayaan pelanggan.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q">
+                <span data-i18n="faq.q3">03. Posisi magang apa yang saya incar di semester 6 ini?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-a">
+                <p data-i18n="faq.a3">Saya terbuka untuk peran magang di bidang UI/UX Design, Business / System Analyst (BPMN &amp; ERD), Digital Marketing / Sales, Business Operations, maupun Hospitality &amp; Client Relations.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q">
+                <span data-i18n="faq.q4">04. Bagaimana cara tercepat menghubungi atau mengajak kolaborasi?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-a">
+                <p data-i18n="faq.a4">Langsung klik tombol WhatsApp (+62 813-2768-2644) atau Gmail (mhndrstory21@gmail.com) di bagian bawah halaman—pesan Anda akan langsung terhubung ke saya tanpa perantara.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: CRISP WHITE EDITORIAL FOOTER & DIRECT CONTACT -->
+    <section id="contact" class="chapter-light footer-contact-section" data-nav-theme="light">
+      <div class="container">
+        <div class="footer-hero reveal">
+          <div class="eyebrow-row">
+            <span class="red-square"></span>
+            <span class="mono-eyebrow">LET'S WORK TOGETHER</span>
+          </div>
+          <h2 class="footer-display" data-i18n="contact.heading">
+            Mari bekerja sama.<br/>Siap berkontribusi.
+          </h2>
+
+          <div class="footer-cta-row">
+            <a
+              href="https://wa.me/6281327682644?text=Halo%20Dimmas%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-dark-avatar"
+            >
+              <img src="images/profile-hd.jpg" alt="" class="btn-mini-avatar" />
+              <span>WhatsApp &bull; +62 813-2768-2644 &rarr;</span>
+            </a>
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=mhndrstory21@gmail.com&su=Halo%20Dimmas%20-%20Terkait%20Portofolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-light-pill"
+            >
+              Gmail &bull; mhndrstory21@gmail.com &rarr;
+            </a>
+            <a
+              href="https://instagram.com/mhndrahsan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-light-pill"
+            >
+              Instagram &bull; @mhndrahsan &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Clean Direct Message Box -->
+        <form class="editorial-form reveal" id="contactForm">
+          <div class="ef-row">
+            <div class="ef-field">
+              <label for="visitorName" data-i18n="contact.nameLabel">NAMA ANDA</label>
+              <input type="text" id="visitorName" required placeholder="Budi Santoso / HRD PT ..." />
+            </div>
+            <div class="ef-field">
+              <label for="visitorEmail" data-i18n="contact.emailLabel">EMAIL ANDA</label>
+              <input type="email" id="visitorEmail" required placeholder="nama@perusahaan.com" />
+            </div>
+          </div>
+          <div class="ef-field">
+            <label for="visitorMessage" data-i18n="contact.msgLabel">PESAN</label>
+            <textarea id="visitorMessage" rows="3" required placeholder="Tulis pesan mengenai magang atau kolaborasi..."></textarea>
+          </div>
+          <div class="ef-actions">
+            <button type="submit" class="btn btn-dark-solid" data-i18n="contact.sendWa">Kirim via WhatsApp &rarr;</button>
+            <button type="button" class="btn btn-light-pill" id="sendGmailBtn" data-i18n="contact.sendGmail">Kirim via Gmail &rarr;</button>
+          </div>
+        </form>
+
+        <!-- Signature Wellspin "Click to spin it again!" Back-to-Top Trigger -->
+        <div class="spin-again-wrap reveal">
+          <div class="handwritten-note">
+            <span>Click to spin it again!</span>
+            <svg viewBox="0 0 60 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6 C26 4, 44 10, 50 26"/><path d="M43 22 L50 26 L54 19"/></svg>
+          </div>
+          <a href="#home" class="spin-again-btn" aria-label="Back to top">
+            <svg class="spin-slow" viewBox="0 0 36 36" fill="none">
+              <path d="M18 3C21 9 23 13 18 18C13 13 15 9 18 3Z" fill="#09090b"/>
+              <path d="M33 18C27 21 23 23 18 18C23 13 27 15 33 18Z" fill="#09090b"/>
+              <path d="M18 33C15 27 13 23 18 18C23 23 21 27 18 33Z" fill="#09090b"/>
+              <path d="M3 18C9 15 13 13 18 18C13 23 9 21 3 18Z" fill="#09090b"/>
+              <circle cx="18" cy="18" r="2.8" fill="#ef4444"/>
+            </svg>
           </a>
-          <a href="#ventures" class="btn btn-soft" data-i18n="hero.ctaProjects">Eksplorasi Ventures</a>
-        </div>
-      </div>
-
-      <!-- Asymmetric Editorial Bento Profile Snapshot (Non-Boxy Layout) -->
-      <div class="container">
-        <div class="snapshot-bento reveal" id="profileSnapshot">
-          <!-- Left: Sculpted Arch Portrait Module -->
-          <div class="bento-photo-card showcase-photo-wrap">
-            <img src="images/profile-hd.jpg" alt="Dimmas Ahsan Mahendra" class="showcase-photo" />
-            <div class="showcase-float-tag">
-              <span>S1 Sistem Informasi &bull; Sem. 6</span>
-            </div>
-            <div class="showcase-photo-badge">
-              <span class="status-dot"></span>
-              <span>Dimmas Ahsan Mahendra</span>
-            </div>
-          </div>
-
-          <!-- Right Column: Split Dark Story Card + Floating Metric Tiles -->
-          <div class="snapshot-right-col">
-            <div class="snapshot-story-card">
-              <div class="showcase-spotlight" id="showcaseSpotlight" aria-hidden="true"></div>
-              <div class="snapshot-story-inner">
-                <div class="snapshot-kicker-row">
-                  <span class="mono-tag-light">// PROFILE SNAPSHOT</span>
-                  <span class="snapshot-live-pill"><span class="live-pulse"></span>Available for Intern</span>
-                </div>
-                <h2 class="showcase-heading" data-i18n="showcase.heading">
-                  Pengalaman bisnis nyata, komunikasi lintas budaya, dan eksekusi penjualan.
-                </h2>
-                <p class="showcase-text" data-i18n="showcase.desc">
-                  Berbekal latar belakang menghafal Al-Qur'an, kefasihan Bahasa Arab, dan 1 tahun melayani jamaah umroh di Arab Saudi, saya menggabungkan empati pelayanan dengan naluri marketing &amp; penjualan yang kuat.
-                </p>
-              </div>
-            </div>
-
-            <div class="showcase-metrics">
-              <div class="s-metric m-blue">
-                <div class="s-metric-val" data-count="3">0</div>
-                <div class="s-metric-lbl" data-i18n="about.m1">Unit Bisnis Keluarga</div>
-              </div>
-              <div class="s-metric m-amber">
-                <div class="s-metric-val" data-count="1" data-suffix=" Yr">0 Yr</div>
-                <div class="s-metric-lbl" data-i18n="about.m2">Pengalaman Arab Saudi</div>
-              </div>
-              <div class="s-metric m-purple">
-                <div class="s-metric-val" data-count="3">0</div>
-                <div class="s-metric-lbl" data-i18n="about.m3">Bahasa Dikuasai</div>
-              </div>
-              <div class="s-metric m-green">
-                <div class="s-metric-val" data-count="6" data-prefix="Sem ">Sem 0</div>
-                <div class="s-metric-lbl" data-i18n="about.m4">Siap Magang</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT & LANGUAGES SECTION -->
-    <section id="about" class="section">
-      <div class="container">
-        <div class="split-header reveal">
-          <div>
-            <span class="mono-tag">// ABOUT ME</span>
-            <h2 class="section-title" data-i18n="about.title">Belajar bisnis langsung dari lapangan.</h2>
-          </div>
-          <p class="section-lead" data-i18n="about.lead">
-            Aktif membantu pengelolaan tiga unit usaha keluarga—<strong>MahendraAutoHouse</strong>, <strong>Kost Endang Suprapti</strong>, dan <strong>RUMINI Meat Supply</strong>—serta melayani jamaah umroh secara langsung di Arab Saudi.
-          </p>
         </div>
 
-        <div class="bento-about">
-          <div class="bento-card bento-aurora reveal">
-            <span class="bento-kicker" data-i18n="about.pillarsTag">CORE FOCUS</span>
-            <div class="pillars-list">
-              <div class="pillar-pill">01 &bull; UI/UX Design</div>
-              <div class="pillar-pill">02 &bull; Business Process</div>
-              <div class="pillar-pill">03 &bull; Web &amp; Database</div>
-              <div class="pillar-pill">04 &bull; Marketing &amp; Sales</div>
-              <div class="pillar-pill">05 &bull; Umrah Hospitality</div>
-            </div>
-            <p class="bento-quote" data-i18n="about.quote">
-              "Kepercayaan pelanggan dibangun dari komunikasi yang jujur, respons cepat, dan konsistensi pelayanan setiap hari."
-            </p>
-          </div>
-
-          <div class="bento-card bento-soft reveal">
-            <span class="bento-kicker" data-i18n="about.langLabel">LANGUAGES &amp; BACKGROUND</span>
-            <div class="lang-rows">
-              <div class="lang-row">
-                <div class="lang-row-top">
-                  <span class="lang-name">Bahasa Indonesia</span>
-                  <span class="lang-badge badge-blue" data-i18n="about.langId">Native</span>
-                </div>
-                <div class="lang-bar"><span data-width="100%"></span></div>
-              </div>
-              <div class="lang-row">
-                <div class="lang-row-top">
-                  <span class="lang-name">العربية (Arabic)</span>
-                  <span class="lang-badge badge-dark" data-i18n="about.langAr">Fluent / Conversational</span>
-                </div>
-                <div class="lang-bar"><span data-width="88%"></span></div>
-              </div>
-              <div class="lang-row">
-                <div class="lang-row-top">
-                  <span class="lang-name">English</span>
-                  <span class="lang-badge badge-muted" data-i18n="about.langEn">Working Proficiency</span>
-                </div>
-                <div class="lang-bar"><span data-width="76%"></span></div>
-              </div>
-            </div>
-            <p class="bento-note" data-i18n="about.tahfidzNote">
-              Didukung latar belakang menghafal Al-Qur'an yang membentuk kedisiplinan, integritas, dan kelancaran komunikasi Bahasa Arab.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FEATURED VENTURES (Interactive Cards + Real HD Video Modal) -->
-    <section id="ventures" class="section section-tinted">
-      <div class="container">
-        <div class="split-header reveal">
-          <div>
-            <span class="mono-tag">// FEATURED VENTURES</span>
-            <h2 class="section-title" data-i18n="ventures.title">Usaha keluarga &amp; pengalaman lapangan.</h2>
-          </div>
-          <p class="section-lead" data-i18n="ventures.subtitle">
-            Klik kartu mana saja untuk menonton cuplikan video HD dan membaca detail peran saya di setiap bidang.
-          </p>
+        <!-- Kinetic Monumental Wordmark -->
+        <div class="footer-wordmark reveal" aria-label="MAHENDRA">
+          <span class="fw-char" style="--i:0">M</span><span class="fw-char" style="--i:1">A</span><span class="fw-char" style="--i:2">H</span><span class="fw-char" style="--i:3">E</span><span class="fw-char" style="--i:4">N</span><span class="fw-char" style="--i:5">D</span><span class="fw-char" style="--i:6">R</span><span class="fw-char" style="--i:7">A</span>
         </div>
 
-        <div class="accordion-gallery reveal" id="accordionGallery">
-          <!-- 1. MahendraAutoHouse -->
-          <article class="acc-card active" data-venture="auto" tabindex="0">
-            <div class="acc-bg" style="background-image: url('images/bg-auto.jpg');"></div>
-            <div class="acc-overlay"></div>
-            <div class="acc-vertical-label">MahendraAutoHouse</div>
-            <div class="acc-content">
-              <div class="acc-top">
-                <span class="acc-number">01</span>
-                <span class="venture-cat" data-i18n="v1.cat">Otomotif</span>
-              </div>
-              <div class="acc-body">
-                <div class="acc-role" data-i18n="v1.role">Bisnis Keluarga &bull; Marketing &amp; Operasional</div>
-                <h3 class="acc-title">MahendraAutoHouse</h3>
-                <p class="acc-desc" data-i18n="v1.desc">
-                  Membantu pemasaran unit otomotif keluarga, komunikasi calon pembeli, penawaran, hingga menjaga kepercayaan pelanggan.
-                </p>
-                <button type="button" class="btn-venture-play" data-venture="auto" data-i18n="ventures.playPill">
-                  Putar Video &amp; Detail &rarr;
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 2. Kost Endang Suprapti -->
-          <article class="acc-card" data-venture="kost" tabindex="0">
-            <div class="acc-bg" style="background-image: url('images/bg-kost.jpg');"></div>
-            <div class="acc-overlay"></div>
-            <div class="acc-vertical-label">Kost Endang Suprapti</div>
-            <div class="acc-content">
-              <div class="acc-top">
-                <span class="acc-number">02</span>
-                <span class="venture-cat" data-i18n="v2.cat">Properti</span>
-              </div>
-              <div class="acc-body">
-                <div class="acc-role" data-i18n="v2.role">Bisnis Keluarga &bull; Pengelolaan Properti</div>
-                <h3 class="acc-title">Kost Endang Suprapti</h3>
-                <p class="acc-desc" data-i18n="v2.desc">
-                  Membantu pengelolaan hunian kos keluarga, promosi ketersediaan kamar, pelayanan penghuni, dan menjaga tingkat hunian.
-                </p>
-                <button type="button" class="btn-venture-play" data-venture="kost" data-i18n="ventures.playPill">
-                  Putar Video &amp; Detail &rarr;
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 3. RUMINI Meat Supply -->
-          <article class="acc-card" data-venture="meat" tabindex="0">
-            <div class="acc-bg" style="background-image: url('images/bg-meat.jpg');"></div>
-            <div class="acc-overlay"></div>
-            <div class="acc-vertical-label">RUMINI Meat Supply</div>
-            <div class="acc-content">
-              <div class="acc-top">
-                <span class="acc-number">03</span>
-                <span class="venture-cat" data-i18n="v3.cat">Suplai Daging</span>
-              </div>
-              <div class="acc-body">
-                <div class="acc-role" data-i18n="v3.role">Bisnis Keluarga &bull; Penjualan &amp; Distribusi</div>
-                <h3 class="acc-title">RUMINI Meat Supply</h3>
-                <p class="acc-desc" data-i18n="v3.desc">
-                  Mendukung penjualan dan distribusi daging segar ke pelanggan maupun mitra usaha dengan ketepatan pesanan dan kualitas terjaga.
-                </p>
-                <button type="button" class="btn-venture-play" data-venture="meat" data-i18n="ventures.playPill">
-                  Putar Video &amp; Detail &rarr;
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 4. Umrah Pilgrim Handling -->
-          <article class="acc-card" data-venture="umrah" tabindex="0">
-            <div class="acc-bg" style="background-image: url('images/bg-umrah.jpg');"></div>
-            <div class="acc-overlay"></div>
-            <div class="acc-vertical-label">Umrah Hospitality</div>
-            <div class="acc-content">
-              <div class="acc-top">
-                <span class="acc-number">04</span>
-                <span class="venture-cat venture-cat-blue" data-i18n="v4.cat">Arab Saudi &bull; 1 Tahun</span>
-              </div>
-              <div class="acc-body">
-                <div class="acc-role" data-i18n="v4.role">Hospitality &amp; Kolaborasi Muthawwif</div>
-                <h3 class="acc-title" data-i18n="v4.title">Handling Jamaah Umroh</h3>
-                <p class="acc-desc" data-i18n="v4.desc">
-                  1 tahun penuh di Arab Saudi menangani jamaah umroh secara langsung, berkolaborasi dengan Muthawwif, dan berkomunikasi aktif dalam Bahasa Arab.
-                </p>
-                <button type="button" class="btn-venture-play" data-venture="umrah" data-i18n="ventures.playPill">
-                  Putar Video &amp; Detail &rarr;
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 5. TRIMME (UI/UX & System Analysis Case Study) -->
-          <article class="acc-card" data-venture="trimme" tabindex="0">
-            <div class="acc-bg" style="background-image: url('images/bg-trimme.jpg');"></div>
-            <div class="acc-overlay"></div>
-            <div class="acc-vertical-label">TRIMME App</div>
-            <div class="acc-content">
-              <div class="acc-top">
-                <span class="acc-number">05</span>
-                <span class="venture-cat venture-cat-blue" data-i18n="v5.cat">UI/UX &amp; ISAD</span>
-              </div>
-              <div class="acc-body">
-                <div class="acc-role" data-i18n="v5.role">Academic Case Study &bull; System Analysis &amp; UI/UX</div>
-                <h3 class="acc-title">TRIMME App</h3>
-                <p class="acc-desc" data-i18n="v5.desc">
-                  Perancangan sistem booking &amp; antrean barbershop end-to-end: mulai dari riset pengguna, BPO &amp; flowchart, ERD, hingga desain UI/UX (Booking, Queue, E-Ticket).
-                </p>
-                <button type="button" class="btn-venture-play" data-venture="trimme" data-i18n="ventures.casePill">
-                  Lihat Studi Kasus &rarr;
-                </button>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERTISE & JOURNEY (Interactive Filterable Bento + Scroll-Drawing Timeline) -->
-    <section id="expertise" class="section">
-      <div class="container">
-        <div class="split-header reveal">
-          <div>
-            <span class="mono-tag">// EXPERTISE &amp; JOURNEY</span>
-            <h2 class="section-title" data-i18n="skills.title">Keahlian &amp; perjalanan pengalaman.</h2>
+        <footer class="footer-meta-bar">
+          <span>&copy; 2026 Dimmas Ahsan Mahendra &bull; S1 Sistem Informasi</span>
+          <div class="footer-meta-links">
+            <button type="button" class="link-btn" id="openCvBtnFooter">View CV</button>
+            <a href="https://wa.me/6281327682644" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://instagram.com/mhndrahsan" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mhndrstory21@gmail.com" target="_blank" rel="noopener noreferrer">Gmail</a>
           </div>
-          <p class="section-lead" data-i18n="skills.lead">
-            Kombinasi kekuatan UI/UX &amp; Business Process, pemasaran langsung, operasional bisnis harian, dan pelayanan lapangan bertaraf internasional.
-          </p>
-        </div>
-
-        <!-- Interactive Filter Tabs -->
-        <div class="exp-filter-bar reveal" role="tablist" aria-label="Filter Expertise">
-          <button type="button" class="exp-tab active" data-filter="all" data-i18n="skills.fAll">Semua</button>
-          <button type="button" class="exp-tab" data-filter="tech" data-i18n="skills.fTech">Tech &amp; Design</button>
-          <button type="button" class="exp-tab" data-filter="business" data-i18n="skills.fBiz">Business &amp; Sales</button>
-          <button type="button" class="exp-tab" data-filter="field" data-i18n="skills.fField">Field &amp; Hospitality</button>
-        </div>
-
-        <div class="skills-bento" id="skillsBento">
-          <div class="skill-box reveal" data-cat="tech">
-            <div class="skill-box-head">
-              <div class="skill-icon-badge icon-blue">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-              </div>
-              <div class="skill-head-meta">
-                <h3 data-i18n="skills.s0Title">UI/UX &amp; Business Process</h3>
-                <span class="skill-pct">88%</span>
-              </div>
-            </div>
-            <div class="skill-meter"><span data-width="88%"></span></div>
-            <div class="chip-wrap">
-              <span class="chip">UI/UX Design</span>
-              <span class="chip">Business Process Modeling</span>
-              <span class="chip">System Analysis</span>
-              <span class="chip">Wireframing &amp; Prototyping</span>
-              <span class="chip">Workflow Optimization</span>
-            </div>
-          </div>
-
-          <div class="skill-box reveal" data-cat="business">
-            <div class="skill-box-head">
-              <div class="skill-icon-badge icon-amber">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
-              </div>
-              <div class="skill-head-meta">
-                <h3 data-i18n="skills.s1Title">Marketing &amp; Sales</h3>
-                <span class="skill-pct">92%</span>
-              </div>
-            </div>
-            <div class="skill-meter"><span data-width="92%"></span></div>
-            <div class="chip-wrap">
-              <span class="chip">Direct Selling</span>
-              <span class="chip">Persuasive Communication</span>
-              <span class="chip">Negotiation</span>
-              <span class="chip">WhatsApp Marketing</span>
-              <span class="chip">Customer Acquisition</span>
-            </div>
-          </div>
-
-          <div class="skill-box reveal" data-cat="business">
-            <div class="skill-box-head">
-              <div class="skill-icon-badge icon-purple">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-              </div>
-              <div class="skill-head-meta">
-                <h3 data-i18n="skills.s2Title">Business Operations</h3>
-                <span class="skill-pct">86%</span>
-              </div>
-            </div>
-            <div class="skill-meter"><span data-width="86%"></span></div>
-            <div class="chip-wrap">
-              <span class="chip">Daily Operations</span>
-              <span class="chip">Property Management</span>
-              <span class="chip">Order Fulfillment</span>
-              <span class="chip">Client Retention</span>
-              <span class="chip">Problem Solving</span>
-            </div>
-          </div>
-
-          <div class="skill-box reveal" data-cat="field">
-            <div class="skill-box-head">
-              <div class="skill-icon-badge icon-green">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </div>
-              <div class="skill-head-meta">
-                <h3 data-i18n="skills.s3Title">Hospitality &amp; Field Ops</h3>
-                <span class="skill-pct">95%</span>
-              </div>
-            </div>
-            <div class="skill-meter"><span data-width="95%"></span></div>
-            <div class="chip-wrap">
-              <span class="chip">Umrah Pilgrim Handling</span>
-              <span class="chip">Muthawwif Collaboration</span>
-              <span class="chip">Group Coordination</span>
-              <span class="chip">Cross-Cultural Service</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Scroll-Drawing Editorial Timeline -->
-        <div class="timeline-wrap" id="journeyTimeline">
-          <div class="timeline-track" aria-hidden="true">
-            <div class="timeline-progress" id="timelineProgress"></div>
-          </div>
-
-          <div class="timeline-item reveal">
-            <div class="timeline-node"><span class="node-ring"></span></div>
-            <div class="timeline-card">
-              <div class="timeline-top">
-                <span class="journey-tag" data-i18n="exp.p1">1 Tahun &bull; Arab Saudi</span>
-                <span class="timeline-num">01</span>
-              </div>
-              <h3 data-i18n="exp.t1">Handling Jamaah Umroh &amp; Muthawwif</h3>
-              <p class="journey-desc" data-i18n="exp.d1">
-                Menangani dan melayani kebutuhan jamaah umroh secara langsung selama 1 tahun di Arab Saudi, berkolaborasi erat dengan Muthawwif lokal, serta aktif menggunakan Bahasa Arab di lapangan.
-              </p>
-              <div class="timeline-pills">
-                <span>International Field Exp.</span>
-                <span>Muthawwif Collab</span>
-                <span>Fluent Arabic</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item reveal">
-            <div class="timeline-node"><span class="node-ring"></span></div>
-            <div class="timeline-card">
-              <div class="timeline-top">
-                <span class="journey-tag" data-i18n="exp.p2">Berjalan &bull; Indonesia</span>
-                <span class="timeline-num">02</span>
-              </div>
-              <h3 data-i18n="exp.t2">Operasional &amp; Marketing Bisnis Keluarga</h3>
-              <p class="journey-desc" data-i18n="exp.d2">
-                Membantu pemasaran, komunikasi pelanggan, dan kelancaran operasional di MahendraAutoHouse (otomotif), Kost Endang Suprapti (properti), dan RUMINI Meat Supply (distribusi daging segar).
-              </p>
-              <div class="timeline-pills">
-                <span>MahendraAutoHouse</span>
-                <span>Kost Endang Suprapti</span>
-                <span>RUMINI Meat Supply</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item reveal">
-            <div class="timeline-node"><span class="node-ring"></span></div>
-            <div class="timeline-card">
-              <div class="timeline-top">
-                <span class="journey-tag" data-i18n="exp.p3">S1 Sistem Informasi &bull; Semester 6</span>
-                <span class="timeline-num">03</span>
-              </div>
-              <h3 data-i18n="exp.t3">Mahasiswa Sistem Informasi &amp; Tahfidz Al-Qur'an</h3>
-              <p class="journey-desc" data-i18n="exp.d3">
-                Mempelajari UI/UX Design, Business Process Modeling, dan analisis sistem informasi untuk memecahkan masalah bisnis secara terstruktur. Siap magang di bidang UI/UX, Business Analyst, Marketing, maupun Operations.
-              </p>
-              <div class="timeline-pills">
-                <span>UI/UX &amp; BPMN</span>
-                <span>TRIMME Case Study</span>
-                <span>Tahfidz Background</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Tools & Tech Stack Strip -->
-        <div class="tools-block reveal">
-          <div class="tools-header">
-            <span class="mono-tag">// TOOLS &amp; TECH STACK</span>
-            <p class="tools-sub" data-i18n="tools.sub">Perangkat coding, desain, analisis sistem, dan bisnis yang saya gunakan sehari-hari.</p>
-          </div>
-          <div class="tools-grid">
-            <div class="tool-pill tool-vscode">
-              <svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline class="ic-l" points="8 6 2 12 8 18"/><polyline class="ic-r" points="16 6 22 12 16 18"/></svg>
-              <span>VS Code</span>
-            </div>
-            <div class="tool-pill tool-figma">
-              <svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="6" height="6" rx="3"/><rect x="12" y="3" width="6" height="6" rx="3"/><rect x="6" y="9" width="6" height="6" rx="3"/><circle cx="15" cy="12" r="3"/><path d="M6 18a3 3 0 0 1 3-3h3v3a3 3 0 0 1-6 0z"/></svg>
-              <span>Figma</span>
-            </div>
-            <div class="tool-pill tool-web">
-              <svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2.5 12h19"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>
-              <span>HTML / CSS / JS</span>
-            </div>
-            <div class="tool-pill tool-php">
-              <svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-              <span>PHP</span>
-            </div>
-            <div class="tool-pill tool-sql">
-              <svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
-              <span>MySQL &amp; SQL</span>
-            </div>
-            <div class="tool-pill tool-bpmn">
-              <svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="6" rx="1.5"/><rect x="15" y="14" width="6" height="6" rx="1.5"/><path d="M9 7h4a2 2 0 0 1 2 2v5"/></svg>
-              <span>BPMN &amp; Flowchart</span>
-            </div>
-            <div class="tool-pill tool-erd">
-              <svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a2 2 0 0 1 2 2V14"/><path d="M6.5 10v4a2 2 0 0 0 2 2H14"/></svg>
-              <span>ERD &amp; Normalization</span>
-            </div>
-            <div class="tool-pill tool-git">
-              <svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7"/><path d="M18 8.5a6 6 0 0 1-6 6H6"/></svg>
-              <span>Git &amp; GitHub</span>
-            </div>
-            <div class="tool-pill tool-stats">
-              <svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"><line class="bar-1" x1="6" y1="20" x2="6" y2="13"/><line class="bar-2" x1="12" y1="20" x2="12" y2="8"/><line class="bar-3" x1="18" y1="20" x2="18" y2="4"/></svg>
-              <span>Statistics &amp; Excel</span>
-            </div>
-            <div class="tool-pill tool-ai">
-              <svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"/></svg>
-              <span>AI Tools</span>
-            </div>
-            <div class="tool-pill tool-wa">
-              <svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              <span>WhatsApp Business</span>
-            </div>
-            <div class="tool-pill tool-gws">
-              <svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-              <span>Google Workspace</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HOW I CAN HELP (Value Proposition for Internship & Business) -->
-    <section id="services" class="section section-tinted">
-      <div class="container">
-        <div class="split-header reveal">
-          <div>
-            <span class="mono-tag">// HOW I CAN HELP</span>
-            <h2 class="section-title" data-i18n="help.title">Nilai tambah untuk tim &amp; bisnis Anda.</h2>
-          </div>
-          <p class="section-lead" data-i18n="help.lead">
-            Siap langsung berkontribusi dalam program magang maupun proyek kolaborasi dengan kombinasi skill teknis Sistem Informasi dan pengalaman bisnis lapangan.
-          </p>
-        </div>
-
-        <div class="help-grid">
-          <div class="help-card reveal">
-            <span class="help-num">01</span>
-            <h3 data-i18n="help.h1Title">UI/UX &amp; Web Prototyping</h3>
-            <p data-i18n="help.h1Desc">
-              Merancang antarmuka aplikasi yang bersih di Figma, melakukan riset pengguna, serta membangun prototipe web responsif menggunakan HTML, CSS, JavaScript, dan PHP/MySQL.
-            </p>
-          </div>
-
-          <div class="help-card reveal">
-            <span class="help-num">02</span>
-            <h3 data-i18n="help.h2Title">Business Process &amp; System Analysis</h3>
-            <p data-i18n="help.h2Desc">
-              Memetakan alur proses bisnis (BPO/BPMN), merancang ERD &amp; normalisasi database, serta membantu menerjemahkan kebutuhan operasional menjadi solusi sistem yang rapi.
-            </p>
-          </div>
-
-          <div class="help-card reveal">
-            <span class="help-num">03</span>
-            <h3 data-i18n="help.h3Title">Marketing, Sales &amp; Client Care</h3>
-            <p data-i18n="help.h3Desc">
-              Terbiasa terjun langsung menjual produk, menangani negosiasi pelanggan, dan memberikan pelayanan lintas budaya (Bahasa Indonesia &amp; Bahasa Arab) dengan empati tinggi.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- DARK ROUNDED CONTACT BANNER (Signature Antigravity Scroll-Scale Block) -->
-    <section id="contact" class="section contact-section">
-      <div class="container">
-        <div class="dark-contact-banner reveal-scale" id="darkContactBanner">
-          <canvas id="contactParticles" class="contact-particles" aria-hidden="true"></canvas>
-          <div class="contact-banner-grid">
-            <div class="contact-banner-left">
-              <span class="mono-tag-light">// LET'S WORK TOGETHER</span>
-              <h2 class="contact-banner-title" data-i18n="contact.heading">
-                Mari berdiskusi soal peluang magang atau kolaborasi bisnis.
-              </h2>
-              <p class="contact-banner-sub" data-i18n="contact.sub">
-                Klik langsung WhatsApp atau Gmail di bawah ini untuk terhubung dengan saya secara instan.
-              </p>
-
-              <div class="direct-contact-pills">
-                <a
-                  href="https://wa.me/6281327682644?text=Halo%20Dimmas%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-white"
-                >
-                  WhatsApp &bull; +62 813-2768-2644 &rarr;
-                </a>
-                <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=mhndrstory21@gmail.com&su=Halo%20Dimmas%20-%20Terkait%20Portofolio"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-glass-dark"
-                >
-                  Gmail &bull; mhndrstory21@gmail.com &rarr;
-                </a>
-                <a
-                  href="https://instagram.com/mhndrahsan"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-glass-dark"
-                >
-                  Instagram &bull; @mhndrahsan &rarr;
-                </a>
-              </div>
-            </div>
-
-            <form class="dark-contact-form" id="contactForm">
-              <div class="form-group">
-                <label for="visitorName" data-i18n="contact.nameLabel">Nama Anda</label>
-                <input type="text" id="visitorName" name="name" required placeholder="Contoh: Budi Santoso / HRD PT ..." />
-              </div>
-              <div class="form-group">
-                <label for="visitorEmail" data-i18n="contact.emailLabel">Email Anda</label>
-                <input type="email" id="visitorEmail" name="email" required placeholder="nama@perusahaan.com" />
-              </div>
-              <div class="form-group">
-                <label for="visitorMessage" data-i18n="contact.msgLabel">Pesan</label>
-                <textarea id="visitorMessage" name="message" rows="3" required placeholder="Tulis pesan mengenai magang atau kolaborasi..."></textarea>
-              </div>
-              <div class="form-actions">
-                <button type="submit" class="btn btn-white" data-i18n="contact.sendWa">Kirim via WhatsApp</button>
-                <button type="button" class="btn btn-glass-dark" id="sendGmailBtn" data-i18n="contact.sendGmail">Kirim via Gmail</button>
-              </div>
-            </form>
-          </div>
-        </div>
+        </footer>
       </div>
     </section>
   </main>
 
-  <!-- Monumental Interactive Footer Wordmark -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-wordmark reveal" aria-label="MAHENDRA">
-        <span class="fw-char" style="--i:0">M</span><span class="fw-char" style="--i:1">A</span><span class="fw-char" style="--i:2">H</span><span class="fw-char" style="--i:3">E</span><span class="fw-char" style="--i:4">N</span><span class="fw-char" style="--i:5">D</span><span class="fw-char" style="--i:6">R</span><span class="fw-char" style="--i:7">A</span>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 Dimmas Ahsan Mahendra</span>
-        <div class="footer-links">
-          <a href="https://wa.me/6281327682644" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mhndrstory21@gmail.com" target="_blank" rel="noopener noreferrer">Gmail</a>
-          <a href="https://instagram.com/mhndrahsan" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="#home">Back to top &uarr;</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- CV Preview Modal -->
+  <!-- CV PREVIEW MODAL -->
   <div class="modal-backdrop" id="cvModal" aria-hidden="true">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
       <div class="modal-header">
@@ -711,24 +566,25 @@
         <p><strong>Peran:</strong> Mahasiswa S1 Sistem Informasi (Semester 6) &bull; UI/UX, Business Process, Marketing &amp; Sales</p>
         <p><strong>Kontak:</strong> mhndrstory21@gmail.com &bull; +62 813-2768-2644 &bull; IG: @mhndrahsan</p>
         <hr class="modal-divider" />
-        <h4>Pengalaman Utama</h4>
+        <h4>Pengalaman &amp; Studi Kasus</h4>
         <ul>
           <li><strong>Umrah Pilgrim Handling (Arab Saudi, 1 Tahun):</strong> Melayani jamaah umroh secara langsung &amp; berkolaborasi dengan Muthawwif.</li>
           <li><strong>MahendraAutoHouse:</strong> Pemasaran &amp; layanan pelanggan bisnis otomotif keluarga.</li>
           <li><strong>Kost Endang Suprapti:</strong> Pengelolaan &amp; promosi properti hunian kos keluarga.</li>
           <li><strong>RUMINI Meat Supply:</strong> Penjualan &amp; distribusi suplai daging segar.</li>
+          <li><strong>TRIMME App (ISAD Case Study):</strong> User Research, BPO/BPMN, ERD &amp; UI/UX Prototype.</li>
         </ul>
         <h4>Keahlian &amp; Bahasa</h4>
-        <p>UI/UX Design, Business Process Modeling, Analisis Sistem, Marketing &amp; Sales, Negosiasi, Operasional Bisnis, Pelayanan Jamaah, Bahasa Indonesia (Native), Bahasa Arab (Fluent — latar belakang Tahfidz Al-Qur'an), Bahasa Inggris.</p>
+        <p>VS Code, Figma, HTML/CSS/JS, PHP, MySQL, BPMN, ERD, Marketing &amp; Sales, Bahasa Indonesia (Native), Bahasa Arab (Fluent — Tahfidz Al-Qur'an), Bahasa Inggris.</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-dark" onclick="window.print()">Print / Simpan PDF</button>
-        <button type="button" class="btn btn-soft" id="closeCvBtnFooter">Tutup</button>
+        <button type="button" class="btn btn-dark-solid" onclick="window.print()">Print / Simpan PDF</button>
+        <button type="button" class="btn btn-light-pill" id="closeCvBtnFooter">Tutup</button>
       </div>
     </div>
   </div>
 
-  <!-- Venture Detail & Real HD Video Modal -->
+  <!-- VENTURE DETAIL & REAL HD VIDEO MODAL -->
   <div class="modal-backdrop" id="ventureModal" aria-hidden="true">
     <div class="modal-box venture-modal-box" role="dialog" aria-modal="true" aria-labelledby="ventureModalTitle">
       <button type="button" class="modal-close venture-close" id="closeVentureBtn" aria-label="Close">&times;</button>
@@ -748,14 +604,15 @@
 
         <div class="modal-footer">
           <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-white" id="ventureModalWa">
-            Diskusi via WhatsApp
+            Diskusi via WhatsApp &rarr;
           </a>
-          <button type="button" class="btn btn-glass-dark" id="closeVentureBtnFooter">Tutup</button>
+          <button type="button" class="btn btn-outline-dark" id="closeVentureBtnFooter">Tutup</button>
         </div>
       </div>
     </div>
   </div>
 
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

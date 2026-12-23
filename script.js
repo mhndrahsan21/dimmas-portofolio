@@ -1,597 +1,539 @@
 // Bilingual Dictionary (ID / EN)
 const translations = {
   id: {
-    "nav.home": "Home",
-    "nav.about": "About",
-    "nav.ventures": "Ventures",
-    "nav.expertise": "Expertise",
+    "nav.menu": "Menu",
     "nav.contact": "Contact",
+    "nav.home": "Home",
+    "nav.works": "Selected Works",
+    "nav.profile": "Profile & Strengths",
+    "nav.expertise": "Expertise & FAQ",
     "nav.resume": "View CV",
-    "hero.announcement": "Mahasiswa Sistem Informasi Sem. 6 • UI/UX, Business Process & Marketing",
     "hero.greeting": "Halo, saya",
     "hero.bio":
-      "Mahasiswa Sistem Informasi semester 6 dengan fokus pada UI/UX Design, Business Process, dan Marketing. Aktif membantu tiga lini bisnis keluarga serta berpengalaman 1 tahun menangani jamaah umroh di Arab Saudi.",
-    "hero.ctaWa": "Hubungi WhatsApp",
-    "hero.ctaProjects": "Eksplorasi Ventures",
-    "showcase.heading": "Pengalaman bisnis nyata, komunikasi lintas budaya, dan eksekusi penjualan.",
-    "showcase.desc":
-      "Berbekal latar belakang menghafal Al-Qur'an, kefasihan Bahasa Arab, dan 1 tahun melayani jamaah umroh di Arab Saudi, saya menggabungkan empati pelayanan dengan naluri marketing & penjualan yang kuat.",
-    "about.m1": "Unit Bisnis Keluarga",
-    "about.m2": "Pengalaman Arab Saudi",
-    "about.m3": "Bahasa Dikuasai",
-    "about.m4": "Siap Magang",
-    "about.title": "Belajar bisnis langsung dari lapangan.",
-    "about.lead":
-      "Aktif membantu pengelolaan tiga unit usaha keluarga—<strong>MahendraAutoHouse</strong>, <strong>Kost Endang Suprapti</strong>, dan <strong>RUMINI Meat Supply</strong>—serta melayani jamaah umroh secara langsung di Arab Saudi.",
-    "about.pillarsTag": "CORE FOCUS",
-    "about.quote":
-      '"Kepercayaan pelanggan dibangun dari komunikasi yang jujur, respons cepat, dan konsistensi pelayanan setiap hari."',
-    "about.langLabel": "LANGUAGES & BACKGROUND",
-    "about.langId": "Native",
-    "about.langAr": "Fasih / Percakapan",
-    "about.langEn": "Menengah",
-    "about.tahfidzNote":
-      "Didukung latar belakang menghafal Al-Qur'an yang membentuk kedisiplinan, integritas, dan kelancaran komunikasi Bahasa Arab.",
-    "ventures.title": "Usaha keluarga & pengalaman lapangan.",
-    "ventures.subtitle":
-      "Klik kartu mana saja untuk menonton cuplikan video HD dan membaca detail peran saya di setiap bidang.",
-    "ventures.playPill": "Putar Video & Detail &rarr;",
-    "ventures.casePill": "Lihat Studi Kasus &rarr;",
-    "v1.cat": "Otomotif",
+      "Menggabungkan pengalaman nyata di 3 bisnis keluarga, 1 tahun handling jamaah umroh di Arab Saudi, serta keahlian UI/UX Design, Business Process & Marketing.",
+    "hero.ctaWorks": "Lihat Selected Works &darr;",
+    "about.m1": "Family Ventures",
+    "about.m2": "Saudi Arabia",
+    "about.m3": "Languages",
+    "works.heading": "Bisnis nyata, pelayanan lapangan, dan desain sistem yang bergerak maju.",
+    "works.sub": "Klik kartu mana saja untuk menonton video HD & detail studi kasus.",
+    "works.watchBtn": "Watch Video & Case &rarr;",
+    "v1.cat": "AUTOMOTIVE",
     "v1.role": "Bisnis Keluarga • Marketing & Operasional",
     "v1.desc":
-      "Membantu pemasaran unit otomotif keluarga, komunikasi calon pembeli, penawaran, hingga menjaga kepercayaan pelanggan.",
-    "v2.cat": "Properti",
+      "Membantu pemasaran unit kendaraan keluarga, komunikasi persuasif dengan calon pembeli, negosiasi penawaran, dan menjaga kepuasan pelanggan.",
+    "v2.cat": "PROPERTY",
     "v2.role": "Bisnis Keluarga • Pengelolaan Properti",
     "v2.desc":
-      "Membantu pengelolaan hunian kos keluarga, promosi ketersediaan kamar, pelayanan penghuni, dan menjaga tingkat hunian.",
-    "v3.cat": "Suplai Daging",
+      "Membantu pengelolaan properti hunian kos keluarga, promosi ketersediaan kamar, pelayanan penghuni, dan menjaga tingkat hunian optimal.",
+    "v3.cat": "F&B SUPPLY",
     "v3.role": "Bisnis Keluarga • Penjualan & Distribusi",
     "v3.desc":
-      "Mendukung penjualan dan distribusi daging segar ke pelanggan maupun mitra usaha dengan ketepatan pesanan dan kualitas terjaga.",
-    "v4.cat": "Arab Saudi • 1 Tahun",
+      "Mendukung penjualan dan distribusi daging segar ke pelanggan rumah tangga maupun mitra usaha dengan ketepatan pesanan dan kualitas konsisten.",
+    "v4.cat": "SAUDI ARABIA • 1 YR",
     "v4.title": "Handling Jamaah Umroh",
     "v4.role": "Hospitality & Kolaborasi Muthawwif",
     "v4.desc":
-      "1 tahun penuh di Arab Saudi menangani jamaah umroh secara langsung, berkolaborasi dengan Muthawwif, dan berkomunikasi aktif dalam Bahasa Arab.",
+      "Pengalaman 1 tahun penuh di Arab Saudi melayani jamaah umroh secara langsung, berkolaborasi erat dengan Muthawwif, dan berkomunikasi aktif dalam Bahasa Arab.",
     "v5.cat": "UI/UX & ISAD",
     "v5.role": "Studi Kasus Kuliah • Analisis Sistem & UI/UX",
     "v5.desc":
-      "Perancangan sistem booking & antrean barbershop end-to-end: mulai dari riset pengguna, BPO & flowchart, ERD, hingga desain UI/UX (Booking, Queue, E-Ticket).",
-    "skills.title": "Keahlian & perjalanan pengalaman.",
-    "skills.lead":
-      "Kombinasi kekuatan UI/UX & Business Process, pemasaran langsung, operasional bisnis harian, dan pelayanan lapangan bertaraf internasional.",
-    "skills.fAll": "Semua",
-    "skills.fTech": "Tech & Design",
-    "skills.fBiz": "Business & Sales",
-    "skills.fField": "Field & Hospitality",
-    "skills.s0Title": "UI/UX & Business Process",
-    "skills.s1Title": "Marketing & Sales",
-    "skills.s2Title": "Business Operations",
-    "skills.s3Title": "Hospitality & Field Ops",
-    "exp.p1": "1 Tahun • Arab Saudi",
-    "exp.t1": "Handling Jamaah Umroh & Muthawwif",
-    "exp.d1":
-      "Menangani dan melayani kebutuhan jamaah umroh secara langsung selama 1 tahun di Arab Saudi, berkolaborasi erat dengan Muthawwif lokal, serta aktif menggunakan Bahasa Arab di lapangan.",
-    "exp.p2": "Berjalan • Indonesia",
-    "exp.t2": "Operasional & Marketing Bisnis Keluarga",
-    "exp.d2":
-      "Membantu pemasaran, komunikasi pelanggan, dan kelancaran operasional di MahendraAutoHouse (otomotif), Kost Endang Suprapti (properti), dan RUMINI Meat Supply (distribusi daging segar).",
-    "exp.p3": "S1 Sistem Informasi • Semester 6",
-    "exp.t3": "Mahasiswa Sistem Informasi & Tahfidz Al-Qur'an",
-    "exp.d3":
-      "Mempelajari UI/UX Design, Business Process Modeling, dan analisis sistem informasi untuk memecahkan masalah bisnis secara terstruktur. Siap magang di bidang UI/UX, Business Analyst, Marketing, maupun Operations.",
-    "contact.heading": "Mari berdiskusi soal peluang magang atau kolaborasi bisnis.",
-    "tools.sub": "Perangkat coding, desain, analisis sistem, dan bisnis yang saya gunakan sehari-hari.",
-    "help.title": "Nilai tambah untuk tim & bisnis Anda.",
-    "help.lead": "Siap langsung berkontribusi dalam program magang maupun proyek kolaborasi dengan kombinasi skill teknis Sistem Informasi dan pengalaman bisnis lapangan.",
-    "help.h1Title": "UI/UX & Web Prototyping",
-    "help.h1Desc": "Merancang antarmuka aplikasi yang bersih di Figma, melakukan riset pengguna, serta membangun prototipe web responsif menggunakan HTML, CSS, JavaScript, dan PHP/MySQL.",
-    "help.h2Title": "Business Process & System Analysis",
-    "help.h2Desc": "Memetakan alur proses bisnis (BPO/BPMN), merancang ERD & normalisasi database, serta membantu menerjemahkan kebutuhan operasional menjadi solusi sistem yang rapi.",
-    "help.h3Title": "Marketing, Sales & Client Care",
-    "help.h3Desc": "Terbiasa terjun langsung menjual produk, menangani negosiasi pelanggan, dan memberikan pelayanan lintas budaya (Bahasa Indonesia & Bahasa Arab) dengan empati tinggi.",
-    "contact.sub": "Klik langsung WhatsApp atau Gmail di bawah ini untuk terhubung dengan saya secara instan.",
-    "contact.nameLabel": "Nama Anda",
-    "contact.emailLabel": "Email Anda",
-    "contact.msgLabel": "Pesan",
-    "contact.sendWa": "Kirim via WhatsApp",
-    "contact.sendGmail": "Kirim via Gmail",
+      "Perancangan sistem booking & antrean barbershop end-to-end: riset pengguna, BPO & flowchart, ERD & normalisasi, hingga prototipe UI/UX interaktif.",
+    "sw.t0": "Business & Sales",
+    "sw.t1": "UI/UX & ISAD",
+    "sw.t2": "Umrah & Arabic",
+    "sw.t3": "Languages & Values",
+    "exp.heading": "Dari analisis sistem hingga eksekusi pemasaran di lapangan.",
+    "c1.title": "UI/UX, Coding & System Analysis",
+    "c1.sub": "Pondasi teknis S1 Sistem Informasi untuk merancang produk digital dan proses bisnis yang terstruktur.",
+    "c1.b1": "UI/UX Design, Wireframing & Prototyping (Figma)",
+    "c1.b2": "Business Process Modeling (BPO / BPMN) & Flowchart",
+    "c1.b3": "Database ERD, Normalization & MySQL / SQL",
+    "c1.b4": "Web Development (VS Code, HTML/CSS/JS, PHP, Git)",
+    "c2.title": "Marketing, Business Ops & Hospitality",
+    "c2.sub": "Pengalaman lapangan langsung menjual produk, mengelola pelanggan, dan melayani jamaah internasional.",
+    "c2.b1": "Direct Selling, Persuasive Communication & Negotiation",
+    "c2.b2": "Operasional 3 Bisnis Keluarga (Otomotif, Properti, Daging)",
+    "c2.b3": "1 Tahun Handling Jamaah Umroh & Kolaborasi Muthawwif",
+    "c2.b4": "Komunikasi Lintas Budaya (Indonesia, Arab Fasih, Inggris)",
+    "faq.q1": "01. Apa pengalaman terbesar saya di lapangan selama ini?",
+    "faq.a1":
+      "Selama 1 tahun di Arab Saudi, saya menangani jamaah umroh secara langsung dan berkolaborasi erat dengan para Muthawwif. Didukung kemampuan Bahasa Arab dari latar belakang menghafal Al-Qur'an, saya terbiasa menjaga ketenangan, koordinasi cepat, dan kepuasan jamaah di situasi nyata.",
+    "faq.q2": "02. Bagaimana peran saya di 3 unit bisnis keluarga?",
+    "faq.a2":
+      "Saya membantu operasional harian, komunikasi calon pembeli, dan pemasaran langsung di MahendraAutoHouse (otomotif), Kost Endang Suprapti (properti kos), dan RUMINI Meat Supply (distribusi daging segar)—melatih naluri penjualan, negosiasi, dan kepercayaan pelanggan.",
+    "faq.q3": "03. Posisi magang apa yang saya incar di semester 6 ini?",
+    "faq.a3":
+      "Saya terbuka untuk peran magang di bidang UI/UX Design, Business / System Analyst (BPMN & ERD), Digital Marketing / Sales, Business Operations, maupun Hospitality & Client Relations.",
+    "faq.q4": "04. Bagaimana cara tercepat menghubungi atau mengajak kolaborasi?",
+    "faq.a4":
+      "Langsung klik tombol WhatsApp (+62 813-2768-2644) atau Gmail (mhndrstory21@gmail.com) di bagian bawah halaman—pesan Anda akan langsung terhubung ke saya tanpa perantara.",
+    "contact.heading": "Mari bekerja sama.<br/>Siap berkontribusi.",
+    "contact.nameLabel": "NAMA ANDA",
+    "contact.emailLabel": "EMAIL ANDA",
+    "contact.msgLabel": "PESAN",
+    "contact.sendWa": "Kirim via WhatsApp &rarr;",
+    "contact.sendGmail": "Kirim via Gmail &rarr;",
   },
   en: {
-    "nav.home": "Home",
-    "nav.about": "About",
-    "nav.ventures": "Ventures",
-    "nav.expertise": "Expertise",
+    "nav.menu": "Menu",
     "nav.contact": "Contact",
+    "nav.home": "Home",
+    "nav.works": "Selected Works",
+    "nav.profile": "Profile & Strengths",
+    "nav.expertise": "Expertise & FAQ",
     "nav.resume": "View CV",
-    "hero.announcement": "Information Systems Student (Sem. 6) • UI/UX, Business Process & Marketing",
     "hero.greeting": "Hello, I'm",
     "hero.bio":
-      "6th-semester Information Systems student focused on UI/UX Design, Business Process, and Marketing. Actively supporting three family businesses alongside 1 year of on-site Umrah pilgrim handling in Saudi Arabia.",
-    "hero.ctaWa": "Chat on WhatsApp",
-    "hero.ctaProjects": "Explore Ventures",
-    "showcase.heading": "Real-world business experience, cross-cultural communication, and sales execution.",
-    "showcase.desc":
-      "Backed by a Qur'an memorization background, Arabic fluency, and 1 year serving Umrah pilgrims in Saudi Arabia, I combine service empathy with strong marketing & sales instincts.",
-    "about.m1": "Family Business Units",
-    "about.m2": "Saudi Arabia Exp.",
-    "about.m3": "Languages Spoken",
-    "about.m4": "Ready for Intern",
-    "about.title": "Learning business directly in the field.",
-    "about.lead":
-      "Actively supporting three family ventures—<strong>MahendraAutoHouse</strong>, <strong>Kost Endang Suprapti</strong>, and <strong>RUMINI Meat Supply</strong>—alongside 1 year of direct Umrah hospitality in Saudi Arabia.",
-    "about.pillarsTag": "CORE FOCUS",
-    "about.quote":
-      '"Customer trust is built through honest communication, fast response, and consistent service every single day."',
-    "about.langLabel": "LANGUAGES & BACKGROUND",
-    "about.langId": "Native",
-    "about.langAr": "Fluent / Conversational",
-    "about.langEn": "Working Proficiency",
-    "about.tahfidzNote":
-      "Supported by a Qur'an memorization background that shaped discipline, integrity, and strong Arabic communication.",
-    "ventures.title": "Family ventures & field experience.",
-    "ventures.subtitle":
-      "Click any card to watch an HD showcase clip and explore my hands-on role in each industry.",
-    "ventures.playPill": "Watch Video & Details &rarr;",
-    "ventures.casePill": "View Case Study &rarr;",
-    "v1.cat": "Automotive",
+      "Combining hands-on experience across 3 family businesses, 1 year of Umrah pilgrim handling in Saudi Arabia, and Information Systems expertise in UI/UX, Business Process & Marketing.",
+    "hero.ctaWorks": "Explore Selected Works &darr;",
+    "about.m1": "Family Ventures",
+    "about.m2": "Saudi Arabia",
+    "about.m3": "Languages",
+    "works.heading": "Real ventures, field hospitality, and system design that move ideas forward.",
+    "works.sub": "Click any card to watch its HD showcase video & full case study.",
+    "works.watchBtn": "Watch Video & Case &rarr;",
+    "v1.cat": "AUTOMOTIVE",
     "v1.role": "Family Business • Marketing & Operations",
     "v1.desc":
-      "Supporting family automotive marketing, direct buyer communication, unit inquiries, and long-term customer trust.",
-    "v2.cat": "Property",
+      "Supporting family vehicle marketing, persuasive buyer communication, deal negotiation, and long-term customer satisfaction.",
+    "v2.cat": "PROPERTY",
     "v2.role": "Family Business • Property Management",
     "v2.desc":
-      "Assisting with boarding house management, room promotion, tenant relations, and maintaining high occupancy.",
-    "v3.cat": "Meat Supply",
+      "Assisting in managing our family boarding house, room promotions, tenant hospitality, and maintaining high occupancy.",
+    "v3.cat": "F&B SUPPLY",
     "v3.role": "Family Business • Sales & Distribution",
     "v3.desc":
-      "Supporting fresh meat sales and distribution to household and business buyers with accurate, quality fulfillment.",
-    "v4.cat": "Saudi Arabia • 1 Year",
+      "Supporting fresh meat sales and distribution to household and business buyers with accurate orders and consistent quality.",
+    "v4.cat": "SAUDI ARABIA • 1 YR",
     "v4.title": "Umrah Pilgrim Handling",
     "v4.role": "Hospitality & Muthawwif Collaboration",
     "v4.desc":
-      "One full year in Saudi Arabia serving Umrah pilgrims directly, collaborating with Muthawwifs, and communicating actively in Arabic.",
+      "One full year in Saudi Arabia serving Umrah pilgrims directly, collaborating closely with Muthawwifs, and communicating fluently in Arabic.",
     "v5.cat": "UI/UX & ISAD",
     "v5.role": "Academic Case Study • System Analysis & UI/UX",
     "v5.desc":
-      "End-to-end barbershop booking & queue management system design: user research, BPO & flowcharts, ERD, and interactive UI/UX screens (Booking, Queue, E-Ticket).",
-    "skills.title": "Skills & experience journey.",
-    "skills.lead":
-      "Combining UI/UX & Business Process, direct sales strength, daily business operations, and international on-site hospitality.",
-    "skills.fAll": "All",
-    "skills.fTech": "Tech & Design",
-    "skills.fBiz": "Business & Sales",
-    "skills.fField": "Field & Hospitality",
-    "skills.s0Title": "UI/UX & Business Process",
-    "skills.s1Title": "Marketing & Sales",
-    "skills.s2Title": "Business Operations",
-    "skills.s3Title": "Hospitality & Field Ops",
-    "exp.p1": "1 Year • Saudi Arabia",
-    "exp.t1": "Umrah Pilgrim Handling & Muthawwif",
-    "exp.d1":
-      "Directly assisted and served Umrah pilgrims for 1 year in Saudi Arabia, collaborating closely with local Muthawwifs and communicating fluently in Arabic.",
-    "exp.p2": "Ongoing • Indonesia",
-    "exp.t2": "Family Business Operations & Marketing",
-    "exp.d2":
-      "Supporting marketing, customer communication, and daily operations across MahendraAutoHouse (automotive), Kost Endang Suprapti (property), and RUMINI Meat Supply.",
-    "exp.p3": "B.Sc. Information Systems • Sem. 6",
-    "exp.t3": "Information Systems Student & Tahfidz Al-Qur'an",
-    "exp.d3":
-      "Studying UI/UX Design, Business Process Modeling, and Information Systems analysis to solve real business problems. Ready for internships in UI/UX, Business Analysis, Marketing, or Operations.",
-    "contact.heading": "Let's discuss internship opportunities or business collaborations.",
-    "tools.sub": "Coding, design, system analysis, and business tools I use across coursework and ventures.",
-    "help.title": "How I can add value to your team.",
-    "help.lead": "Ready to contribute immediately to internships or business collaborations by combining Information Systems technical skills with real-world field experience.",
-    "help.h1Title": "UI/UX & Web Prototyping",
-    "help.h1Desc": "Designing clean interfaces in Figma, conducting user research, and building responsive web prototypes with HTML, CSS, JavaScript, and PHP/MySQL.",
-    "help.h2Title": "Business Process & System Analysis",
-    "help.h2Desc": "Mapping business workflows (BPO/BPMN), designing normalized ERDs, and translating operational needs into structured information systems.",
-    "help.h3Title": "Marketing, Sales & Client Care",
-    "help.h3Desc": "Hands-on direct selling, customer negotiation, and cross-cultural client hospitality (Indonesian & Arabic) delivered with empathy.",
-    "contact.sub": "Click WhatsApp or Gmail below to connect with me directly in one click.",
-    "contact.nameLabel": "Your Name",
-    "contact.emailLabel": "Your Email",
-    "contact.msgLabel": "Message",
-    "contact.sendWa": "Send via WhatsApp",
-    "contact.sendGmail": "Send via Gmail",
+      "End-to-end barbershop booking & queue management system: user research, BPO & flowcharts, normalized ERD, and interactive UI/UX prototypes.",
+    "sw.t0": "Business & Sales",
+    "sw.t1": "UI/UX & ISAD",
+    "sw.t2": "Umrah & Arabic",
+    "sw.t3": "Languages & Values",
+    "exp.heading": "From system analysis to real-world marketing execution.",
+    "c1.title": "UI/UX, Coding & System Analysis",
+    "c1.sub": "B.Sc. Information Systems technical foundation for crafting digital products and structured business workflows.",
+    "c1.b1": "UI/UX Design, Wireframing & Prototyping (Figma)",
+    "c1.b2": "Business Process Modeling (BPO / BPMN) & Flowcharts",
+    "c1.b3": "Database ERD, Normalization & MySQL / SQL",
+    "c1.b4": "Web Development (VS Code, HTML/CSS/JS, PHP, Git)",
+    "c2.title": "Marketing, Business Ops & Hospitality",
+    "c2.sub": "Real-world field execution in direct sales, customer management, and international pilgrim hospitality.",
+    "c2.b1": "Direct Selling, Persuasive Communication & Negotiation",
+    "c2.b2": "Operations across 3 Family Businesses (Auto, Property, Meat)",
+    "c2.b3": "1 Year Umrah Pilgrim Handling & Muthawwif Collaboration",
+    "c2.b4": "Cross-Cultural Communication (Indonesian, Fluent Arabic, English)",
+    "faq.q1": "01. What is my biggest real-world field experience so far?",
+    "faq.a1":
+      "I spent 1 full year in Saudi Arabia directly serving Umrah pilgrims and collaborating closely with local Muthawwifs. Backed by Arabic fluency from my Qur'an memorization background, I learned to coordinate calmly and solve on-site challenges quickly.",
+    "faq.q2": "02. What is my role across the 3 family business units?",
+    "faq.a2":
+      "I support daily operations, customer inquiries, and direct marketing across MahendraAutoHouse (automotive), Kost Endang Suprapti (property), and RUMINI Meat Supply (fresh meat distribution).",
+    "faq.q3": "03. Which internship roles am I targeting for Semester 6?",
+    "faq.a3":
+      "I am open for internships in UI/UX Design, Business / System Analysis (BPMN & ERD), Digital Marketing / Sales, Business Operations, or Client Hospitality.",
+    "faq.q4": "04. What is the fastest way to reach me?",
+    "faq.a4":
+      "Click the WhatsApp (+62 813-2768-2644) or Gmail (mhndrstory21@gmail.com) button at the bottom of the page to connect directly with me.",
+    "contact.heading": "Let's get to work.<br/>Ready to contribute.",
+    "contact.nameLabel": "YOUR NAME",
+    "contact.emailLabel": "YOUR EMAIL",
+    "contact.msgLabel": "MESSAGE",
+    "contact.sendWa": "Send via WhatsApp &rarr;",
+    "contact.sendGmail": "Send via Gmail &rarr;",
   },
 };
 
-let currentLang = "id";
-const langButtons = document.querySelectorAll(".lang-btn");
+const switcherSlides = [
+  {
+    id: {
+      kicker: "// 01 — ENTREPRENEURIAL MINDSET",
+      quote: "“Kepercayaan pelanggan dibangun dari komunikasi yang jujur, respons cepat, dan eksekusi konsisten di lapangan.”",
+      detail:
+        "Aktif membantu tiga lini bisnis keluarga—MahendraAutoHouse, Kost Endang Suprapti, dan RUMINI Meat Supply—membuat saya terbiasa langsung menjual, bernegosiasi, dan menjaga kepuasan pembeli.",
+      pills: ["Direct Selling", "Negotiation", "3 Business Units", "Customer Retention"],
+    },
+    en: {
+      kicker: "// 01 — ENTREPRENEURIAL MINDSET",
+      quote: "“Customer trust is built through honest communication, fast response, and consistent execution in the field.”",
+      detail:
+        "Supporting three family ventures—MahendraAutoHouse, Kost Endang Suprapti, and RUMINI Meat Supply—sharpened my instincts in direct sales, negotiation, and buyer care.",
+      pills: ["Direct Selling", "Negotiation", "3 Business Units", "Customer Retention"],
+    },
+  },
+  {
+    id: {
+      kicker: "// 02 — S1 SISTEM INFORMASI (SEM. 6)",
+      quote: "“Menghubungkan alur proses bisnis yang rapi dengan antarmuka UI/UX yang bersih dan mudah dipakai.”",
+      detail:
+        "Di perkuliahan Sistem Informasi, saya mendalami UI/UX Design (Figma), Business Process Modeling (BPMN), Database ERD/MySQL, serta coding web dengan VS Code, HTML/CSS/JS, dan PHP—terbukti lewat studi kasus TRIMME App.",
+      pills: ["UI/UX Design", "BPMN & Flowchart", "PHP & MySQL", "TRIMME Case Study"],
+    },
+    en: {
+      kicker: "// 02 — B.SC. INFORMATION SYSTEMS (SEM. 6)",
+      quote: "“Bridging structured business processes with clean, intuitive UI/UX interfaces.”",
+      detail:
+        "Through my Information Systems coursework, I practice UI/UX Design (Figma), Business Process Modeling (BPMN), Database ERD/MySQL, and web coding (VS Code, HTML/CSS/JS, PHP)—demonstrated in the TRIMME App case study.",
+      pills: ["UI/UX Design", "BPMN & Flowchart", "PHP & MySQL", "TRIMME Case Study"],
+    },
+  },
+  {
+    id: {
+      kicker: "// 03 — 1 YEAR IN SAUDI ARABIA",
+      quote: "“Satu tahun menangani jamaah umroh di Arab Saudi mengajarkan empati, ketenangan, dan koordinasi lintas budaya.”",
+      detail:
+        "Berkolaborasi langsung dengan para Muthawwif di lapangan serta melayani ratusan kebutuhan jamaah setiap hari menggunakan Bahasa Indonesia dan Bahasa Arab secara aktif.",
+      pills: ["1 Year Saudi Arabia", "Muthawwif Collab", "Pilgrim Hospitality", "On-Site Ops"],
+    },
+    en: {
+      kicker: "// 03 — 1 YEAR IN SAUDI ARABIA",
+      quote: "“One year serving Umrah pilgrims in Saudi Arabia taught me empathy, composure, and cross-cultural coordination.”",
+      detail:
+        "Collaborated directly with local Muthawwifs on-site while serving pilgrims daily using both Indonesian and fluent conversational Arabic.",
+      pills: ["1 Year Saudi Arabia", "Muthawwif Collab", "Pilgrim Hospitality", "On-Site Ops"],
+    },
+  },
+  {
+    id: {
+      kicker: "// 04 — LANGUAGES & PERSONAL VALUES",
+      quote: "“Latar belakang menghafal Al-Qur'an membentuk kedisiplinan, integritas, dan kelancaran Bahasa Arab saya.”",
+      detail:
+        "Menguasai Bahasa Indonesia (Native), Bahasa Arab (Fasih/Percakapan), dan Bahasa Inggris (Menengah)—siap berkomunikasi profesional di lingkungan kerja modern maupun internasional.",
+      pills: ["Bahasa Indonesia (Native)", "العربية Arabic (Fluent)", "English (Working)", "Tahfidz Discipline"],
+    },
+    en: {
+      kicker: "// 04 — LANGUAGES & PERSONAL VALUES",
+      quote: "“My Qur'an memorization background shaped my discipline, integrity, and Arabic fluency.”",
+      detail:
+        "Proficient in Indonesian (Native), Arabic (Fluent/Conversational), and English (Working)—ready to communicate professionally in modern and international teams.",
+      pills: ["Indonesian (Native)", "العربية Arabic (Fluent)", "English (Working)", "Tahfidz Discipline"],
+    },
+  },
+];
 
-function setLanguage(lang) {
+let currentLang = "id";
+let activeSlide = 0;
+
+function applyLanguage(lang) {
   currentLang = lang;
   const dict = translations[lang] || translations.id;
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    if (dict[key]) el.innerHTML = dict[key];
+    const k = el.getAttribute("data-i18n");
+    if (dict[k]) el.innerHTML = dict[k];
   });
-  langButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.lang === lang));
-  requestAnimationFrame(moveNavPill);
+  const langBtn = document.getElementById("langSwitchBtn");
+  if (langBtn) langBtn.textContent = lang.toUpperCase();
+  renderSwitcherSlide(activeSlide, false);
 }
 
-langButtons.forEach((btn) => btn.addEventListener("click", () => setLanguage(btn.dataset.lang)));
-
-// Preloader
-window.addEventListener("load", () => {
-  const preloader = document.getElementById("preloader");
-  if (preloader) setTimeout(() => preloader.classList.add("done"), 750);
-  moveNavPill();
+document.getElementById("langSwitchBtn")?.addEventListener("click", () => {
+  applyLanguage(currentLang === "id" ? "en" : "id");
 });
 
-// Typewriter Name Reveal
-(function initNameTyping() {
-  const firstEl = document.getElementById("heroNameFirst");
-  const lastEl = document.getElementById("heroNameLast");
-  if (!firstEl || !lastEl) return;
+// 1. WELLSPIN CIRCULAR RING PRELOADER (00% -> 100%)
+(function initPreloader() {
+  const preloader = document.getElementById("preloader");
+  const ringFg = document.getElementById("preloaderRingFg");
+  const pctEl = document.getElementById("preloaderPct");
+  if (!preloader || !ringFg || !pctEl) return;
 
-  const firstPart = "Dimmas Ahsan ";
-  const lastPart = "Mahendra";
-  let i = 0;
-
-  function step() {
-    if (i < firstPart.length) {
-      firstEl.textContent += firstPart[i++];
-      setTimeout(step, 50);
-    } else if (i < firstPart.length + lastPart.length) {
-      lastEl.textContent += lastPart[i - firstPart.length];
-      i++;
-      setTimeout(step, 60);
+  const circumference = 389.56;
+  let pct = 0;
+  const timer = setInterval(() => {
+    pct += Math.floor(Math.random() * 14) + 10;
+    if (pct >= 100) {
+      pct = 100;
+      clearInterval(timer);
+      setTimeout(() => preloader.classList.add("done"), 260);
     }
-  }
-  setTimeout(step, 350);
+    pctEl.textContent = `${String(pct).padStart(2, "0")}%`;
+    ringFg.style.strokeDashoffset = String(circumference * (1 - pct / 100));
+  }, 55);
 })();
 
-// Interactive Constellation Network in Hero (Clean Sistem Informasi & Business Vibe)
-(function initHeroNetwork() {
-  const canvas = document.getElementById("heroNetwork");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let W, H;
+// 2. THREE.JS 3D PARTICLE VORTEX / GRAVITATIONAL FUNNEL IN HERO
+function initHeroVortex() {
+  const canvas = document.getElementById("vortexCanvas");
+  if (!canvas || typeof THREE === "undefined") return;
+
+  const isMobile = window.innerWidth < 768;
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+  camera.position.set(0, 2.2, 8.2);
+  camera.lookAt(0, 0, 0);
 
   function resize() {
-    W = window.innerWidth;
-    H = window.innerHeight;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const w = canvas.clientWidth || window.innerWidth;
+    const h = canvas.clientHeight || window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
   }
   resize();
   window.addEventListener("resize", resize);
 
-  const mouse = { x: -999, y: -999 };
-  window.addEventListener("mousemove", (e) => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-  });
-  document.addEventListener("mouseleave", () => {
-    mouse.x = -999;
-    mouse.y = -999;
-  });
+  const count = isMobile ? 700 : 1450;
+  const positions = new Float32Array(count * 3);
+  const colors = new Float32Array(count * 3);
+  const radii = new Float32Array(count);
+  const angles = new Float32Array(count);
+  const speeds = new Float32Array(count);
 
-  const count = window.innerWidth < 768 ? 30 : 58;
-  const nodes = Array.from({ length: count }, () => ({
-    x: Math.random() * W,
-    y: Math.random() * H,
-    vx: (Math.random() - 0.5) * 0.45,
-    vy: (Math.random() - 0.5) * 0.45,
-    r: 2 + Math.random() * 1.6,
-    blue: Math.random() > 0.45,
-  }));
+  const cWhite = new THREE.Color(0xffffff);
+  const cSilver = new THREE.Color(0x9ca3af);
+  const cRed = new THREE.Color(0xef4444);
 
-  function draw() {
-    if (!document.querySelector(".modal-backdrop.open")) {
-      ctx.clearRect(0, 0, W, H);
+  for (let i = 0; i < count; i++) {
+    const r = 0.7 + Math.pow(Math.random(), 1.35) * 6.8;
+    const angle = Math.random() * Math.PI * 2;
+    const funnelY = -2.4 / (r * 0.55 + 0.45) + (Math.random() - 0.5) * 0.35;
 
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        a.x += a.vx;
-        a.y += a.vy;
-        if (a.x < 0 || a.x > W) a.vx *= -1;
-        if (a.y < 0 || a.y > H) a.vy *= -1;
+    radii[i] = r;
+    angles[i] = angle;
+    speeds[i] = (0.002 + 0.006 / (r + 0.6));
 
-        // Connect nearby nodes
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 135) {
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(26, 115, 232, ${(1 - d / 135) * 0.18})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
+    positions[i * 3] = Math.cos(angle) * r;
+    positions[i * 3 + 1] = funnelY;
+    positions[i * 3 + 2] = Math.sin(angle) * r;
 
-        // Connect to cursor
-        const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-        if (dm < 170) {
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(26, 115, 232, ${(1 - dm / 170) * 0.38})`;
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-        }
-
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fillStyle = a.blue ? "rgba(26, 115, 232, 0.55)" : "rgba(17, 24, 39, 0.25)";
-        ctx.fill();
-      }
-    }
-    requestAnimationFrame(draw);
+    const pick = Math.random();
+    const col = pick > 0.92 ? cRed : pick > 0.45 ? cWhite : cSilver;
+    colors[i * 3] = col.r;
+    colors[i * 3 + 1] = col.g;
+    colors[i * 3 + 2] = col.b;
   }
-  draw();
-})();
 
-// Sliding Navbar Pill
-const sections = document.querySelectorAll("section[id]");
-const navLinks = document.querySelectorAll(".nav-link, .mobile-link");
-const navPillSlider = document.getElementById("navPillSlider");
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
-function moveNavPill() {
-  if (!navPillSlider) return;
-  const activeLink = document.querySelector(".nav-links .nav-link.active");
-  if (!activeLink) return;
-  navPillSlider.style.width = `${activeLink.offsetWidth}px`;
-  navPillSlider.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+  const mat = new THREE.PointsMaterial({
+    size: isMobile ? 0.045 : 0.036,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.85,
+  });
+
+  const points = new THREE.Points(geo, mat);
+  scene.add(points);
+
+  let mx = 0;
+  let my = 0;
+  window.addEventListener("mousemove", (e) => {
+    mx = (e.clientX / window.innerWidth - 0.5) * 0.65;
+    my = (e.clientY / window.innerHeight - 0.5) * 0.45;
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (document.querySelector(".modal-backdrop.open")) return;
+    if (window.scrollY > window.innerHeight * 1.3) return;
+
+    const scrollRatio = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
+    const pos = geo.attributes.position.array;
+
+    for (let i = 0; i < count; i++) {
+      angles[i] += speeds[i] * (1 + scrollRatio * 1.4);
+      const r = radii[i];
+      pos[i * 3] = Math.cos(angles[i]) * r;
+      pos[i * 3 + 2] = Math.sin(angles[i]) * r;
+    }
+    geo.attributes.position.needsUpdate = true;
+
+    points.rotation.x += (0.28 + scrollRatio * 0.55 + my - points.rotation.x) * 0.04;
+    points.rotation.z += (mx * 0.35 - points.rotation.z) * 0.04;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+window.addEventListener("load", initHeroVortex);
+
+// 3. FLOATING NAVBAR DARK <-> LIGHT POLARITY ADAPTATION
+const floatingNav = document.getElementById("floatingNav");
+const themedSections = document.querySelectorAll("[data-nav-theme]");
+
+function updateNavPolarity() {
+  if (!floatingNav) return;
+  const checkY = 54;
+  let theme = "dark";
+  themedSections.forEach((sec) => {
+    const r = sec.getBoundingClientRect();
+    if (r.top <= checkY && r.bottom >= checkY) {
+      theme = sec.dataset.navTheme || "dark";
+    }
+  });
+  floatingNav.classList.toggle("dark-theme", theme === "dark");
+  floatingNav.classList.toggle("light-theme", theme === "light");
+}
+window.addEventListener("scroll", updateNavPolarity, { passive: true });
+window.addEventListener("load", updateNavPolarity);
+
+// 4. FLOATING MENU DRAWER
+const menuToggleBtn = document.getElementById("menuToggleBtn");
+const navDrawer = document.getElementById("navDrawer");
+
+function closeDrawer() {
+  navDrawer?.classList.remove("open");
+  navDrawer?.setAttribute("aria-hidden", "true");
+  menuToggleBtn?.setAttribute("aria-expanded", "false");
 }
 
-const sectionObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute("id");
-        navLinks.forEach((link) => link.classList.toggle("active", link.dataset.section === id));
-        moveNavPill();
-      }
+menuToggleBtn?.addEventListener("click", () => {
+  const open = navDrawer.classList.toggle("open");
+  navDrawer.setAttribute("aria-hidden", String(!open));
+  menuToggleBtn.setAttribute("aria-expanded", String(open));
+});
+
+navDrawer?.addEventListener("click", (e) => {
+  if (e.target === navDrawer) closeDrawer();
+});
+
+document.querySelectorAll(".drawer-link").forEach((a) => a.addEventListener("click", closeDrawer));
+
+// 5. STICKY DEPTH-STACKED CARDS SCROLL SCALING (DESKTOP)
+const stackCards = document.querySelectorAll(".stack-card");
+function updateStackDepth() {
+  if (window.innerWidth <= 960) {
+    stackCards.forEach((c) => {
+      c.style.transform = "";
+      c.style.filter = "";
     });
-  },
-  { rootMargin: "-35% 0px -55% 0px" }
-);
-
-sections.forEach((sec) => sectionObserver.observe(sec));
-window.addEventListener("resize", moveNavPill);
-
-// Scroll Progress Bar
-const scrollProgress = document.getElementById("scrollProgress");
-window.addEventListener(
-  "scroll",
-  () => {
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    if (scrollProgress && docHeight > 0) {
-      scrollProgress.style.width = `${Math.min(100, (window.scrollY / docHeight) * 100)}%`;
+    return;
+  }
+  stackCards.forEach((card, idx) => {
+    const next = stackCards[idx + 1];
+    if (!next) return;
+    const nextRect = next.getBoundingClientRect();
+    const cardTop = 96;
+    const distance = nextRect.top - cardTop;
+    const range = 420;
+    if (distance < range && distance > 0) {
+      const progress = 1 - distance / range;
+      const scale = 1 - progress * 0.06;
+      const dim = 1 - progress * 0.22;
+      card.style.transform = `scale(${scale.toFixed(3)})`;
+      card.style.filter = `brightness(${dim.toFixed(3)})`;
+    } else if (distance <= 0) {
+      card.style.transform = "scale(0.94)";
+      card.style.filter = "brightness(0.78)";
+    } else {
+      card.style.transform = "scale(1)";
+      card.style.filter = "brightness(1)";
     }
-  },
-  { passive: true }
-);
+  });
+}
+window.addEventListener("scroll", updateStackDepth, { passive: true });
+window.addEventListener("resize", updateStackDepth);
 
-// Scroll Reveal + Scroll-Scale Banner
-const revealObserver = new IntersectionObserver(
+// 6. PROFILE & STRENGTHS SWITCHER + PIXEL-MOSAIC SHUTTER
+const pixelShutter = document.getElementById("pixelShutter");
+if (pixelShutter) {
+  for (let i = 0; i < 36; i++) {
+    const cell = document.createElement("span");
+    cell.className = "pixel-cell";
+    pixelShutter.appendChild(cell);
+  }
+}
+
+function triggerPixelShutter() {
+  if (!pixelShutter) return;
+  const cells = Array.from(pixelShutter.children);
+  cells.forEach((cell) => {
+    const delay = Math.random() * 140;
+    setTimeout(() => cell.classList.add("flash"), delay);
+    setTimeout(() => cell.classList.remove("flash"), delay + 200);
+  });
+}
+
+function renderSwitcherSlide(idx, animate = true) {
+  activeSlide = (idx + switcherSlides.length) % switcherSlides.length;
+  const data = switcherSlides[activeSlide][currentLang] || switcherSlides[activeSlide].id;
+
+  if (animate) triggerPixelShutter();
+
+  document.getElementById("switcherCounter").textContent = `${activeSlide + 1}/${switcherSlides.length}`;
+  document.getElementById("swKicker").textContent = data.kicker;
+  document.getElementById("swQuote").textContent = data.quote;
+  document.getElementById("swDetail").textContent = data.detail;
+  document.getElementById("swPills").innerHTML = data.pills.map((p) => `<span>${p}</span>`).join("");
+
+  document.querySelectorAll(".sw-tab").forEach((tab, i) => {
+    tab.classList.toggle("active", i === activeSlide);
+  });
+}
+
+document.querySelectorAll(".sw-tab").forEach((tab) => {
+  tab.addEventListener("click", () => renderSwitcherSlide(parseInt(tab.dataset.idx, 10), true));
+});
+document.getElementById("swPrev")?.addEventListener("click", () => renderSwitcherSlide(activeSlide - 1, true));
+document.getElementById("swNext")?.addEventListener("click", () => renderSwitcherSlide(activeSlide + 1, true));
+renderSwitcherSlide(0, false);
+
+// 7. INTERACTIVE FAQ ACCORDION
+document.querySelectorAll(".faq-q").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const item = btn.closest(".faq-item");
+    const wasOpen = item.classList.contains("open");
+    document.querySelectorAll(".faq-item").forEach((el) => el.classList.remove("open"));
+    if (!wasOpen) item.classList.add("open");
+  });
+});
+
+// 8. SCROLL REVEAL
+const revealObs = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
+        revealObs.unobserve(entry.target);
       }
     });
   },
   { threshold: 0.12 }
 );
-document.querySelectorAll(".reveal, .reveal-scale").forEach((el) => revealObserver.observe(el));
+document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
 
-// Staggered Cascade Across About, Expertise & Journey
-(function initStaggeredSections() {
-  const groups = document.querySelectorAll(".pillars-list, .skills-bento, .journey-list-wrap");
-  groups.forEach((group) => {
-    Array.from(group.children).forEach((child, idx) => {
-      child.classList.add("stagger-item");
-      child.style.transitionDelay = `${idx * 95}ms`;
-    });
-  });
-
-  const staggerObs = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          staggerObs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-  document.querySelectorAll(".stagger-item").forEach((el) => staggerObs.observe(el));
-})();
-
-// Animated Language & Skill Progress Bars
-(function initLangBars() {
-  const bars = document.querySelectorAll(".lang-bar span[data-width], .skill-meter span[data-width]");
-  const barObs = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.style.width = entry.target.dataset.width;
-          barObs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.3 }
-  );
-  bars.forEach((b) => barObs.observe(b));
-})();
-
-// Interactive Expertise Filter Tabs
-(function initExpertiseFilter() {
-  const tabs = document.querySelectorAll(".exp-tab");
-  const cards = document.querySelectorAll("#skillsBento .skill-box");
-  if (!tabs.length) return;
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      tabs.forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-      const filter = tab.dataset.filter;
-      cards.forEach((card) => {
-        const match = filter === "all" || card.dataset.cat === filter;
-        card.classList.toggle("filtered-out", !match);
-      });
-    });
-  });
-})();
-
-// Scroll-Drawing Vertical Timeline Spine & Lighting Nodes
-(function initScrollTimeline() {
-  const wrap = document.getElementById("journeyTimeline");
-  const progress = document.getElementById("timelineProgress");
-  if (!wrap || !progress) return;
-  const items = wrap.querySelectorAll(".timeline-item");
-
-  function updateTimeline() {
-    const rect = wrap.getBoundingClientRect();
-    const viewH = window.innerHeight;
-    const total = rect.height;
-    const scrolled = Math.min(total, Math.max(0, viewH * 0.65 - rect.top));
-    const pct = total > 0 ? (scrolled / total) * 100 : 0;
-    progress.style.height = `${pct}%`;
-
-    items.forEach((item) => {
-      const itemRect = item.getBoundingClientRect();
-      item.classList.toggle("lit", itemRect.top < viewH * 0.68);
-    });
-  }
-
-  window.addEventListener("scroll", updateTimeline, { passive: true });
-  window.addEventListener("load", updateTimeline);
-  updateTimeline();
-})();
-
-// Floating Particle Dashes Inside Dark Contact Banner (Antigravity Style)
-(function initContactParticles() {
-  const canvas = document.getElementById("contactParticles");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let W, H;
-
-  function resize() {
-    W = canvas.clientWidth || 900;
-    H = canvas.clientHeight || 420;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  const dots = Array.from({ length: 40 }, () => ({
-    x: Math.random() * W,
-    y: Math.random() * H,
-    vx: (Math.random() - 0.5) * 0.35,
-    vy: -0.2 - Math.random() * 0.35,
-    len: 5 + Math.random() * 8,
-    color: Math.random() > 0.35 ? "#60a5fa" : "#fbbf24",
-    alpha: 0.18 + Math.random() * 0.35,
-  }));
-
-  function draw() {
-    if (!document.querySelector(".modal-backdrop.open")) {
-      ctx.clearRect(0, 0, W, H);
-      dots.forEach((d) => {
-        d.x += d.vx;
-        d.y += d.vy;
-        if (d.y < -10) {
-          d.y = H + 10;
-          d.x = Math.random() * W;
-        }
-        ctx.beginPath();
-        ctx.moveTo(d.x, d.y);
-        ctx.lineTo(d.x, d.y + d.len);
-        ctx.strokeStyle = d.color;
-        ctx.globalAlpha = d.alpha;
-        ctx.lineWidth = 1.6;
-        ctx.lineCap = "round";
-        ctx.stroke();
-      });
-      ctx.globalAlpha = 1;
-    }
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-
-// Animated Metric Counters
-const counters = document.querySelectorAll(".s-metric-val[data-count]");
-const counterObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const target = parseInt(el.dataset.count, 10);
-      const prefix = el.dataset.prefix || "";
-      const suffix = el.dataset.suffix || "";
-      const start = performance.now();
-
-      function tick(now) {
-        const p = Math.min(1, (now - start) / 900);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = `${prefix}${Math.round(eased * target)}${suffix}`;
-        if (p < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-      counterObserver.unobserve(el);
-    });
-  },
-  { threshold: 0.4 }
-);
-counters.forEach((c) => counterObserver.observe(c));
-
-// Mobile Menu
-const hamburgerBtn = document.getElementById("hamburgerBtn");
-const mobileMenu = document.getElementById("mobileMenu");
-hamburgerBtn?.addEventListener("click", () => {
-  const isOpen = mobileMenu.classList.toggle("open");
-  hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
-});
-document.querySelectorAll(".mobile-link").forEach((link) => {
-  link.addEventListener("click", () => {
-    mobileMenu.classList.remove("open");
-    hamburgerBtn.setAttribute("aria-expanded", "false");
-  });
-});
-
-// CV Modal
+// 9. CV MODAL
 const cvModal = document.getElementById("cvModal");
+function openCvModal() {
+  closeDrawer();
+  cvModal.classList.add("open");
+  cvModal.setAttribute("aria-hidden", "false");
+}
 function closeCvModal() {
   cvModal.classList.remove("open");
   cvModal.setAttribute("aria-hidden", "true");
 }
-[document.getElementById("openCvBtn"), document.getElementById("openCvBtnMobile")].forEach((btn) => {
-  btn?.addEventListener("click", () => {
-    cvModal.classList.add("open");
-    cvModal.setAttribute("aria-hidden", "false");
-  });
+["openCvBtnDrawer", "openCvBtnHero", "openCvBtnFooter"].forEach((id) => {
+  document.getElementById(id)?.addEventListener("click", openCvModal);
 });
-[document.getElementById("closeCvBtn"), document.getElementById("closeCvBtnFooter")].forEach((btn) => {
-  btn?.addEventListener("click", closeCvModal);
+["closeCvBtn", "closeCvBtnFooter"].forEach((id) => {
+  document.getElementById(id)?.addEventListener("click", closeCvModal);
 });
 cvModal?.addEventListener("click", (e) => {
   if (e.target === cvModal) closeCvModal();
 });
 
-// Venture Detail Modal + 4 Real HD Videos
+// 10. VENTURE DETAIL & INFINITE LOOPING REAL HD VIDEOS
 const ventureVideos = {
-  auto: { type: "video", src: "videos/auto.mp4", poster: "images/bg-auto.jpg", tag: "// AUTOMOTIVE • MAHENDRA AUTO HOUSE" },
-  kost: { type: "video", src: "videos/kost.mp4", poster: "images/bg-kost.jpg", tag: "// RESIDENTIAL • KOST ENDANG SUPRAPTI" },
-  meat: { type: "video", src: "videos/meat.mp4", poster: "images/bg-meat.jpg", tag: "// FRESH SUPPLY • RUMINI MEAT SUPPLY" },
-  umrah: { type: "video", src: "videos/umrah.mp4", poster: "images/bg-umrah.jpg", tag: "// TAWAF • MASJIDIL HARAM, MAKKAH" },
-  trimme: { type: "video", src: "videos/trimme.mp4", poster: "images/bg-trimme.jpg", tag: "// UI/UX & SYSTEM ANALYSIS • TRIMME APP" },
+  auto: { src: "videos/auto.mp4", poster: "images/bg-auto.jpg", tag: "// AUTOMOTIVE • MAHENDRA AUTO HOUSE" },
+  kost: { src: "videos/kost.mp4", poster: "images/bg-kost.jpg", tag: "// RESIDENTIAL • KOST ENDANG SUPRAPTI" },
+  meat: { src: "videos/meat.mp4", poster: "images/bg-meat.jpg", tag: "// FRESH SUPPLY • RUMINI MEAT SUPPLY" },
+  umrah: { src: "videos/umrah.mp4", poster: "images/bg-umrah.jpg", tag: "// TAWAF • MASJIDIL HARAM, MAKKAH" },
+  trimme: { src: "videos/trimme.mp4", poster: "images/bg-trimme.jpg", tag: "// UI/UX & SYSTEM ANALYSIS • TRIMME APP" },
 };
 
 const ventureDetails = {
@@ -601,7 +543,7 @@ const ventureDetails = {
       role: "Bisnis Keluarga • Marketing & Operasional",
       title: "MahendraAutoHouse",
       summary:
-        "Unit bisnis otomotif keluarga tempat saya ikut membantu proses pemasaran unit, komunikasi langsung dengan calon pembeli, serta menjaga kepercayaan pelanggan dari tahap tanya-jawab hingga transaksi.",
+        "Unit bisnis otomotif keluarga tempat saya membantu pemasaran unit, komunikasi langsung dengan calon pembeli, serta menjaga kepercayaan pelanggan dari awal hingga transaksi.",
       highlights: [
         { val: "Direct Sales", lbl: "Komunikasi Pembeli" },
         { val: "Negotiation", lbl: "Penawaran Unit" },
@@ -609,9 +551,9 @@ const ventureDetails = {
       ],
       listTitle: "Peran & Kontribusi Utama",
       bullets: [
-        "Membantu promosi dan penyampaian spesifikasi unit kendaraan kepada calon pembeli secara jelas dan persuasif.",
+        "Membantu promosi dan penyampaian spesifikasi kendaraan kepada calon pembeli secara jelas dan persuasif.",
         "Menangani pertanyaan pelanggan, menjadwalkan pengecekan unit, dan membangun komunikasi yang ramah serta responsif.",
-        "Mendukung kelancaran operasional harian bisnis otomotif keluarga agar pelayanan tetap rapi dan profesional.",
+        "Mendukung kelancaran operasional harian bisnis otomotif keluarga.",
       ],
       waText: "Halo Dimmas, saya tertarik mengetahui lebih lanjut tentang pengalaman Anda di MahendraAutoHouse.",
     },
@@ -630,7 +572,7 @@ const ventureDetails = {
       bullets: [
         "Assisted in promoting available units and explaining vehicle details clearly to prospective buyers.",
         "Handled customer inquiries, coordinated viewings, and maintained responsive, persuasive communication.",
-        "Supported day-to-day showroom operations to keep customer service smooth and reliable.",
+        "Supported day-to-day showroom operations.",
       ],
       waText: "Hello Dimmas, I would like to learn more about your experience at MahendraAutoHouse.",
     },
@@ -641,7 +583,7 @@ const ventureDetails = {
       role: "Bisnis Keluarga • Pengelolaan Properti & Penghuni",
       title: "Kost Endang Suprapti",
       summary:
-        "Usaha properti hunian kos keluarga di mana saya berperan membantu pemasaran kamar, menyambut calon penghuni, serta menjaga kenyamanan dan komunikasi yang baik dengan seluruh penghuni.",
+        "Usaha properti hunian kos keluarga di mana saya membantu pemasaran kamar, menyambut calon penghuni, serta menjaga kenyamanan dan komunikasi harian.",
       highlights: [
         { val: "Property Ops", lbl: "Pengelolaan Harian" },
         { val: "Occupancy", lbl: "Promosi Kamar" },
@@ -650,8 +592,8 @@ const ventureDetails = {
       listTitle: "Peran & Kontribusi Utama",
       bullets: [
         "Membantu mempromosikan ketersediaan kamar kos dan merespons calon penghuni dengan cepat.",
-        "Mengelola komunikasi dengan penghuni terkait kebutuhan harian, kenyamanan, dan pemeliharaan fasilitas.",
-        "Ikut menjaga standar pelayanan hunian agar tingkat retensi dan kepuasan penghuni tetap tinggi.",
+        "Mengelola komunikasi dengan penghuni terkait kebutuhan harian dan kenyamanan fasilitas.",
+        "Ikut menjaga standar pelayanan hunian agar tingkat retensi tetap tinggi.",
       ],
       waText: "Halo Dimmas, saya ingin berdiskusi lebih lanjut mengenai pengelolaan di Kost Endang Suprapti.",
     },
@@ -660,7 +602,7 @@ const ventureDetails = {
       role: "Family Business • Property & Tenant Management",
       title: "Kost Endang Suprapti",
       summary:
-        "Our family boarding house property where I assist with room marketing, prospective tenant onboarding, and maintaining daily comfort and tenant satisfaction.",
+        "Our family boarding house property where I assist with room marketing, prospective tenant onboarding, and daily tenant satisfaction.",
       highlights: [
         { val: "Property Ops", lbl: "Daily Management" },
         { val: "Occupancy", lbl: "Room Promotion" },
@@ -669,8 +611,8 @@ const ventureDetails = {
       listTitle: "Key Roles & Contributions",
       bullets: [
         "Promoted room availability and handled inquiries from prospective tenants promptly.",
-        "Managed tenant communications regarding daily needs, comfort, and facility upkeep.",
-        "Helped maintain high service standards to support strong tenant retention.",
+        "Managed tenant communications regarding daily needs and facility upkeep.",
+        "Maintained high service standards to support strong retention.",
       ],
       waText: "Hello Dimmas, I would like to discuss your experience managing Kost Endang Suprapti.",
     },
@@ -681,7 +623,7 @@ const ventureDetails = {
       role: "Bisnis Keluarga • Penjualan & Distribusi",
       title: "RUMINI Meat Supply",
       summary:
-        "Usaha suplai dan distribusi daging segar keluarga. Di sini saya terbiasa menangani penjualan, pencatatan pesanan, serta memastikan kualitas dan ketepatan pengiriman ke pelanggan.",
+        "Usaha suplai dan distribusi daging segar keluarga. Saya terbiasa menangani penjualan, koordinasi pesanan, serta menjaga ketepatan pengiriman.",
       highlights: [
         { val: "B2B & B2C", lbl: "Penjualan Aktif" },
         { val: "Fresh QC", lbl: "Kualitas Produk" },
@@ -690,7 +632,7 @@ const ventureDetails = {
       listTitle: "Peran & Kontribusi Utama",
       bullets: [
         "Membantu penjualan daging segar ke pelanggan rumah tangga maupun pembeli rutin/mitra usaha.",
-        "Mengkoordinasikan pesanan agar volume, potongan, dan jadwal pengiriman sesuai permintaan pembeli.",
+        "Mengkoordinasikan pesanan agar volume, potongan, dan jadwal pengiriman sesuai permintaan.",
         "Menjaga hubungan jangka panjang dengan pelanggan melalui pelayanan yang jujur dan konsisten.",
       ],
       waText: "Halo Dimmas, saya tertarik berdiskusi mengenai pengalaman Anda di RUMINI Meat Supply.",
@@ -700,7 +642,7 @@ const ventureDetails = {
       role: "Family Business • Sales & Distribution",
       title: "RUMINI Meat Supply",
       summary:
-        "Our family fresh meat supply business where I support active sales, order coordination, and consistent product quality for both retail and business buyers.",
+        "Our family fresh meat supply business where I support active sales, order coordination, and consistent product quality.",
       highlights: [
         { val: "B2B & B2C", lbl: "Active Sales" },
         { val: "Fresh QC", lbl: "Product Quality" },
@@ -710,7 +652,7 @@ const ventureDetails = {
       bullets: [
         "Supported fresh meat sales to household buyers and recurring business customers.",
         "Coordinated orders to ensure accurate weights, cuts, and timely fulfillment.",
-        "Built repeat customer trust through honest, reliable communication and service.",
+        "Built repeat customer trust through reliable communication.",
       ],
       waText: "Hello Dimmas, I would like to learn more about your work at RUMINI Meat Supply.",
     },
@@ -721,7 +663,7 @@ const ventureDetails = {
       role: "Hospitality & Kolaborasi Muthawwif",
       title: "Handling Jamaah Umroh",
       summary:
-        "Pengalaman lapangan selama 1 tahun penuh di Arab Saudi dalam melayani jamaah umroh secara langsung, berkolaborasi erat dengan Muthawwif, dan berkomunikasi aktif menggunakan Bahasa Arab.",
+        "Pengalaman lapangan selama 1 tahun penuh di Arab Saudi melayani jamaah umroh secara langsung, berkolaborasi erat dengan Muthawwif, dan berkomunikasi aktif dalam Bahasa Arab.",
       highlights: [
         { val: "1 Tahun", lbl: "Di Arab Saudi" },
         { val: "Bahasa Arab", lbl: "Komunikasi Aktif" },
@@ -731,7 +673,7 @@ const ventureDetails = {
       bullets: [
         "Menangani dan melayani kebutuhan jamaah umroh secara langsung di lapangan dengan sabar dan sigap.",
         "Berkolaborasi dengan Muthawwif lokal dalam mengatur koordinasi rombongan dan kelancaran agenda ibadah.",
-        "Memanfaatkan kemampuan Bahasa Arab (didukung latar belakang menghafal Al-Qur'an) untuk menjembatani komunikasi lintas budaya.",
+        "Memanfaatkan kemampuan Bahasa Arab (didukung latar belakang menghafal Al-Qur'an) untuk komunikasi lintas budaya.",
       ],
       waText: "Halo Dimmas, saya tertarik dengan pengalaman 1 tahun Anda handling jamaah umroh di Arab Saudi.",
     },
@@ -740,7 +682,7 @@ const ventureDetails = {
       role: "Hospitality & Muthawwif Collaboration",
       title: "Umrah Pilgrim Handling",
       summary:
-        "One full year of on-site international experience in Saudi Arabia directly serving Umrah pilgrims, collaborating closely with Muthawwifs, and communicating fluently in Arabic.",
+        "One full year of on-site international experience in Saudi Arabia serving Umrah pilgrims directly, collaborating with Muthawwifs, and communicating fluently in Arabic.",
       highlights: [
         { val: "1 Year", lbl: "In Saudi Arabia" },
         { val: "Arabic", lbl: "Active Fluency" },
@@ -748,9 +690,9 @@ const ventureDetails = {
       ],
       listTitle: "Key Roles & Contributions",
       bullets: [
-        "Directly assisted and served Umrah pilgrims on-site with patience, empathy, and quick problem-solving.",
-        "Collaborated closely with local Muthawwifs to coordinate group logistics and smooth pilgrimage schedules.",
-        "Leveraged Arabic fluency (backed by a Qur'an memorization background) for seamless cross-cultural communication.",
+        "Directly assisted and served Umrah pilgrims on-site with patience and quick problem-solving.",
+        "Collaborated closely with local Muthawwifs to coordinate group logistics and schedules.",
+        "Leveraged Arabic fluency (backed by a Qur'an memorization background) for seamless cross-cultural service.",
       ],
       waText: "Hello Dimmas, I would love to hear more about your 1-year Umrah handling experience in Saudi Arabia.",
     },
@@ -761,7 +703,7 @@ const ventureDetails = {
       role: "Final Project • Sistem Informasi",
       title: "TRIMME — Barbershop Booking & Queue System",
       summary:
-        "Studi kasus perancangan sistem informasi dan UI/UX untuk aplikasi pemesanan & manajemen antrean barbershop. Dirancang secara menyeluruh dari riset pengguna, pemodelan proses bisnis, hingga antarmuka aplikasi.",
+        "Studi kasus perancangan sistem informasi dan UI/UX untuk aplikasi pemesanan & manajemen antrean barbershop, dari riset pengguna hingga prototipe antarmuka.",
       highlights: [
         { val: "User Research", lbl: "Interview & Kuesioner" },
         { val: "BPO & ERD", lbl: "Analisis Sistem" },
@@ -771,7 +713,7 @@ const ventureDetails = {
       bullets: [
         "Melakukan riset pengguna melalui kuesioner dan wawancara untuk memetakan masalah antrean barbershop.",
         "Menyusun Business Process Overview (BPO), Flowchart, Use Case, serta ERD & Normalisasi database.",
-        "Merancang alur antarmuka utama: Login OTP, Booking Jadwal, Barber Queue real-time, Digital E-Ticket, dan Rating & Feedback.",
+        "Merancang layar utama: Login OTP, Booking Jadwal, Barber Queue real-time, Digital E-Ticket, dan Rating & Feedback.",
       ],
       waText: "Halo Dimmas, saya tertarik dengan studi kasus UI/UX & System Analysis TRIMME App Anda.",
     },
@@ -780,7 +722,7 @@ const ventureDetails = {
       role: "Final Project • Information Systems",
       title: "TRIMME — Barbershop Booking & Queue System",
       summary:
-        "End-to-end Information Systems & UI/UX case study for a barbershop booking and queue management app—covering user research, business process modeling, database design, and interface prototyping.",
+        "End-to-end Information Systems & UI/UX case study for a barbershop booking and queue management app, from user research to interactive UI prototypes.",
       highlights: [
         { val: "User Research", lbl: "Surveys & Interviews" },
         { val: "BPO & ERD", lbl: "System Analysis" },
@@ -788,7 +730,7 @@ const ventureDetails = {
       ],
       listTitle: "Scope & Deliverables",
       bullets: [
-        "Conducted user research via surveys and interviews to identify real barbershop queueing pain points.",
+        "Conducted user research via surveys and interviews to identify barbershop queueing pain points.",
         "Designed Business Process Overview (BPO), Flowcharts, Use Cases, and normalized ERD specifications.",
         "Crafted core UI/UX flows: OTP Login, Appointment Booking, Live Barber Queue, Digital E-Ticket, and Rating & Feedback.",
       ],
@@ -805,29 +747,15 @@ function openVentureModal(key) {
   const vid = ventureVideos[key];
   if (!data || !vid) return;
 
-  if (vid.type === "image") {
-    ventureStage.innerHTML = `
-      <div class="v-scene" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:#0b0d12;">
-        <img src="${vid.src}" alt="${data.title} Booking" style="width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,0.12);" />
-        <img src="${vid.src2}" alt="${data.title} Queue" style="width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,0.12);" />
-        <div class="v-scene-hud" style="position:absolute;inset:0;pointer-events:none;">
-          <span class="v-hud-tag">${vid.tag}</span>
-        </div>
-      </div>
-    `;
-  } else {
-    ventureStage.innerHTML = `
-      <div class="v-scene">
-        <video class="v-scene-video" autoplay loop muted playsinline preload="auto" poster="${vid.poster}">
-          <source src="${vid.src}" type="video/mp4" />
-        </video>
-        <div class="v-scene-vignette"></div>
-        <div class="v-scene-hud">
-          <span class="v-hud-tag">${vid.tag}</span>
-        </div>
-      </div>
-    `;
-  }
+  ventureStage.innerHTML = `
+    <div class="v-scene">
+      <video class="v-scene-video" autoplay loop muted playsinline preload="auto" poster="${vid.poster}">
+        <source src="${vid.src}" type="video/mp4" />
+      </video>
+      <div class="v-scene-vignette"></div>
+      <div class="v-scene-hud"><span class="v-hud-tag">${vid.tag}</span></div>
+    </div>
+  `;
 
   document.getElementById("ventureModalBadge").textContent = data.badge;
   document.getElementById("ventureModalRole").textContent = data.role;
@@ -850,8 +778,8 @@ function openVentureModal(key) {
     videoEl.playsInline = true;
     videoEl.addEventListener("ended", () => {
       videoEl.currentTime = 0;
-      const replay = videoEl.play();
-      if (replay && typeof replay.catch === "function") replay.catch(() => {});
+      const r = videoEl.play();
+      if (r && typeof r.catch === "function") r.catch(() => {});
     });
     videoEl.load();
     const p = videoEl.play();
@@ -866,92 +794,12 @@ function closeVentureModal() {
   ventureModal.setAttribute("aria-hidden", "true");
 }
 
-// Horizontal Expanding Accordion Gallery Interaction
-const accCards = document.querySelectorAll(".acc-card");
-function activateCard(targetCard) {
-  accCards.forEach((card) => card.classList.remove("active"));
-  targetCard.classList.add("active");
-}
-
-accCards.forEach((card) => {
-  card.addEventListener("mouseenter", () => {
-    if (window.innerWidth > 960) activateCard(card);
-  });
-  card.addEventListener("click", () => {
-    if (!card.classList.contains("active")) {
-      activateCard(card);
-    } else {
-      openVentureModal(card.dataset.venture);
-    }
-  });
-  card.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      activateCard(card);
-    }
-  });
-});
-
-document.querySelectorAll(".btn-venture-play").forEach((btn) => {
-  btn.addEventListener("click", (e) => {
+document.querySelectorAll(".stack-card, .btn-case").forEach((el) => {
+  el.addEventListener("click", (e) => {
     e.stopPropagation();
-    openVentureModal(btn.dataset.venture);
+    openVentureModal(el.dataset.venture);
   });
 });
-
-// Subtle 3D Tilt on Profile Photo & Magnetic Buttons (Desktop)
-if (window.matchMedia("(pointer: fine)").matches) {
-  const photoWrap = document.querySelector(".showcase-photo-wrap");
-  if (photoWrap) {
-    photoWrap.addEventListener("mousemove", (e) => {
-      const rect = photoWrap.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      photoWrap.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
-    });
-    photoWrap.addEventListener("mouseleave", () => {
-      photoWrap.style.transform = "";
-    });
-  }
-
-  document.querySelectorAll(".btn-dark, .btn-white").forEach((btn) => {
-    btn.addEventListener("mousemove", (e) => {
-      const rect = btn.getBoundingClientRect();
-      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
-      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.14;
-      btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-    });
-    btn.addEventListener("mouseleave", () => {
-      btn.style.transform = "";
-    });
-  });
-
-  // Interactive Spotlight Inside Profile Snapshot Dark Card
-  const snapshotCard = document.getElementById("profileSnapshot");
-  const spotlight = document.getElementById("showcaseSpotlight");
-  if (snapshotCard && spotlight) {
-    snapshotCard.addEventListener("mousemove", (e) => {
-      const rect = snapshotCard.getBoundingClientRect();
-      spotlight.style.setProperty("--sx", `${e.clientX - rect.left}px`);
-      spotlight.style.setProperty("--sy", `${e.clientY - rect.top}px`);
-    });
-  }
-
-  // Subtle 3D Tilt on Expertise Skill Cards
-  document.querySelectorAll("#skillsBento .skill-box").forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      if (card.classList.contains("filtered-out")) return;
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
-    });
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "";
-    });
-  });
-}
-
 document.getElementById("closeVentureBtn")?.addEventListener("click", closeVentureModal);
 document.getElementById("closeVentureBtnFooter")?.addEventListener("click", closeVentureModal);
 ventureModal?.addEventListener("click", (e) => {
@@ -961,10 +809,11 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeVentureModal();
     closeCvModal();
+    closeDrawer();
   }
 });
 
-// Direct Contact Form -> WhatsApp or Gmail
+// 11. DIRECT CONTACT FORM -> WHATSAPP / GMAIL
 const contactForm = document.getElementById("contactForm");
 const sendGmailBtn = document.getElementById("sendGmailBtn");
 
