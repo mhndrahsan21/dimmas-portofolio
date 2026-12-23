@@ -266,141 +266,7 @@ document.getElementById("langSwitchBtn")?.addEventListener("click", () => {
   }, 55);
 })();
 
-// 2. VOLUMETRIC 3D GLSL TORNADO / CYCLONE FUNNEL SHADER (CONTINUOUS WISPY WIND STREAKS, ZERO DOTS!)
-function createFunnelGeometry(innerR, outerR, radialSegs, angularSegs, depthFactor) {
-  const geo = new THREE.BufferGeometry();
-  const vertices = [];
-  const uvs = [];
-  const indices = [];
-
-  for (let i = 0; i <= radialSegs; i++) {
-    const v = i / radialSegs; // 0 = inner eye, 1 = outer rim
-    const r = innerR + Math.pow(v, 1.55) * (outerR - innerR);
-    // Deep parabolic tornado/whirlpool funnel curving sharply down at the center
-    const y = -depthFactor / (Math.pow(r * 0.62, 1.15) + 0.25);
-
-    for (let j = 0; j <= angularSegs; j++) {
-      const u = j / angularSegs;
-      const theta = u * Math.PI * 2;
-      vertices.push(Math.cos(theta) * r, y, Math.sin(theta) * r);
-      uvs.push(u, v);
-    }
-  }
-
-  const row = angularSegs + 1;
-  for (let i = 0; i < radialSegs; i++) {
-    for (let j = 0; j < angularSegs; j++) {
-      const a = i * row + j;
-      const b = a + 1;
-      const c = (i + 1) * row + j;
-      const d = c + 1;
-      indices.push(a, c, b, b, c, d);
-    }
-  }
-
-  geo.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
-  geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-  geo.setIndex(indices);
-  return geo;
-}
-
-const vortexVertShader = `
-  varying vec2 vUv;
-  varying float vDepth;
-  uniform float uScroll;
-  uniform float uTime;
-
-  void main() {
-    vUv = uv;
-    vec3 p = position;
-    // Deepen the tornado funnel smoothly as you scroll!
-    float radialPull = 1.0 - uv.y;
-    p.y -= uScroll * 5.2 * pow(radialPull, 1.6);
-    // Subtle organic breathing wave on outer wind rim
-    p.y += sin(uv.x * 12.566 + uTime * 0.7) * 0.08 * uv.y;
-    vDepth = uv.y;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
-  }
-`;
-
-const vortexFragShader = `
-  varying vec2 vUv;
-  varying float vDepth;
-  uniform float uTime;
-  uniform float uScroll;
-  uniform float uOpacity;
-  uniform float uLayerSeed;
-
-  // Seamless tileable hash & 2D value noise along periodic angle
-  float hash(vec2 p) {
-    p = fract(p * vec2(123.34, 456.21));
-    p += dot(p, p + 45.32);
-    return fract(p.x * p.y);
-  }
-
-  float noise(vec2 p) {
-    vec2 i = floor(p);
-    vec2 f = fract(p);
-    f = f * f * (3.0 - 2.0 * f);
-    float a = hash(i);
-    float b = hash(i + vec2(1.0, 0.0));
-    float c = hash(i + vec2(0.0, 1.0));
-    float d = hash(i + vec2(1.0, 1.0));
-    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
-  }
-
-  float fbm(vec2 p) {
-    float v = 0.0;
-    float amp = 0.52;
-    for (int i = 0; i < 4; i++) {
-      v += amp * noise(p);
-      p = p * 2.05 + vec2(17.1, 31.7);
-      amp *= 0.5;
-    }
-    return v;
-  }
-
-  void main() {
-    float r = vUv.y; // 0 = dark eye, 1 = outer rim
-    float angle = vUv.x * 6.2831853;
-
-    // Spiral tornado twist: inner air whips dramatically faster than outer rim
-    float speed = (0.35 + uScroll * 0.85) * (1.0 + (1.0 - r) * 1.4);
-    float twist = log(r + 0.08) * 5.8 - uTime * speed + uLayerSeed;
-
-    // Continuous wispy wind filaments (high radial frequency, long tangential flow — ZERO dots!)
-    vec2 flowCoord1 = vec2(cos(angle + twist) * 1.8 + sin(angle + twist) * 1.8, r * 28.0 + uLayerSeed);
-    vec2 flowCoord2 = vec2(cos(angle * 2.0 + twist * 1.4) * 2.2, r * 52.0 - uTime * 0.18);
-
-    float wisp1 = fbm(flowCoord1);
-    float wisp2 = fbm(flowCoord2);
-
-    // Hair-thin, delicate continuous cyclone wind filaments (NOT thick blurry bands!)
-    float streakBands1 = sin(r * 260.0 + wisp1 * 11.0 + twist * 2.5) * 0.5 + 0.5;
-    float streakBands2 = sin(r * 420.0 - wisp2 * 14.0 + twist * 4.0) * 0.5 + 0.5;
-
-    float fineThreads = pow(streakBands1, 7.5) * smoothstep(0.32, 0.78, wisp2);
-    float microThreads = pow(streakBands2, 9.0) * smoothstep(0.38, 0.82, wisp1) * 0.65;
-    float mistyBody = smoothstep(0.42, 0.88, wisp1) * 0.14;
-
-    float intensity = fineThreads * 0.88 + microThreads + mistyBody;
-
-    // Clean pitch-black eye at center & soft feathered outer decay
-    float innerMask = smoothstep(0.025, 0.16, r);
-    float outerMask = 1.0 - smoothstep(0.48, 0.98, r);
-    float rimGlow = smoothstep(0.28, 0.08, r) * innerMask * 0.2;
-
-    float alpha = (intensity + rimGlow) * innerMask * outerMask * uOpacity;
-
-    // Subtle cool-silver monochrome filaments (exact Wellspin delicacy)
-    vec3 slateMist = vec3(0.55, 0.60, 0.68);
-    vec3 silverWhite = vec3(0.92, 0.94, 0.97);
-    vec3 col = mix(slateMist, silverWhite, clamp(fineThreads * 1.4, 0.0, 1.0));
-
-    gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.62));
-  }
-`;
-
+// 2. EXACT WELLSPIN EFFECT: 32,000 RAZOR-SHARP 1px PINPOINT STARS + 7,500 GPU MOTION-BLUR MICRO-TRAILS
 function initHeroVortex() {
   const canvas = document.getElementById("vortexCanvas");
   const track = document.getElementById("home");
@@ -409,13 +275,14 @@ function initHeroVortex() {
   if (!canvas || !track || typeof THREE === "undefined") return;
 
   const isMobile = window.innerWidth < 768;
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+  const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+  renderer.setPixelRatio(dpr);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 140);
-  camera.position.set(0, 4.3, 10.6);
-  camera.lookAt(0, -0.7, 0);
+  const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 180);
+  camera.position.set(0, 4.4, 10.6);
+  camera.lookAt(0.4, -0.45, 0);
 
   function resize() {
     const w = canvas.clientWidth || window.innerWidth;
@@ -428,69 +295,205 @@ function initHeroVortex() {
   window.addEventListener("resize", resize);
 
   const vortexGroup = new THREE.Group();
-  const segR = isMobile ? 48 : 80;
-  const segA = isMobile ? 72 : 128;
+  // Exact Wellspin off-center eye placement (slightly right of center!)
+  vortexGroup.position.set(isMobile ? 0.3 : 1.15, -0.15, 0);
+  vortexGroup.rotation.x = 0.34;
+  vortexGroup.rotation.z = -0.11;
+  scene.add(vortexGroup);
 
-  // Layer 1: Primary Delicate Swirling Cyclone Funnel
-  const uniforms1 = {
+  const uniforms = {
     uTime: { value: 0 },
     uScroll: { value: 0 },
-    uOpacity: { value: 0.46 },
-    uLayerSeed: { value: 0.0 },
+    uPixelRatio: { value: dpr },
   };
-  const funnel1 = new THREE.Mesh(
-    createFunnelGeometry(1.15, 16.5, segR, segA, 3.4),
-    new THREE.ShaderMaterial({
-      uniforms: uniforms1,
-      vertexShader: vortexVertShader,
-      fragmentShader: vortexFragShader,
-      transparent: true,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-      blending: THREE.AdditiveBlending,
-    })
-  );
-  vortexGroup.add(funnel1);
 
-  // Layer 2: Subtle Secondary Atmospheric Cyclone Layer
-  const uniforms2 = {
-    uTime: { value: 0 },
-    uScroll: { value: 0 },
-    uOpacity: { value: 0.26 },
-    uLayerSeed: { value: 4.7 },
-  };
-  const funnel2 = new THREE.Mesh(
-    createFunnelGeometry(1.35, 18.0, segR, segA, 2.7),
-    new THREE.ShaderMaterial({
-      uniforms: uniforms2,
-      vertexShader: vortexVertShader,
-      fragmentShader: vortexFragShader,
-      transparent: true,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-      blending: THREE.AdditiveBlending,
-    })
-  );
-  funnel2.position.y = 0.25;
-  vortexGroup.add(funnel2);
+  // --- PASS 1: 32,000 RAZOR-SHARP 1px-1.7px SPARKLING PINPOINT MICRO-DOTS ---
+  const ptCount = isMobile ? 13000 : 32000;
+  const pPos = new Float32Array(ptCount * 3);
+  const pRad = new Float32Array(ptCount);
+  const pAng = new Float32Array(ptCount);
+  const pSpd = new Float32Array(ptCount);
+  const pY = new Float32Array(ptCount);
+  const pSz = new Float32Array(ptCount);
+  const pAl = new Float32Array(ptCount);
+  const pSeed = new Float32Array(ptCount);
 
-  // Pitch-Black Eye of the Tornado
-  const eyeCore = new THREE.Mesh(
-    new THREE.SphereGeometry(1.1, 32, 32),
+  // Pack dots tightly into ~180 thin concentric wind bands + wide cosmic grain scatter
+  const bandCount = 180;
+  const bandRadii = Array.from({ length: bandCount }, (_, i) => {
+    const t = i / bandCount;
+    return 1.38 + Math.pow(t, 1.55) * 16.5;
+  });
+
+  for (let i = 0; i < ptCount; i++) {
+    const inBand = i < ptCount * 0.82;
+    let r, a, yj, sz, al;
+    if (inBand) {
+      const b = Math.floor(Math.pow(Math.random(), 0.9) * bandCount);
+      r = bandRadii[b] + (Math.random() - 0.5) * (0.025 + (b / bandCount) * 0.11);
+      a = Math.random() * Math.PI * 2;
+      yj = (Math.random() - 0.5) * (0.04 + r * 0.012);
+      sz = 0.85 + Math.random() * 1.15;
+      al = (0.28 + Math.random() * 0.62) * Math.max(0.15, 1 - (r - 1.38) / 18.5);
+    } else {
+      r = 1.6 + Math.pow(Math.random(), 1.1) * 20.0;
+      a = Math.random() * Math.PI * 2;
+      yj = (Math.random() - 0.5) * (1.2 + r * 0.16);
+      sz = 0.75 + Math.random() * 0.95;
+      al = 0.1 + Math.random() * 0.28;
+    }
+    pRad[i] = r;
+    pAng[i] = a;
+    pSpd[i] = 0.06 + 1.15 / Math.pow(r, 1.18);
+    pY[i] = yj;
+    pSz[i] = sz;
+    pAl[i] = al;
+    pSeed[i] = Math.random() * 6.2831;
+  }
+
+  const ptGeo = new THREE.BufferGeometry();
+  ptGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+  ptGeo.setAttribute("aRadius", new THREE.BufferAttribute(pRad, 1));
+  ptGeo.setAttribute("aAngle", new THREE.BufferAttribute(pAng, 1));
+  ptGeo.setAttribute("aSpeed", new THREE.BufferAttribute(pSpd, 1));
+  ptGeo.setAttribute("aYJitter", new THREE.BufferAttribute(pY, 1));
+  ptGeo.setAttribute("aSize", new THREE.BufferAttribute(pSz, 1));
+  ptGeo.setAttribute("aAlpha", new THREE.BufferAttribute(pAl, 1));
+  ptGeo.setAttribute("aSeed", new THREE.BufferAttribute(pSeed, 1));
+
+  const ptMat = new THREE.ShaderMaterial({
+    uniforms,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `
+      attribute float aRadius;
+      attribute float aAngle;
+      attribute float aSpeed;
+      attribute float aYJitter;
+      attribute float aSize;
+      attribute float aAlpha;
+      attribute float aSeed;
+      uniform float uTime;
+      uniform float uScroll;
+      uniform float uPixelRatio;
+      varying float vAlpha;
+
+      void main() {
+        float ang = aAngle + uTime * aSpeed * (1.0 + uScroll * 2.1);
+        float funnelDepth = 2.4 + uScroll * 10.5;
+        float y = -funnelDepth / (pow(aRadius * 0.72, 1.25) + 0.32) + aYJitter;
+        vec3 pos = vec3(cos(ang) * aRadius, y, sin(ang) * aRadius);
+
+        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+        gl_Position = projectionMatrix * mvPosition;
+
+        // Strictly razor-sharp 1px–2.2px pinpoint sparkle (never puffy blobs!)
+        float perspective = 9.5 / max(2.0, -mvPosition.z);
+        gl_PointSize = clamp(aSize * perspective * uPixelRatio, 0.9, 2.35);
+
+        float twinkle = 0.72 + 0.28 * sin(uTime * 2.6 + aSeed);
+        float innerBoost = smoothstep(4.2, 1.38, aRadius) * 0.28;
+        vAlpha = clamp((aAlpha + innerBoost) * twinkle, 0.04, 0.9);
+      }
+    `,
+    fragmentShader: `
+      varying float vAlpha;
+      void main() {
+        vec2 uv = gl_PointCoord - vec2(0.5);
+        float d = length(uv);
+        if (d > 0.5) discard;
+        float sharp = smoothstep(0.5, 0.12, d);
+        gl_FragColor = vec4(0.95, 0.97, 1.0, sharp * vAlpha);
+      }
+    `,
+  });
+  vortexGroup.add(new THREE.Points(ptGeo, ptMat));
+
+  // --- PASS 2: 7,500 GPU TANGENTIAL MOTION-BLUR MICRO-TRAILS (CONNECTS DOTS INTO SILKY WIND!) ---
+  const segCount = isMobile ? 3200 : 7500;
+  const sPos = new Float32Array(segCount * 2 * 3);
+  const sRad = new Float32Array(segCount * 2);
+  const sAng = new Float32Array(segCount * 2);
+  const sSpd = new Float32Array(segCount * 2);
+  const sY = new Float32Array(segCount * 2);
+  const sTail = new Float32Array(segCount * 2); // 1 = bright head, 0 = fading tail
+  const sAlpha = new Float32Array(segCount * 2);
+
+  for (let i = 0; i < segCount; i++) {
+    const b = Math.floor(Math.pow(Math.random(), 0.88) * bandCount);
+    const r = bandRadii[b] + (Math.random() - 0.5) * 0.06;
+    const baseA = Math.random() * Math.PI * 2;
+    // Short angular motion-blur tail (longer near outer sweeping wind, tighter near inner rim)
+    const trailAng = (0.045 + Math.random() * 0.14) / Math.pow(r * 0.42, 0.55);
+    const spd = 0.06 + 1.15 / Math.pow(r, 1.18);
+    const yj = (Math.random() - 0.5) * (0.04 + r * 0.01);
+    const al = (0.14 + Math.random() * 0.34) * Math.max(0.14, 1 - (r - 1.38) / 18.0);
+
+    const v0 = i * 2;
+    const v1 = v0 + 1;
+    // Tail vertex
+    sRad[v0] = r; sAng[v0] = baseA - trailAng; sSpd[v0] = spd; sY[v0] = yj; sTail[v0] = 0.0; sAlpha[v0] = al;
+    // Head vertex
+    sRad[v1] = r; sAng[v1] = baseA; sSpd[v1] = spd; sY[v1] = yj; sTail[v1] = 1.0; sAlpha[v1] = al;
+  }
+
+  const segGeo = new THREE.BufferGeometry();
+  segGeo.setAttribute("position", new THREE.BufferAttribute(sPos, 3));
+  segGeo.setAttribute("aRadius", new THREE.BufferAttribute(sRad, 1));
+  segGeo.setAttribute("aAngle", new THREE.BufferAttribute(sAng, 1));
+  segGeo.setAttribute("aSpeed", new THREE.BufferAttribute(sSpd, 1));
+  segGeo.setAttribute("aYJitter", new THREE.BufferAttribute(sY, 1));
+  segGeo.setAttribute("aTail", new THREE.BufferAttribute(sTail, 1));
+  segGeo.setAttribute("aAlpha", new THREE.BufferAttribute(sAlpha, 1));
+
+  const segMat = new THREE.ShaderMaterial({
+    uniforms,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `
+      attribute float aRadius;
+      attribute float aAngle;
+      attribute float aSpeed;
+      attribute float aYJitter;
+      attribute float aTail;
+      attribute float aAlpha;
+      uniform float uTime;
+      uniform float uScroll;
+      varying float vFade;
+
+      void main() {
+        float ang = aAngle + uTime * aSpeed * (1.0 + uScroll * 2.1);
+        float funnelDepth = 2.4 + uScroll * 10.5;
+        float y = -funnelDepth / (pow(aRadius * 0.72, 1.25) + 0.32) + aYJitter;
+        vec3 pos = vec3(cos(ang) * aRadius, y, sin(ang) * aRadius);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+        vFade = aTail * aAlpha;
+      }
+    `,
+    fragmentShader: `
+      varying float vFade;
+      void main() {
+        gl_FragColor = vec4(0.86, 0.90, 0.95, vFade);
+      }
+    `,
+  });
+  vortexGroup.add(new THREE.LineSegments(segGeo, segMat));
+
+  // Clean Pitch-Black Center Eye
+  const blackHole = new THREE.Mesh(
+    new THREE.SphereGeometry(1.18, 32, 32),
     new THREE.MeshBasicMaterial({ color: 0x000000 })
   );
-  eyeCore.position.y = -2.4;
-  vortexGroup.add(eyeCore);
-
-  vortexGroup.rotation.x = 0.16;
-  vortexGroup.rotation.z = -0.14;
-  scene.add(vortexGroup);
+  blackHole.position.y = -2.0;
+  vortexGroup.add(blackHole);
 
   let mx = 0;
   let my = 0;
   window.addEventListener("mousemove", (e) => {
-    mx = (e.clientX / window.innerWidth - 0.5) * 0.45;
-    my = (e.clientY / window.innerHeight - 0.5) * 0.28;
+    mx = (e.clientX / window.innerWidth - 0.5) * 0.38;
+    my = (e.clientY / window.innerHeight - 0.5) * 0.25;
   });
 
   let lerpedP = 0;
@@ -507,25 +510,23 @@ function initHeroVortex() {
     const rawP = Math.min(1, Math.max(0, -trackRect.top / scrollable));
     lerpedP += (rawP - lerpedP) * 0.065;
     const p = lerpedP;
-    const elapsed = clock.getElapsedTime();
 
-    uniforms1.uTime.value = elapsed;
-    uniforms1.uScroll.value = p;
-    uniforms2.uTime.value = elapsed * 1.18;
-    uniforms2.uScroll.value = p;
+    uniforms.uTime.value = clock.getElapsedTime();
+    uniforms.uScroll.value = p;
 
-    // Dramatic tornado tilt & plunge straight into the dark eye on scroll
-    const targetRotX = 0.16 + p * 1.15 + my * 0.22;
-    const targetRotZ = -0.14 + mx * 0.2 + p * 0.18;
+    // Smooth cinematic tilt & dive straight into the sparkling black-hole eye
+    const targetRotX = 0.34 + p * 1.12 + my * 0.18;
+    const targetRotZ = -0.11 + mx * 0.16 + p * 0.18;
     vortexGroup.rotation.x += (targetRotX - vortexGroup.rotation.x) * 0.065;
     vortexGroup.rotation.z += (targetRotZ - vortexGroup.rotation.z) * 0.065;
-    vortexGroup.position.y = 0.4 - p * 1.1;
-    eyeCore.position.y = -2.4 - p * 4.8;
+    vortexGroup.position.x = (isMobile ? 0.3 : 1.15) * (1 - p);
+    vortexGroup.position.y = -0.15 - p * 1.0;
+    blackHole.position.y = -(2.4 + p * 10.5) / 1.18;
 
-    camera.position.z = 10.6 - p * 6.8;
-    camera.position.y = 4.3 - p * 4.1;
-    camera.position.x += (mx * 0.9 - camera.position.x) * 0.05;
-    camera.lookAt(0, -0.7 * (1 - p), -2.2 * p);
+    camera.position.z = 10.6 - p * 6.5;
+    camera.position.y = 4.4 - p * 4.0;
+    camera.position.x += (mx * 0.75 - camera.position.x) * 0.05;
+    camera.lookAt(0.4 * (1 - p), -0.45 * (1 - p), -2.2 * p);
 
     if (introEl) {
       const fade = Math.max(0, 1 - p * 2.2);
@@ -546,7 +547,7 @@ function initHeroVortex() {
 }
 window.addEventListener("load", initHeroVortex);
 
-// 2B. CONNECTED VOLUMETRIC TORNADO VORTEX IN CHAPTER 4 (EXPERTISE & FAQ)
+// 2B. CONNECTED PINPOINT STARLIGHT + MICRO-TRAIL VORTEX IN CHAPTER 4 (EXPERTISE & FAQ)
 function initJourneyVortex() {
   const canvas = document.getElementById("journeyVortexCanvas");
   const sec = document.getElementById("expertise");
@@ -554,12 +555,13 @@ function initJourneyVortex() {
 
   const isMobile = window.innerWidth < 768;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  renderer.setPixelRatio(dpr);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 120);
-  camera.position.set(0, 4.4, 11.2);
-  camera.lookAt(0, -0.5, 0);
+  const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 120);
+  camera.position.set(0, 4.2, 11.2);
+  camera.lookAt(0, -0.4, 0);
 
   function resize() {
     const w = canvas.clientWidth || window.innerWidth;
@@ -571,27 +573,72 @@ function initJourneyVortex() {
   resize();
   window.addEventListener("resize", resize);
 
+  const count = isMobile ? 5000 : 12000;
+  const pos = new Float32Array(count * 3);
+  const rad = new Float32Array(count);
+  const ang = new Float32Array(count);
+  const spd = new Float32Array(count);
+  const al = new Float32Array(count);
+
+  for (let i = 0; i < count; i++) {
+    const r = 1.5 + Math.pow(Math.random(), 1.45) * 15.0;
+    rad[i] = r;
+    ang[i] = Math.random() * Math.PI * 2;
+    spd[i] = 0.05 + 0.9 / Math.pow(r, 1.15);
+    al[i] = (0.14 + Math.random() * 0.38) * Math.max(0.12, 1 - r / 16.5);
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("aRadius", new THREE.BufferAttribute(rad, 1));
+  geo.setAttribute("aAngle", new THREE.BufferAttribute(ang, 1));
+  geo.setAttribute("aSpeed", new THREE.BufferAttribute(spd, 1));
+  geo.setAttribute("aAlpha", new THREE.BufferAttribute(al, 1));
+
   const uniforms = {
     uTime: { value: 0 },
     uScroll: { value: 0 },
-    uOpacity: { value: 0.24 },
-    uLayerSeed: { value: 2.1 },
+    uPixelRatio: { value: dpr },
   };
-  const funnel = new THREE.Mesh(
-    createFunnelGeometry(1.4, 16.5, isMobile ? 36 : 56, isMobile ? 64 : 96, 3.0),
+
+  const pts = new THREE.Points(
+    geo,
     new THREE.ShaderMaterial({
       uniforms,
-      vertexShader: vortexVertShader,
-      fragmentShader: vortexFragShader,
       transparent: true,
       depthWrite: false,
-      side: THREE.DoubleSide,
       blending: THREE.AdditiveBlending,
+      vertexShader: `
+        attribute float aRadius;
+        attribute float aAngle;
+        attribute float aSpeed;
+        attribute float aAlpha;
+        uniform float uTime;
+        uniform float uScroll;
+        uniform float uPixelRatio;
+        varying float vAlpha;
+        void main() {
+          float a = aAngle + uTime * aSpeed * (1.0 + uScroll * 1.4);
+          float y = -(2.2 + uScroll * 4.2) / (pow(aRadius * 0.72, 1.2) + 0.35);
+          vec4 mv = modelViewMatrix * vec4(cos(a) * aRadius, y, sin(a) * aRadius, 1.0);
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = clamp((10.0 / max(2.0, -mv.z)) * uPixelRatio, 0.85, 1.9);
+          vAlpha = aAlpha;
+        }
+      `,
+      fragmentShader: `
+        varying float vAlpha;
+        void main() {
+          float d = length(gl_PointCoord - vec2(0.5));
+          if (d > 0.5) discard;
+          gl_FragColor = vec4(0.92, 0.95, 0.99, smoothstep(0.5, 0.1, d) * vAlpha);
+        }
+      `,
     })
   );
-  funnel.rotation.x = 0.24;
-  funnel.rotation.z = 0.12;
-  scene.add(funnel);
+  pts.rotation.x = 0.28;
+  pts.rotation.z = 0.1;
+  scene.add(pts);
 
   let lerpedSecP = 0;
   const clock = new THREE.Clock();
@@ -605,9 +652,9 @@ function initJourneyVortex() {
     const rawP = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (rect.height + window.innerHeight)));
     lerpedSecP += (rawP - lerpedSecP) * 0.06;
 
-    uniforms.uTime.value = clock.getElapsedTime() * 0.85;
+    uniforms.uTime.value = clock.getElapsedTime();
     uniforms.uScroll.value = lerpedSecP;
-    funnel.rotation.x = 0.24 + lerpedSecP * 0.5;
+    pts.rotation.x = 0.28 + lerpedSecP * 0.45;
 
     renderer.render(scene, camera);
   }
