@@ -429,7 +429,8 @@ body {
 
 .hero-scroll-track {
   position: relative;
-  height: 420vh;
+  height: 250vh;
+  background: radial-gradient(ellipse 90% 65% at 50% 68%, #151921 0%, #07080b 52%, #000000 100%);
 }
 
 .hero-sticky-viewport {
