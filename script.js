@@ -375,26 +375,29 @@ const vortexFragShader = `
     float wisp1 = fbm(flowCoord1);
     float wisp2 = fbm(flowCoord2);
 
-    // Fine continuous tornado wind streaks
-    float streakBands = sin(r * 135.0 + wisp1 * 9.5 + twist * 3.0) * 0.5 + 0.5;
-    float fineThreads = pow(streakBands, 2.8) * smoothstep(0.28, 0.78, wisp2);
-    float mistyBody = smoothstep(0.32, 0.82, wisp1) * 0.42;
+    // Hair-thin, delicate continuous cyclone wind filaments (NOT thick blurry bands!)
+    float streakBands1 = sin(r * 260.0 + wisp1 * 11.0 + twist * 2.5) * 0.5 + 0.5;
+    float streakBands2 = sin(r * 420.0 - wisp2 * 14.0 + twist * 4.0) * 0.5 + 0.5;
 
-    float intensity = fineThreads * 0.95 + mistyBody;
+    float fineThreads = pow(streakBands1, 7.5) * smoothstep(0.32, 0.78, wisp2);
+    float microThreads = pow(streakBands2, 9.0) * smoothstep(0.38, 0.82, wisp1) * 0.65;
+    float mistyBody = smoothstep(0.42, 0.88, wisp1) * 0.14;
 
-    // Fade cleanly into pitch-black eye at center and soft mist at outer edge
-    float innerMask = smoothstep(0.015, 0.14, r);
-    float outerMask = 1.0 - smoothstep(0.58, 0.99, r);
-    float rimGlow = smoothstep(0.34, 0.08, r) * innerMask * 0.45;
+    float intensity = fineThreads * 0.88 + microThreads + mistyBody;
+
+    // Clean pitch-black eye at center & soft feathered outer decay
+    float innerMask = smoothstep(0.025, 0.16, r);
+    float outerMask = 1.0 - smoothstep(0.48, 0.98, r);
+    float rimGlow = smoothstep(0.28, 0.08, r) * innerMask * 0.2;
 
     float alpha = (intensity + rimGlow) * innerMask * outerMask * uOpacity;
 
-    // Cool monochrome silver-white & atmospheric slate palette (exact Wellspin screenshot!)
-    vec3 slateMist = vec3(0.58, 0.64, 0.72);
-    vec3 pureWhite = vec3(0.98, 0.99, 1.0);
-    vec3 col = mix(slateMist, pureWhite, clamp(fineThreads * 1.3 + rimGlow, 0.0, 1.0));
+    // Subtle cool-silver monochrome filaments (exact Wellspin delicacy)
+    vec3 slateMist = vec3(0.55, 0.60, 0.68);
+    vec3 silverWhite = vec3(0.92, 0.94, 0.97);
+    vec3 col = mix(slateMist, silverWhite, clamp(fineThreads * 1.4, 0.0, 1.0));
 
-    gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.92));
+    gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.62));
   }
 `;
 
@@ -428,11 +431,11 @@ function initHeroVortex() {
   const segR = isMobile ? 48 : 80;
   const segA = isMobile ? 72 : 128;
 
-  // Layer 1: Primary Volumetric Swirling Tornado Funnel
+  // Layer 1: Primary Delicate Swirling Cyclone Funnel
   const uniforms1 = {
     uTime: { value: 0 },
     uScroll: { value: 0 },
-    uOpacity: { value: 0.92 },
+    uOpacity: { value: 0.46 },
     uLayerSeed: { value: 0.0 },
   };
   const funnel1 = new THREE.Mesh(
@@ -449,11 +452,11 @@ function initHeroVortex() {
   );
   vortexGroup.add(funnel1);
 
-  // Layer 2: Upper Misty Atmospheric Cyclone Shell (gives true 3D volumetric depth!)
+  // Layer 2: Subtle Secondary Atmospheric Cyclone Layer
   const uniforms2 = {
     uTime: { value: 0 },
     uScroll: { value: 0 },
-    uOpacity: { value: 0.55 },
+    uOpacity: { value: 0.26 },
     uLayerSeed: { value: 4.7 },
   };
   const funnel2 = new THREE.Mesh(
@@ -571,7 +574,7 @@ function initJourneyVortex() {
   const uniforms = {
     uTime: { value: 0 },
     uScroll: { value: 0 },
-    uOpacity: { value: 0.45 },
+    uOpacity: { value: 0.24 },
     uLayerSeed: { value: 2.1 },
   };
   const funnel = new THREE.Mesh(

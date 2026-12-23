@@ -464,6 +464,7 @@ body {
   justify-content: space-between;
   text-align: center;
   will-change: transform, opacity;
+  background: radial-gradient(ellipse 52% 36% at 50% 50%, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.2) 55%, transparent 100%);
 }
 
 .hero-spacer {
