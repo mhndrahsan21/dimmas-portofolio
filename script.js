@@ -60,7 +60,11 @@ const translations = {
       "Perancangan sistem booking & antrean barbershop end-to-end: mulai dari riset pengguna, BPO & flowchart, ERD, hingga desain UI/UX (Booking, Queue, E-Ticket).",
     "skills.title": "Keahlian & perjalanan pengalaman.",
     "skills.lead":
-      "Kombinasi kekuatan pemasaran langsung, operasional bisnis harian, dan pelayanan lapangan bertaraf internasional.",
+      "Kombinasi kekuatan UI/UX & Business Process, pemasaran langsung, operasional bisnis harian, dan pelayanan lapangan bertaraf internasional.",
+    "skills.fAll": "Semua",
+    "skills.fTech": "Tech & Design",
+    "skills.fBiz": "Business & Sales",
+    "skills.fField": "Field & Hospitality",
     "skills.s0Title": "UI/UX & Business Process",
     "skills.s1Title": "Marketing & Sales",
     "skills.s2Title": "Business Operations",
@@ -145,7 +149,11 @@ const translations = {
       "End-to-end barbershop booking & queue management system design: user research, BPO & flowcharts, ERD, and interactive UI/UX screens (Booking, Queue, E-Ticket).",
     "skills.title": "Skills & experience journey.",
     "skills.lead":
-      "Combining direct sales strength, daily business operations, and international on-site hospitality.",
+      "Combining UI/UX & Business Process, direct sales strength, daily business operations, and international on-site hospitality.",
+    "skills.fAll": "All",
+    "skills.fTech": "Tech & Design",
+    "skills.fBiz": "Business & Sales",
+    "skills.fField": "Field & Hospitality",
     "skills.s0Title": "UI/UX & Business Process",
     "skills.s1Title": "Marketing & Sales",
     "skills.s2Title": "Business Operations",
@@ -384,9 +392,9 @@ document.querySelectorAll(".reveal, .reveal-scale").forEach((el) => revealObserv
   document.querySelectorAll(".stagger-item").forEach((el) => staggerObs.observe(el));
 })();
 
-// Animated Language Progress Bars in About Me
+// Animated Language & Skill Progress Bars
 (function initLangBars() {
-  const bars = document.querySelectorAll(".lang-bar span[data-width]");
+  const bars = document.querySelectorAll(".lang-bar span[data-width], .skill-meter span[data-width]");
   const barObs = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -399,6 +407,51 @@ document.querySelectorAll(".reveal, .reveal-scale").forEach((el) => revealObserv
     { threshold: 0.3 }
   );
   bars.forEach((b) => barObs.observe(b));
+})();
+
+// Interactive Expertise Filter Tabs
+(function initExpertiseFilter() {
+  const tabs = document.querySelectorAll(".exp-tab");
+  const cards = document.querySelectorAll("#skillsBento .skill-box");
+  if (!tabs.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      const filter = tab.dataset.filter;
+      cards.forEach((card) => {
+        const match = filter === "all" || card.dataset.cat === filter;
+        card.classList.toggle("filtered-out", !match);
+      });
+    });
+  });
+})();
+
+// Scroll-Drawing Vertical Timeline Spine & Lighting Nodes
+(function initScrollTimeline() {
+  const wrap = document.getElementById("journeyTimeline");
+  const progress = document.getElementById("timelineProgress");
+  if (!wrap || !progress) return;
+  const items = wrap.querySelectorAll(".timeline-item");
+
+  function updateTimeline() {
+    const rect = wrap.getBoundingClientRect();
+    const viewH = window.innerHeight;
+    const total = rect.height;
+    const scrolled = Math.min(total, Math.max(0, viewH * 0.65 - rect.top));
+    const pct = total > 0 ? (scrolled / total) * 100 : 0;
+    progress.style.height = `${pct}%`;
+
+    items.forEach((item) => {
+      const itemRect = item.getBoundingClientRect();
+      item.classList.toggle("lit", itemRect.top < viewH * 0.68);
+    });
+  }
+
+  window.addEventListener("scroll", updateTimeline, { passive: true });
+  window.addEventListener("load", updateTimeline);
+  updateTimeline();
 })();
 
 // Floating Particle Dashes Inside Dark Contact Banner (Antigravity Style)

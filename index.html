@@ -338,7 +338,7 @@
       </div>
     </section>
 
-    <!-- EXPERTISE & JOURNEY -->
+    <!-- EXPERTISE & JOURNEY (Interactive Filterable Bento + Scroll-Drawing Timeline) -->
     <section id="expertise" class="section">
       <div class="container">
         <div class="split-header reveal">
@@ -347,13 +347,30 @@
             <h2 class="section-title" data-i18n="skills.title">Keahlian &amp; perjalanan pengalaman.</h2>
           </div>
           <p class="section-lead" data-i18n="skills.lead">
-            Kombinasi kekuatan pemasaran langsung, operasional bisnis harian, dan pelayanan lapangan bertaraf internasional.
+            Kombinasi kekuatan UI/UX &amp; Business Process, pemasaran langsung, operasional bisnis harian, dan pelayanan lapangan bertaraf internasional.
           </p>
         </div>
 
-        <div class="skills-bento">
-          <div class="skill-box reveal">
-            <h3 data-i18n="skills.s0Title">UI/UX &amp; Business Process</h3>
+        <!-- Interactive Filter Tabs -->
+        <div class="exp-filter-bar reveal" role="tablist" aria-label="Filter Expertise">
+          <button type="button" class="exp-tab active" data-filter="all" data-i18n="skills.fAll">Semua</button>
+          <button type="button" class="exp-tab" data-filter="tech" data-i18n="skills.fTech">Tech &amp; Design</button>
+          <button type="button" class="exp-tab" data-filter="business" data-i18n="skills.fBiz">Business &amp; Sales</button>
+          <button type="button" class="exp-tab" data-filter="field" data-i18n="skills.fField">Field &amp; Hospitality</button>
+        </div>
+
+        <div class="skills-bento" id="skillsBento">
+          <div class="skill-box reveal" data-cat="tech">
+            <div class="skill-box-head">
+              <div class="skill-icon-badge icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+              </div>
+              <div class="skill-head-meta">
+                <h3 data-i18n="skills.s0Title">UI/UX &amp; Business Process</h3>
+                <span class="skill-pct">88%</span>
+              </div>
+            </div>
+            <div class="skill-meter"><span data-width="88%"></span></div>
             <div class="chip-wrap">
               <span class="chip">UI/UX Design</span>
               <span class="chip">Business Process Modeling</span>
@@ -363,8 +380,17 @@
             </div>
           </div>
 
-          <div class="skill-box reveal">
-            <h3 data-i18n="skills.s1Title">Marketing &amp; Sales</h3>
+          <div class="skill-box reveal" data-cat="business">
+            <div class="skill-box-head">
+              <div class="skill-icon-badge icon-amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+              </div>
+              <div class="skill-head-meta">
+                <h3 data-i18n="skills.s1Title">Marketing &amp; Sales</h3>
+                <span class="skill-pct">92%</span>
+              </div>
+            </div>
+            <div class="skill-meter"><span data-width="92%"></span></div>
             <div class="chip-wrap">
               <span class="chip">Direct Selling</span>
               <span class="chip">Persuasive Communication</span>
@@ -374,8 +400,17 @@
             </div>
           </div>
 
-          <div class="skill-box reveal">
-            <h3 data-i18n="skills.s2Title">Business Operations</h3>
+          <div class="skill-box reveal" data-cat="business">
+            <div class="skill-box-head">
+              <div class="skill-icon-badge icon-purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <div class="skill-head-meta">
+                <h3 data-i18n="skills.s2Title">Business Operations</h3>
+                <span class="skill-pct">86%</span>
+              </div>
+            </div>
+            <div class="skill-meter"><span data-width="86%"></span></div>
             <div class="chip-wrap">
               <span class="chip">Daily Operations</span>
               <span class="chip">Property Management</span>
@@ -385,8 +420,17 @@
             </div>
           </div>
 
-          <div class="skill-box reveal">
-            <h3 data-i18n="skills.s3Title">Hospitality &amp; Field Ops</h3>
+          <div class="skill-box reveal" data-cat="field">
+            <div class="skill-box-head">
+              <div class="skill-icon-badge icon-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <div class="skill-head-meta">
+                <h3 data-i18n="skills.s3Title">Hospitality &amp; Field Ops</h3>
+                <span class="skill-pct">95%</span>
+              </div>
+            </div>
+            <div class="skill-meter"><span data-width="95%"></span></div>
             <div class="chip-wrap">
               <span class="chip">Umrah Pilgrim Handling</span>
               <span class="chip">Muthawwif Collaboration</span>
@@ -396,35 +440,67 @@
           </div>
         </div>
 
-        <div class="journey-list-wrap">
-          <div class="journey-row reveal">
-            <div class="journey-left">
-              <span class="journey-tag" data-i18n="exp.p1">1 Tahun &bull; Arab Saudi</span>
+        <!-- Scroll-Drawing Editorial Timeline -->
+        <div class="timeline-wrap" id="journeyTimeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress" id="timelineProgress"></div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-node"><span class="node-ring"></span></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="journey-tag" data-i18n="exp.p1">1 Tahun &bull; Arab Saudi</span>
+                <span class="timeline-num">01</span>
+              </div>
               <h3 data-i18n="exp.t1">Handling Jamaah Umroh &amp; Muthawwif</h3>
+              <p class="journey-desc" data-i18n="exp.d1">
+                Menangani dan melayani kebutuhan jamaah umroh secara langsung selama 1 tahun di Arab Saudi, berkolaborasi erat dengan Muthawwif lokal, serta aktif menggunakan Bahasa Arab di lapangan.
+              </p>
+              <div class="timeline-pills">
+                <span>International Field Exp.</span>
+                <span>Muthawwif Collab</span>
+                <span>Fluent Arabic</span>
+              </div>
             </div>
-            <p class="journey-desc" data-i18n="exp.d1">
-              Menangani dan melayani kebutuhan jamaah umroh secara langsung selama 1 tahun di Arab Saudi, berkolaborasi erat dengan Muthawwif lokal, serta aktif menggunakan Bahasa Arab di lapangan.
-            </p>
           </div>
 
-          <div class="journey-row reveal">
-            <div class="journey-left">
-              <span class="journey-tag" data-i18n="exp.p2">Berjalan &bull; Indonesia</span>
+          <div class="timeline-item reveal">
+            <div class="timeline-node"><span class="node-ring"></span></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="journey-tag" data-i18n="exp.p2">Berjalan &bull; Indonesia</span>
+                <span class="timeline-num">02</span>
+              </div>
               <h3 data-i18n="exp.t2">Operasional &amp; Marketing Bisnis Keluarga</h3>
+              <p class="journey-desc" data-i18n="exp.d2">
+                Membantu pemasaran, komunikasi pelanggan, dan kelancaran operasional di MahendraAutoHouse (otomotif), Kost Endang Suprapti (properti), dan RUMINI Meat Supply (distribusi daging segar).
+              </p>
+              <div class="timeline-pills">
+                <span>MahendraAutoHouse</span>
+                <span>Kost Endang Suprapti</span>
+                <span>RUMINI Meat Supply</span>
+              </div>
             </div>
-            <p class="journey-desc" data-i18n="exp.d2">
-              Membantu pemasaran, komunikasi pelanggan, dan kelancaran operasional di MahendraAutoHouse (otomotif), Kost Endang Suprapti (properti), dan RUMINI Meat Supply (distribusi daging segar).
-            </p>
           </div>
 
-          <div class="journey-row reveal">
-            <div class="journey-left">
-              <span class="journey-tag" data-i18n="exp.p3">S1 Sistem Informasi &bull; Semester 6</span>
+          <div class="timeline-item reveal">
+            <div class="timeline-node"><span class="node-ring"></span></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="journey-tag" data-i18n="exp.p3">S1 Sistem Informasi &bull; Semester 6</span>
+                <span class="timeline-num">03</span>
+              </div>
               <h3 data-i18n="exp.t3">Mahasiswa Sistem Informasi &amp; Tahfidz Al-Qur'an</h3>
+              <p class="journey-desc" data-i18n="exp.d3">
+                Mempelajari UI/UX Design, Business Process Modeling, dan analisis sistem informasi untuk memecahkan masalah bisnis secara terstruktur. Siap magang di bidang UI/UX, Business Analyst, Marketing, maupun Operations.
+              </p>
+              <div class="timeline-pills">
+                <span>UI/UX &amp; BPMN</span>
+                <span>TRIMME Case Study</span>
+                <span>Tahfidz Background</span>
+              </div>
             </div>
-            <p class="journey-desc" data-i18n="exp.d3">
-              Mempelajari UI/UX Design, Business Process Modeling, dan analisis sistem informasi untuk memecahkan masalah bisnis secara terstruktur. Siap magang di bidang UI/UX, Business Analyst, Marketing, maupun Operations.
-            </p>
           </div>
         </div>
       </div>
