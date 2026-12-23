@@ -281,11 +281,19 @@ function bowlSurfaceY(r) {
   return yf + bowl;
 }
 
+function smoothstep(edge0, edge1, x) {
+  const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
 function initHeroVortex() {
   const canvas = document.getElementById("vortexCanvas");
   const track = document.getElementById("home");
   const introEl = document.getElementById("heroStageIntro");
-  const bloomEl = document.getElementById("bloomFlash");
+  const centerStack = introEl?.querySelector(".hero-center-stack");
+  const bottomCaption = introEl?.querySelector(".hero-bottom-caption");
+  const bloomCore = document.getElementById("bloomCore");
+  const bloomWhite = document.getElementById("bloomWhite");
   if (!canvas || !track || typeof THREE === "undefined") return;
 
   const isMobile = window.innerWidth < 768;
@@ -309,11 +317,13 @@ function initHeroVortex() {
   const uniforms = {
     uTime: { value: 0 },
     uScroll: { value: 0 },
+    uHole: { value: 1.0 },
     uPixelRatio: { value: dpr },
   };
 
-  // Shared GLSL surface & lighting helper matching Wellspin's exact upward bowl + dark throat + bright rim
+  // Shared GLSL surface & lighting helper matching Wellspin's exact upward bowl + dark throat + tunnel reveal
   const BOWL_GLSL = `
+    uniform float uHole;
     float bowlY(float r) {
       float yf = -9.0 / (r * 0.45 + 0.35);
       float bowl = 36.0 * pow(clamp(r / 90.0, 0.0, 1.5), 1.6);
@@ -321,14 +331,16 @@ function initHeroVortex() {
     }
     float throatMask(float r) {
       float yf = -9.0 / (r * 0.45 + 0.35);
-      return smoothstep(-3.4, -1.25, yf);
+      float darkHole = smoothstep(-3.4, -1.25, yf);
+      // As camera dives into the throat (uHole: 1 -> 0), deep throat rings illuminate 360deg around you like a tunnel!
+      return mix(1.0, darkHole, uHole);
     }
     float brightnessShape(float r, float zWorld) {
       float rimBand = exp(-pow((r - 32.5) / 5.2, 2.0)) * 0.78;
-      float innerSwirl = smoothstep(26.0, 6.5, r) * 0.34;
+      float innerSwirl = smoothstep(26.0, 5.5, r) * 0.38;
       float outerFade = smoothstep(94.0, 46.0, r) * 0.65 + 0.35;
-      // Gently dim far upper wall behind hero headline so lines stay hairline-clean
-      float farDim = mix(1.0, 0.38, smoothstep(32.0, 76.0, r) * smoothstep(8.0, -34.0, zWorld));
+      // Gently dim far upper wall behind hero headline when at rest; lift during tunnel dive
+      float farDim = mix(1.0, 0.38, smoothstep(32.0, 76.0, r) * smoothstep(8.0, -34.0, zWorld) * uHole);
       return (0.44 + rimBand + innerSwirl) * outerFade * farDim * throatMask(r);
     }
   `;
@@ -426,7 +438,7 @@ function initHeroVortex() {
       ${BOWL_GLSL}
 
       void main() {
-        float ang = aAngle + uTime * aSpeed * (1.0 + uScroll * 2.2);
+        float ang = aAngle + uTime * aSpeed;
         float y = bowlY(aRadius) + aYJitter;
         vec3 pos = vec3(cos(ang) * aRadius, y, sin(ang) * aRadius);
 
@@ -515,7 +527,7 @@ function initHeroVortex() {
       ${BOWL_GLSL}
 
       void main() {
-        float ang = aAngle + uTime * aSpeed * (1.0 + uScroll * 2.2);
+        float ang = aAngle + uTime * aSpeed;
         float y = bowlY(aRadius) + aYJitter;
         vec3 pos = vec3(cos(ang) * aRadius, y, sin(ang) * aRadius);
         gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
@@ -684,83 +696,135 @@ function initHeroVortex() {
   let smoothMx = 0;
   let smoothMy = 0;
   let lerpedP = 0;
-  const clock = new THREE.Clock();
+  let simTime = 0;
+  let lastNow = performance.now();
+  const coreWorld = new THREE.Vector3(0, -10.0, 0);
+  const coreProj = new THREE.Vector3();
 
-  function animate() {
+  function animate(now) {
     requestAnimationFrame(animate);
-    if (document.querySelector(".modal-backdrop.open")) return;
+    if (document.querySelector(".modal-backdrop.open")) {
+      lastNow = now;
+      return;
+    }
+
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
+    lastNow = now;
 
     const trackRect = track.getBoundingClientRect();
     const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
     if (trackRect.bottom < -160) return;
 
     const rawP = Math.min(1, Math.max(0, -trackRect.top / scrollable));
-    lerpedP += (rawP - lerpedP) * 0.065;
-    smoothMx += (mx - smoothMx) * 0.045;
-    smoothMy += (my - smoothMy) * 0.045;
+    // Exact Wellspin exponential damping: 1 - exp(-dt * 7)
+    const damp = 1 - Math.exp(-dt * 7.0);
+    lerpedP += (rawP - lerpedP) * damp;
+    if (Math.abs(rawP - lerpedP) < 0.0004) lerpedP = rawP;
+    smoothMx += (mx - smoothMx) * (1 - Math.exp(-dt * 4.5));
+    smoothMy += (my - smoothMy) * (1 - Math.exp(-dt * 4.5));
 
-    const p = lerpedP;
-    const t = clock.getElapsedTime();
-    uniforms.uTime.value = t;
-    uniforms.uScroll.value = p;
+    const e = lerpedP;
+    // Continuous quadratic acceleration into the tunnel (zero jump when scrolling up/down)
+    simTime += dt * (1.0 + 3.4 * e * e);
+    uniforms.uTime.value = simTime;
+    uniforms.uScroll.value = e;
+    uniforms.uHole.value = 1.0 - smoothstep(0.30, 0.70, e);
 
-    // Exact Wellspin grazing bowl camera at e=0 -> plunging smoothly into the black-hole throat on scroll
-    const rad = 47.5 - p * 35.5;
-    const ang = 1.5708 + p * 0.42 + smoothMx * 0.055 + Math.sin(t * 0.22) * 0.012;
-    const clearance = 1.7 + p * 4.5 + smoothMy * 0.85;
-    const camY = bowlSurfaceY(rad) + clearance;
+    // --- EXACT WELLSPIN SPIRAL CAMERA FLIGHT INTO DEEP THROAT TUNNEL ---
+    const swayScale = 0.3 + 0.7 * (1.0 - e);
+    const rad = 47.0 * Math.pow(Math.max(0, 1.0 - e), 1.15) + 0.5;
+    const ang = 1.5708 + e * 2.6 + smoothMx * 0.055 * swayScale + Math.sin(now * 0.00022) * 0.012;
+    const clearance = (1.7 * (1.0 - e) + 1.0 * e) + smoothMy * 0.85 * swayScale;
+    const camY = Math.max(-7.5, bowlSurfaceY(rad) + clearance);
 
     camera.position.set(Math.cos(ang) * rad, camY, Math.sin(ang) * rad);
 
-    // Off-center lookAt (-15, 2.0, 0) puts the black hole pit slightly right-of-center behind headline!
-    const lookX = (isMobile ? -5.0 : -15.0) * (1 - p);
-    const lookY = 2.0 * (1 - p) - p * 5.2;
+    // Smooth lookAt pan from grazing off-center [-15, 2, 0] straight down into throat axis [0, -10, 0]
+    const tt = smoothstep(0.08, 0.80, e);
+    const baseLookX = isMobile ? -5.0 : -15.0;
+    const lookX = baseLookX * (1.0 - tt);
+    const lookY = 2.0 * (1.0 - tt) + -10.0 * tt;
     camera.lookAt(lookX, lookY, 0);
 
-    const targetFov = 57.3 + p * 32.0;
-    if (Math.abs(camera.fov - targetFov) > 0.05) {
+    // Subtle cinematic banking roll as camera spirals down the throat (up to 0.5 rad)
+    const roll = -smoothMx * 0.025 * swayScale + Math.sin(now * 0.00027) * 0.009 + e * e * 0.5;
+    camera.rotateZ(roll);
+
+    // Quadratic FOV widening (57.3deg -> 100deg) creates the hypnotic tunnel warp stretch!
+    const targetFov = 57.3 + (100.0 - 57.3) * (e * e);
+    if (Math.abs(camera.fov - targetFov) > 0.04) {
       camera.fov = targetFov;
       camera.updateProjectionMatrix();
     }
 
+    // --- EXACT WELLSPIN HERO COPY FLY-THROUGH ZOOM (FLIES PAST CAMERA INTO TUNNEL!) ---
     if (introEl) {
-      const fade = Math.max(0, 1 - p * 2.2);
-      introEl.style.opacity = String(fade);
-      introEl.style.transform = `translate3d(0, ${-p * 110}px, 0) scale(${1 - p * 0.07})`;
-      introEl.style.pointerEvents = fade > 0.2 ? "auto" : "none";
+      const i = Math.min(1, e / 0.5);
+      const flown = i >= 1;
+      introEl.style.visibility = flown ? "hidden" : "visible";
+      introEl.style.pointerEvents = i < 0.35 ? "auto" : "none";
+      if (!flown) {
+        const copyOpacity = 1.0 - smoothstep(0.28, 0.96, i);
+        const zoomMain = Math.exp(2.35 * i);
+        const zoomLede = Math.exp(1.85 * i);
+        introEl.style.opacity = String(copyOpacity);
+        if (centerStack) centerStack.style.transform = `scale(${zoomMain.toFixed(4)})`;
+        if (bottomCaption) {
+          bottomCaption.style.transform = `scale(${zoomLede.toFixed(4)})`;
+          bottomCaption.style.opacity = String(1.0 - smoothstep(0.12, 0.7, i));
+        }
+      }
     }
 
-    if (bloomEl) {
-      const bloom = p > 0.72 ? Math.min(1, (p - 0.72) / 0.25) : 0;
-      bloomEl.style.opacity = String(bloom);
-      bloomEl.style.transform = `scale(${0.45 + bloom * 1.4})`;
+    // --- EXACT WELLSPIN RADIAL THROAT-CORE BLOOM -> SEAMLESS PURE WHITE ---
+    const coreGlow = smoothstep(0.40, 0.94, e);
+    const whiteout = smoothstep(0.82, 0.985, e);
+
+    if (bloomCore) {
+      if (coreGlow > 0.002) {
+        coreProj.copy(coreWorld).project(camera);
+        const cx = ((coreProj.x * 0.5 + 0.5) * 100).toFixed(2);
+        const cy = (((-coreProj.y) * 0.5 + 0.5) * 100).toFixed(2);
+        // Tight pinpoint at e=0.40 expanding smoothly outward across the viewport by e=0.94
+        const radiusPct = (6 + Math.pow(coreGlow, 1.35) * 115).toFixed(1);
+        bloomCore.style.opacity = String(Math.min(1, coreGlow * 1.15));
+        bloomCore.style.background = `radial-gradient(circle ${radiusPct}vmax at ${cx}% ${cy}%, rgba(255,255,255,1) 0%, rgba(242,247,255,0.88) 22%, rgba(210,224,240,0.34) 50%, rgba(255,255,255,0) 78%)`;
+      } else {
+        bloomCore.style.opacity = "0";
+      }
     }
 
-    renderer.render(scene, camera);
+    if (bloomWhite) {
+      bloomWhite.style.opacity = String(whiteout);
+    }
+
+    if (whiteout < 0.998) {
+      renderer.render(scene, camera);
+    }
   }
-  animate();
+  requestAnimationFrame(animate);
 }
 window.addEventListener("load", initHeroVortex);
 
-// 2B. CONNECTED 3D BOWL STARLIGHT VORTEX IN CHAPTER 4 (EXPERTISE & FAQ)
+// 2B. CURVED 3D STARLIGHT FUNNEL TUNNEL IN CHAPTER 4 (EXACT WELLSPIN JOURNEY2)
 function initJourneyVortex() {
   const canvas = document.getElementById("journeyVortexCanvas");
   const sec = document.getElementById("expertise");
+  const jBloomCore = document.getElementById("journeyBloomCore");
+  const jBloomWhite = document.getElementById("journeyBloomWhite");
   if (!canvas || !sec || typeof THREE === "undefined") return;
 
   const isMobile = window.innerWidth < 768;
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+  const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.75);
   renderer.setPixelRatio(dpr);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(56, 1, 0.1, 600);
-  camera.position.set(0, bowlSurfaceY(46) + 2.2, 46);
-  camera.lookAt(-10, 1.5, 0);
+  const camera = new THREE.PerspectiveCamera(64, 1, 0.5, 1200);
 
   function resize() {
     const w = canvas.clientWidth || window.innerWidth;
-    const h = canvas.clientHeight || 960;
+    const h = canvas.clientHeight || window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -768,113 +832,259 @@ function initJourneyVortex() {
   resize();
   window.addEventListener("resize", resize);
 
-  const count = isMobile ? 12000 : 32000;
-  const pos = new Float32Array(count * 3);
-  const rad = new Float32Array(count);
-  const ang = new Float32Array(count);
-  const spd = new Float32Array(count);
-  const al = new Float32Array(count);
+  // Curving 3D funnel tube centerline matching Wellspin's journey2.js CONCEPTS['1h']
+  const RT = 320.0;
+  const S_END = 520.0;
+  const S1 = 230.0;
+  const THR = 0.22;
 
-  let idx = 0;
-  const numArcs = isMobile ? 120 : 280;
-  const arcTarget = Math.floor(count * 0.8);
-  for (let a = 0; a < numArcs && idx < arcTarget; a++) {
-    const r = 3.0 + Math.pow(Math.random(), 0.95) * 76.0;
-    const startA = Math.random() * Math.PI * 2;
-    const step = 0.012 + Math.random() * 0.022;
-    const dots = Math.min(arcTarget - idx, 50 + Math.floor(Math.random() * 90));
-    const baseAl = 0.14 + Math.random() * 0.28;
-    for (let j = 0; j < dots; j++) {
-      const t = j / Math.max(1, dots - 1);
-      rad[idx] = r + (Math.random() - 0.5) * 0.08;
-      ang[idx] = startA + j * step;
-      spd[idx] = 1.4 / Math.pow(Math.max(2.0, r), 1.18);
-      al[idx] = baseAl * (0.25 + 0.75 * Math.sin(t * Math.PI));
-      idx++;
-    }
-  }
-  for (; idx < count; idx++) {
-    const r = 3.0 + Math.pow(Math.random(), 0.9) * 80.0;
-    rad[idx] = r;
-    ang[idx] = Math.random() * Math.PI * 2;
-    spd[idx] = 1.4 / Math.pow(Math.max(2.0, r), 1.18);
-    al[idx] = 0.08 + Math.random() * 0.18;
+  function tubeCenter(s) {
+    const phi = s / RT;
+    const x = RT * (1.0 - Math.cos(phi));
+    const z = -RT * Math.sin(phi);
+    const y = 32.0 * Math.pow(s / S_END, 1.5);
+    return new THREE.Vector3(x, y, z);
   }
 
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  geo.setAttribute("aRadius", new THREE.BufferAttribute(rad, 1));
-  geo.setAttribute("aAngle", new THREE.BufferAttribute(ang, 1));
-  geo.setAttribute("aSpeed", new THREE.BufferAttribute(spd, 1));
-  geo.setAttribute("aAlpha", new THREE.BufferAttribute(al, 1));
+  function tubeFrame(s) {
+    const p0 = tubeCenter(s);
+    const p1 = tubeCenter(s + 1.0);
+    const T = p1.sub(p0).normalize();
+    const worldUp = new THREE.Vector3(0, 1, 0);
+    const N = new THREE.Vector3().crossVectors(worldUp, T).normalize();
+    const B = new THREE.Vector3().crossVectors(T, N).normalize();
+    return { p: p0, T, N, B };
+  }
+
+  function funnelScale(s) {
+    const t = smoothstep(S1, S_END, s);
+    return 1.0 + (THR - 1.0) * Math.pow(t, 1.35);
+  }
 
   const uniforms = {
     uTime: { value: 0 },
-    uScroll: { value: 0 },
     uPixelRatio: { value: dpr },
   };
 
-  const pts = new THREE.Points(
-    geo,
-    new THREE.ShaderMaterial({
-      uniforms,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      vertexShader: `
-        attribute float aRadius;
-        attribute float aAngle;
-        attribute float aSpeed;
-        attribute float aAlpha;
-        uniform float uTime;
-        uniform float uScroll;
-        uniform float uPixelRatio;
-        varying float vAlpha;
-        void main() {
-          float a = aAngle + uTime * aSpeed * (1.0 + uScroll * 1.4);
-          float yf = -9.0 / (aRadius * 0.45 + 0.35);
-          float y = yf + 36.0 * pow(clamp(aRadius / 90.0, 0.0, 1.5), 1.6);
-          vec4 mv = modelViewMatrix * vec4(cos(a) * aRadius, y, sin(a) * aRadius, 1.0);
-          gl_Position = projectionMatrix * mv;
-          gl_PointSize = clamp((30.0 / max(8.0, -mv.z)) * uPixelRatio, 0.85, 1.9);
-          vAlpha = aAlpha * smoothstep(-3.4, -1.25, yf);
-        }
-      `,
-      fragmentShader: `
-        varying float vAlpha;
-        void main() {
-          if (vAlpha < 0.008) discard;
-          float d = length(gl_PointCoord - vec2(0.5));
-          if (d > 0.5) discard;
-          gl_FragColor = vec4(0.90, 0.94, 0.99, smoothstep(0.5, 0.12, d) * vAlpha);
-        }
-      `,
-    })
-  );
-  pts.frustumCulled = false;
-  scene.add(pts);
+  // --- LAYER 1: 58,000 SPIRALING TUNNEL WALL PINPOINT STARS (FRAGMENTED CIRCULAR ARCS!) ---
+  const ptCount = isMobile ? 20000 : 58000;
+  const pPos = new Float32Array(ptCount * 3);
+  const pS = new Float32Array(ptCount);
+  const pTheta = new Float32Array(ptCount);
+  const pRho = new Float32Array(ptCount);
+  const pAl = new Float32Array(ptCount);
+  const pSz = new Float32Array(ptCount);
+
+  let idx = 0;
+  const arcTarget = Math.floor(ptCount * 0.82);
+  const numArcs = isMobile ? 240 : 620;
+  for (let a = 0; a < numArcs && idx < arcTarget; a++) {
+    const s = 12.0 + Math.random() * (S_END - 16.0);
+    const baseRho = 36.0 + Math.pow(Math.random(), 1.25) * 52.0;
+    const startTheta = Math.random() * Math.PI * 2;
+    const step = 0.014 + Math.random() * 0.028;
+    const dots = Math.min(arcTarget - idx, 45 + Math.floor(Math.random() * 110));
+    const arcAl = 0.25 + Math.random() * 0.65;
+
+    for (let j = 0; j < dots; j++) {
+      const f = j / Math.max(1, dots - 1);
+      const sLoc = s + (Math.random() - 0.5) * 1.4;
+      const rho = baseRho * funnelScale(sLoc) + (Math.random() - 0.5) * 0.7;
+      const th = startTheta + j * step + (sLoc / S_END) * 1.4;
+      const fr = tubeFrame(sLoc);
+      const cx = Math.cos(th) * rho;
+      const cy = Math.sin(th) * rho;
+
+      pPos[idx * 3] = fr.p.x + fr.N.x * cx + fr.B.x * cy;
+      pPos[idx * 3 + 1] = fr.p.y + fr.N.y * cx + fr.B.y * cy;
+      pPos[idx * 3 + 2] = fr.p.z + fr.N.z * cx + fr.B.z * cy;
+      pS[idx] = sLoc;
+      pTheta[idx] = th;
+      pRho[idx] = rho;
+      pAl[idx] = arcAl * (0.2 + 0.8 * Math.sin(f * Math.PI));
+      pSz[idx] = 0.8 + Math.random() * 1.15;
+      idx++;
+    }
+  }
+  for (; idx < ptCount; idx++) {
+    const s = Math.random() * S_END;
+    const rho = (34.0 + Math.random() * 68.0) * funnelScale(s);
+    const th = Math.random() * Math.PI * 2;
+    const fr = tubeFrame(s);
+    const cx = Math.cos(th) * rho;
+    const cy = Math.sin(th) * rho;
+    pPos[idx * 3] = fr.p.x + fr.N.x * cx + fr.B.x * cy;
+    pPos[idx * 3 + 1] = fr.p.y + fr.N.y * cx + fr.B.y * cy;
+    pPos[idx * 3 + 2] = fr.p.z + fr.N.z * cx + fr.B.z * cy;
+    pS[idx] = s;
+    pTheta[idx] = th;
+    pRho[idx] = rho;
+    pAl[idx] = 0.14 + Math.random() * 0.35;
+    pSz[idx] = 0.75 + Math.random() * 0.95;
+  }
+
+  const ptGeo = new THREE.BufferGeometry();
+  ptGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+  ptGeo.setAttribute("aAlpha", new THREE.BufferAttribute(pAl, 1));
+  ptGeo.setAttribute("aSize", new THREE.BufferAttribute(pSz, 1));
+
+  const ptMat = new THREE.ShaderMaterial({
+    uniforms,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `
+      attribute float aAlpha;
+      attribute float aSize;
+      uniform float uTime;
+      uniform float uPixelRatio;
+      varying float vAlpha;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mv;
+        float dist = max(14.0, -mv.z);
+        gl_PointSize = clamp(aSize * (135.0 / dist) * uPixelRatio, 0.9, 2.3);
+        float fog = smoothstep(520.0, 90.0, dist) * smoothstep(6.0, 28.0, dist);
+        vAlpha = aAlpha * fog;
+      }
+    `,
+    fragmentShader: `
+      varying float vAlpha;
+      void main() {
+        if (vAlpha < 0.008) discard;
+        float d = length(gl_PointCoord - vec2(0.5));
+        if (d > 0.5) discard;
+        gl_FragColor = vec4(0.92, 0.95, 1.0, smoothstep(0.5, 0.12, d) * vAlpha);
+      }
+    `,
+  });
+  const ptsObj = new THREE.Points(ptGeo, ptMat);
+  ptsObj.frustumCulled = false;
+  scene.add(ptsObj);
+
+  // --- LAYER 2: 120 CURVED TUNNEL RINGS (SILKY LONG-EXPOSURE CONTOUR LINES AROUND THE TUNNEL MOUTH) ---
+  const ringCount = isMobile ? 55 : 120;
+  const segsPerRing = isMobile ? 64 : 96;
+  const rPos = new Float32Array(ringCount * segsPerRing * 2 * 3);
+  const rAl = new Float32Array(ringCount * segsPerRing * 2);
+  let rv = 0;
+  for (let i = 0; i < ringCount; i++) {
+    const s = 18.0 + (i / ringCount) * (S_END - 24.0);
+    const rho = (38.0 + (i % 5) * 9.5) * funnelScale(s);
+    const fr = tubeFrame(s);
+    const phase = Math.random() * Math.PI * 2;
+    for (let k = 0; k < segsPerRing; k++) {
+      const a0 = (k / segsPerRing) * Math.PI * 2;
+      const a1 = ((k + 1) / segsPerRing) * Math.PI * 2;
+      const m0 = Math.pow(0.5 + 0.5 * Math.sin(a0 * 3.0 + phase), 1.6) * 0.24;
+      const m1 = Math.pow(0.5 + 0.5 * Math.sin(a1 * 3.0 + phase), 1.6) * 0.24;
+
+      rPos[rv * 3] = fr.p.x + fr.N.x * Math.cos(a0) * rho + fr.B.x * Math.sin(a0) * rho;
+      rPos[rv * 3 + 1] = fr.p.y + fr.N.y * Math.cos(a0) * rho + fr.B.y * Math.sin(a0) * rho;
+      rPos[rv * 3 + 2] = fr.p.z + fr.N.z * Math.cos(a0) * rho + fr.B.z * Math.sin(a0) * rho;
+      rAl[rv] = m0;
+      rv++;
+
+      rPos[rv * 3] = fr.p.x + fr.N.x * Math.cos(a1) * rho + fr.B.x * Math.sin(a1) * rho;
+      rPos[rv * 3 + 1] = fr.p.y + fr.N.y * Math.cos(a1) * rho + fr.B.y * Math.sin(a1) * rho;
+      rPos[rv * 3 + 2] = fr.p.z + fr.N.z * Math.cos(a1) * rho + fr.B.z * Math.sin(a1) * rho;
+      rAl[rv] = m1;
+      rv++;
+    }
+  }
+  const rGeo = new THREE.BufferGeometry();
+  rGeo.setAttribute("position", new THREE.BufferAttribute(rPos, 3));
+  rGeo.setAttribute("aAlpha", new THREE.BufferAttribute(rAl, 1));
+  const rMat = new THREE.ShaderMaterial({
+    uniforms,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `
+      attribute float aAlpha;
+      varying float vAlpha;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mv;
+        float dist = max(14.0, -mv.z);
+        float fog = smoothstep(480.0, 95.0, dist) * smoothstep(8.0, 32.0, dist);
+        vAlpha = aAlpha * fog;
+      }
+    `,
+    fragmentShader: `
+      varying float vAlpha;
+      void main() {
+        if (vAlpha < 0.006) discard;
+        gl_FragColor = vec4(0.86, 0.91, 0.98, vAlpha);
+      }
+    `,
+  });
+  const ringsObj = new THREE.LineSegments(rGeo, rMat);
+  ringsObj.frustumCulled = false;
+  scene.add(ringsObj);
 
   let lerpedSecP = 0;
-  const clock = new THREE.Clock();
+  let lastNow = performance.now();
+  const mouthProj = new THREE.Vector3();
 
-  function animate() {
+  function animate(now) {
     requestAnimationFrame(animate);
-    if (document.querySelector(".modal-backdrop.open")) return;
+    if (document.querySelector(".modal-backdrop.open")) {
+      lastNow = now;
+      return;
+    }
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
+    lastNow = now;
+
     const rect = sec.getBoundingClientRect();
     if (rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
 
-    const rawP = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (rect.height + window.innerHeight)));
-    lerpedSecP += (rawP - lerpedSecP) * 0.06;
+    const totalScroll = Math.max(1, rect.height - window.innerHeight);
+    const rawP = Math.min(1, Math.max(0, -rect.top / totalScroll));
+    lerpedSecP += (rawP - lerpedSecP) * (1 - Math.exp(-dt * 6.5));
+    const p = lerpedSecP;
 
-    uniforms.uTime.value = clock.getElapsedTime();
-    uniforms.uScroll.value = lerpedSecP;
-    const radCam = 48.0 - lerpedSecP * 10.0;
-    camera.position.set(0, bowlSurfaceY(radCam) + 2.5 + lerpedSecP * 2.0, radCam);
-    camera.lookAt(-10 + lerpedSecP * 6.0, 1.2 - lerpedSecP * 1.5, 0);
+    uniforms.uTime.value = now * 0.001;
 
-    renderer.render(scene, camera);
+    // Glide smoothly forward along the curved funnel tunnel; offset slightly left so tunnel mouth frames right-center!
+    const sCam = S_END * (0.04 + 0.80 * p);
+    const sLook = Math.min(S_END, sCam + 115.0);
+    const fr = tubeFrame(sCam);
+    const lookPt = tubeCenter(sLook);
+
+    const lateralShift = (isMobile ? -6.0 : -14.0) * (1.0 - p * 0.85);
+    camera.position.copy(fr.p).addScaledVector(fr.N, lateralShift).addScaledVector(fr.B, -3.5 * (1.0 - p));
+    camera.lookAt(lookPt);
+    camera.rotateZ(p * 0.42 + Math.sin(now * 0.0003) * 0.02);
+
+    const targetFov = 64.0 + 26.0 * (p * p);
+    if (Math.abs(camera.fov - targetFov) > 0.05) {
+      camera.fov = targetFov;
+      camera.updateProjectionMatrix();
+    }
+
+    // Smooth radial white core bloom out of the curved tunnel mouth into the white Footer
+    const glow = smoothstep(0.76, 0.96, p);
+    const white = smoothstep(0.88, 0.99, p);
+    if (jBloomCore) {
+      if (glow > 0.002) {
+        mouthProj.copy(tubeCenter(S_END)).project(camera);
+        const cx = ((mouthProj.x * 0.5 + 0.5) * 100).toFixed(2);
+        const cy = (((-mouthProj.y) * 0.5 + 0.5) * 100).toFixed(2);
+        const rPct = (8 + Math.pow(glow, 1.3) * 115).toFixed(1);
+        jBloomCore.style.opacity = String(Math.min(1, glow * 1.15));
+        jBloomCore.style.background = `radial-gradient(circle ${rPct}vmax at ${cx}% ${cy}%, rgba(255,255,255,1) 0%, rgba(242,247,255,0.85) 24%, rgba(210,224,240,0.28) 52%, transparent 78%)`;
+      } else {
+        jBloomCore.style.opacity = "0";
+      }
+    }
+    if (jBloomWhite) jBloomWhite.style.opacity = String(white);
+
+    if (white < 0.998) {
+      renderer.render(scene, camera);
+    }
   }
-  animate();
+  requestAnimationFrame(animate);
 }
 window.addEventListener("load", initJourneyVortex);
 
