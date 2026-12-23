@@ -926,6 +926,17 @@ if (window.matchMedia("(pointer: fine)").matches) {
     });
   });
 
+  // Interactive Spotlight Inside Profile Snapshot Dark Card
+  const snapshotCard = document.getElementById("profileSnapshot");
+  const spotlight = document.getElementById("showcaseSpotlight");
+  if (snapshotCard && spotlight) {
+    snapshotCard.addEventListener("mousemove", (e) => {
+      const rect = snapshotCard.getBoundingClientRect();
+      spotlight.style.setProperty("--sx", `${e.clientX - rect.left}px`);
+      spotlight.style.setProperty("--sy", `${e.clientY - rect.top}px`);
+    });
+  }
+
   // Subtle 3D Tilt on Expertise Skill Cards
   document.querySelectorAll("#skillsBento .skill-box").forEach((card) => {
     card.addEventListener("mousemove", (e) => {
