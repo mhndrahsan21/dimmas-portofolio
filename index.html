@@ -469,32 +469,45 @@
           </div>
         </form>
 
-        <!-- Signature Wellspin Scroll-Opening 3D MacBook + "Click to spin it again!" -->
+        <!-- Signature Wellspin Interactive Scroll & Click Open/Close 3D MacBook -->
         <div class="macbook-showcase-wrap" id="macbookSection">
-          <div class="macbook-3d-stage">
-            <div class="macbook-lid" id="macbookLid">
-              <div class="macbook-bezel">
-                <div class="macbook-cam"></div>
-                <div class="macbook-screen">
-                  <div class="ms-nav"><span>Mahendra<em class="red-dot-inline">.</em></span><span>2026</span></div>
-                  <div class="ms-hero">
-                    <span class="ms-tag">S1 SISTEM INFORMASI &bull; SEM. 6</span>
-                    <strong>Dimmas Ahsan Mahendra<em class="red-dot-inline">*</em></strong>
-                    <div class="ms-pills">
-                      <span>3 Ventures</span>
-                      <span>1 Yr Saudi</span>
-                      <span>UI/UX &amp; ISAD</span>
+          <div class="macbook-3d-stage" id="macbookStage" role="button" tabindex="0" aria-label="Buka atau tutup laptop 3D">
+            <div class="macbook-rig" id="macbookRig">
+              <div class="macbook-lid" id="macbookLid">
+                <div class="macbook-bezel">
+                  <div class="macbook-cam"></div>
+                  <div class="macbook-screen">
+                    <div class="ms-nav"><span>Mahendra<em class="red-dot-inline">.</em></span><span>PORTFOLIO 2026</span></div>
+                    <div class="ms-hero">
+                      <span class="ms-tag">S1 SISTEM INFORMASI &bull; SEM. 6</span>
+                      <strong>Dimmas Ahsan Mahendra</strong>
+                      <div class="ms-pills">
+                        <span>3 Ventures</span>
+                        <span>1 Yr Saudi</span>
+                        <span>UI/UX &amp; ISAD</span>
+                      </div>
                     </div>
+                    <div class="macbook-glare" id="macbookGlare" aria-hidden="true"></div>
+                    <div class="macbook-sleep-veil" id="macbookSleepVeil" aria-hidden="true"></div>
                   </div>
                 </div>
+                <div class="macbook-back-shell">
+                  <span class="macbook-shell-logo">M<em class="red-dot-inline">.</em></span>
+                </div>
               </div>
-              <div class="macbook-back-shell"></div>
+              <div class="macbook-hinge" aria-hidden="true"></div>
+              <div class="macbook-base">
+                <div class="macbook-deck-glow" id="macbookDeckGlow" aria-hidden="true"></div>
+                <div class="macbook-notch"></div>
+              </div>
             </div>
-            <div class="macbook-base">
-              <div class="macbook-notch"></div>
-            </div>
-            <div class="macbook-shadow"></div>
+            <div class="macbook-shadow" id="macbookShadow"></div>
           </div>
+
+          <button type="button" class="macbook-toggle-pill" id="macbookToggleBtn">
+            <span class="macbook-led" id="macbookLed"></span>
+            <span id="macbookToggleText">Tutup Laptop</span>
+          </button>
 
           <div class="spin-again-wrap reveal">
             <div class="handwritten-note">

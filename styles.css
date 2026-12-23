@@ -1525,23 +1525,35 @@ body {
   gap: 10px;
 }
 
-/* SIGNATURE WELLSPIN SCROLL-OPENING 3D MACBOOK REVEAL */
+/* SIGNATURE WELLSPIN INTERACTIVE SCROLL & CLICK 3D MACBOOK OPEN/CLOSE */
 .macbook-showcase-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 32px;
+  gap: 22px;
   margin-bottom: 48px;
 }
 
 .macbook-3d-stage {
   position: relative;
-  width: min(540px, 90vw);
-  perspective: 1400px;
+  width: min(560px, 90vw);
+  perspective: 1650px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 24px;
+  padding-top: 28px;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.macbook-rig {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease);
 }
 
 .macbook-lid {
@@ -1550,19 +1562,21 @@ body {
   aspect-ratio: 16 / 10;
   transform-origin: bottom center;
   transform-style: preserve-3d;
-  transform: rotateX(-86deg);
+  transform: rotateX(-89.5deg);
   will-change: transform;
 }
 
 .macbook-bezel {
   position: absolute;
   inset: 0;
-  background: #0b0b0e;
+  background: #0a0b0e;
   border-radius: 16px 16px 4px 4px;
   border: 3px solid #d4d4d8;
   padding: 10px 10px 14px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 18px 42px rgba(9, 9, 11, 0.14);
+  transform: translateZ(1.2px);
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -1572,24 +1586,46 @@ body {
   height: 6px;
   border-radius: 50%;
   background: #27272a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   margin: 0 auto 6px;
 }
 
 .macbook-screen {
+  position: relative;
   flex: 1;
   border-radius: 8px;
   background:
-    radial-gradient(circle at 50% 60%, rgba(239, 68, 68, 0.25), transparent 55%),
-    linear-gradient(160deg, #050507 0%, #111116 100%);
+    radial-gradient(ellipse 68% 54% at 62% 58%, rgba(148, 163, 184, 0.22), transparent 62%),
+    linear-gradient(180deg, #020305 0%, #0b0e14 55%, #232c37 100%);
   color: #ffffff;
-  padding: 14px 18px;
+  padding: 16px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
 }
 
+.macbook-glare {
+  position: absolute;
+  inset: -25% -40%;
+  background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.14) 48%, rgba(255, 255, 255, 0.03) 56%, transparent 66%);
+  pointer-events: none;
+  transform: translateX(-35%);
+  will-change: transform, opacity;
+}
+
+.macbook-sleep-veil {
+  position: absolute;
+  inset: 0;
+  background: #030305;
+  opacity: 0.94;
+  pointer-events: none;
+  will-change: opacity;
+}
+
 .ms-nav {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   font-family: "JetBrains Mono", monospace;
@@ -1598,11 +1634,14 @@ body {
 }
 
 .ms-nav em,
-.ms-hero em {
+.ms-hero em,
+.macbook-shell-logo em {
   font-style: normal;
 }
 
 .ms-hero {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1643,18 +1682,56 @@ body {
   position: absolute;
   inset: 0;
   border-radius: 16px 16px 4px 4px;
-  background: linear-gradient(145deg, #e4e4e7, #a1a1aa);
-  transform: rotateX(180deg);
+  border: 2px solid #cbd5e1;
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.65) 0%, rgba(226, 232, 240, 0.25) 38%, rgba(148, 163, 184, 0.35) 100%),
+    linear-gradient(180deg, #e4e4e7 0%, #b4b8c2 100%);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8), 0 8px 22px rgba(9, 9, 11, 0.16);
+  transform: rotateX(180deg) translateZ(1.2px);
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.macbook-shell-logo {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: rgba(24, 24, 27, 0.38);
+  transform: rotate(180deg);
+}
+
+.macbook-hinge {
+  width: 72%;
+  height: 5px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(90deg, #27272a 0%, #52525b 50%, #27272a 100%);
+  margin-top: -1px;
+  z-index: 2;
 }
 
 .macbook-base {
   position: relative;
   width: 100%;
-  height: 14px;
-  background: linear-gradient(180deg, #e4e4e7 0%, #a1a1aa 100%);
-  border-radius: 3px 3px 14px 14px;
-  box-shadow: 0 10px 26px rgba(9, 9, 11, 0.18);
+  height: 16px;
+  background: linear-gradient(180deg, #f4f4f5 0%, #d4d4d8 48%, #9ca3af 100%);
+  border-radius: 3px 3px 16px 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 28px rgba(9, 9, 11, 0.18);
+  overflow: hidden;
+}
+
+.macbook-deck-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 65% 100% at 50% 0%, rgba(255, 255, 255, 0.72), transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
 }
 
 .macbook-notch {
@@ -1662,17 +1739,55 @@ body {
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 68px;
+  width: 72px;
   height: 5px;
-  background: #71717a;
+  background: linear-gradient(180deg, #71717a, #a1a1aa);
   border-radius: 0 0 6px 6px;
 }
 
 .macbook-shadow {
   width: 86%;
-  height: 18px;
+  height: 20px;
   margin-top: 6px;
-  background: radial-gradient(ellipse at center, rgba(9, 9, 11, 0.22), transparent 72%);
+  background: radial-gradient(ellipse at center, rgba(9, 9, 11, 0.24), transparent 72%);
+  will-change: transform, opacity;
+}
+
+.macbook-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background: var(--paper-soft);
+  color: var(--ink);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), background 0.25s ease, border-color 0.25s ease;
+}
+
+.macbook-toggle-pill:hover {
+  background: #e4e4e7;
+  border-color: rgba(9, 9, 11, 0.24);
+  transform: translateY(-2px);
+}
+
+.macbook-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.macbook-toggle-pill.is-closed .macbook-led {
+  background: #a1a1aa;
+  box-shadow: none;
 }
 
 /* Signature "Click to spin it again!" */
