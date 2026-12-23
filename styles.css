@@ -1021,6 +1021,7 @@ main,
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  animation: iconFloat 3.6s ease-in-out infinite;
 }
 
 .skill-icon-badge svg {
@@ -1064,13 +1065,26 @@ main,
   margin-bottom: 18px;
 }
 
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
 .skill-meter span {
+  position: relative;
   display: block;
   height: 100%;
   width: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, #1a73e8, #8b5cf6);
-  transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(90deg, #1a73e8, #8b5cf6, #f59e0b);
+  background-size: 200% 100%;
+  animation: meterShimmer 3.2s linear infinite;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes meterShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
 }
 
 .chip-wrap {
@@ -1115,6 +1129,39 @@ main,
   background: rgba(17, 24, 39, 0.1);
   border-radius: 999px;
   overflow: hidden;
+}
+
+.timeline-track::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -40px;
+  width: 6px;
+  height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, #1a73e8, #f59e0b);
+  animation: timelinePulse 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes timelinePulse {
+  0% { top: -44px; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 105%; opacity: 0; }
+}
+
+.timeline-item.lit .timeline-node::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(26, 115, 232, 0.45);
+  animation: nodeRadar 2.2s ease-out infinite;
+}
+
+@keyframes nodeRadar {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(2); opacity: 0; }
 }
 
 .timeline-progress {

@@ -907,6 +907,20 @@ if (window.matchMedia("(pointer: fine)").matches) {
       btn.style.transform = "";
     });
   });
+
+  // Subtle 3D Tilt on Expertise Skill Cards
+  document.querySelectorAll("#skillsBento .skill-box").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      if (card.classList.contains("filtered-out")) return;
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
 }
 
 document.getElementById("closeVentureBtn")?.addEventListener("click", closeVentureModal);
