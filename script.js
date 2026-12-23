@@ -266,7 +266,13 @@ document.getElementById("langSwitchBtn")?.addEventListener("click", () => {
   }, 55);
 })();
 
-// 2. EXACT WELLSPIN EFFECT: 32,000 RAZOR-SHARP 1px PINPOINT STARS + 7,500 GPU MOTION-BLUR MICRO-TRAILS
+// 2. EXACT WELLSPIN 3D BOWL + THROAT ACCRETION GALAXY (4-PASS GPU SHADER)
+function bowlSurfaceY(r) {
+  const yf = -9.0 / (r * 0.45 + 0.35);
+  const bowl = 36.0 * Math.pow(r / 90.0, 1.6);
+  return yf + bowl;
+}
+
 function initHeroVortex() {
   const canvas = document.getElementById("vortexCanvas");
   const track = document.getElementById("home");
@@ -280,9 +286,7 @@ function initHeroVortex() {
   renderer.setPixelRatio(dpr);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 180);
-  camera.position.set(0, 4.4, 10.6);
-  camera.lookAt(0.4, -0.45, 0);
+  const camera = new THREE.PerspectiveCamera(57.3, 1, 0.1, 900);
 
   function resize() {
     const w = canvas.clientWidth || window.innerWidth;
@@ -294,21 +298,35 @@ function initHeroVortex() {
   resize();
   window.addEventListener("resize", resize);
 
-  const vortexGroup = new THREE.Group();
-  // Exact Wellspin off-center eye placement (slightly right of center!)
-  vortexGroup.position.set(isMobile ? 0.3 : 1.15, -0.15, 0);
-  vortexGroup.rotation.x = 0.34;
-  vortexGroup.rotation.z = -0.11;
-  scene.add(vortexGroup);
-
   const uniforms = {
     uTime: { value: 0 },
     uScroll: { value: 0 },
     uPixelRatio: { value: dpr },
   };
 
-  // --- PASS 1: 32,000 RAZOR-SHARP 1px-1.7px SPARKLING PINPOINT MICRO-DOTS ---
-  const ptCount = isMobile ? 13000 : 32000;
+  // Shared GLSL surface & lighting helper matching Wellspin's exact upward bowl + dark throat + bright rim
+  const BOWL_GLSL = `
+    float bowlY(float r) {
+      float yf = -9.0 / (r * 0.45 + 0.35);
+      float bowl = 36.0 * pow(clamp(r / 90.0, 0.0, 1.5), 1.6);
+      return yf + bowl;
+    }
+    float throatMask(float r) {
+      float yf = -9.0 / (r * 0.45 + 0.35);
+      return smoothstep(-3.4, -1.25, yf);
+    }
+    float brightnessShape(float r, float zWorld) {
+      float rimBand = exp(-pow((r - 32.5) / 5.2, 2.0)) * 0.78;
+      float innerSwirl = smoothstep(26.0, 6.5, r) * 0.34;
+      float outerFade = smoothstep(94.0, 46.0, r) * 0.65 + 0.35;
+      // Gently dim far upper wall behind hero headline so lines stay hairline-clean
+      float farDim = mix(1.0, 0.38, smoothstep(32.0, 76.0, r) * smoothstep(8.0, -34.0, zWorld));
+      return (0.44 + rimBand + innerSwirl) * outerFade * farDim * throatMask(r);
+    }
+  `;
+
+  // --- LAYER A: 145,000 FRAGMENTED ORBITAL DOT-ARCS + INTER-RING & OUTER COSMIC DUST ---
+  const ptCount = isMobile ? 52000 : 145000;
   const pPos = new Float32Array(ptCount * 3);
   const pRad = new Float32Array(ptCount);
   const pAng = new Float32Array(ptCount);
@@ -318,37 +336,56 @@ function initHeroVortex() {
   const pAl = new Float32Array(ptCount);
   const pSeed = new Float32Array(ptCount);
 
-  // Pack dots tightly into ~180 thin concentric wind bands + wide cosmic grain scatter
-  const bandCount = 180;
-  const bandRadii = Array.from({ length: bandCount }, (_, i) => {
-    const t = i / bandCount;
-    return 1.38 + Math.pow(t, 1.55) * 16.5;
-  });
-
-  for (let i = 0; i < ptCount; i++) {
-    const inBand = i < ptCount * 0.82;
-    let r, a, yj, sz, al;
-    if (inBand) {
-      const b = Math.floor(Math.pow(Math.random(), 0.9) * bandCount);
-      r = bandRadii[b] + (Math.random() - 0.5) * (0.025 + (b / bandCount) * 0.11);
-      a = Math.random() * Math.PI * 2;
-      yj = (Math.random() - 0.5) * (0.04 + r * 0.012);
-      sz = 0.85 + Math.random() * 1.15;
-      al = (0.28 + Math.random() * 0.62) * Math.max(0.15, 1 - (r - 1.38) / 18.5);
+  // 80% grouped into crisp fragmented concentric dotted arcs with uniform angular spacing
+  const arcTarget = Math.floor(ptCount * 0.8);
+  let idx = 0;
+  const numArcs = isMobile ? 420 : 1150;
+  for (let aIdx = 0; aIdx < numArcs && idx < arcTarget; aIdx++) {
+    // Distribute rings densely across inner throat, mid disk, bright rim (26..36), and sweeping outer bowl (36..90)
+    const u = Math.random();
+    let r;
+    if (u < 0.22) {
+      r = 2.2 + Math.pow(Math.random(), 1.15) * 11.5; // inner swirling throat rim
+    } else if (u < 0.56) {
+      r = 12.0 + Math.random() * 19.0; // mid disk concentric rings
+    } else if (u < 0.78) {
+      r = 28.0 + (Math.random() - 0.5) * 9.0; // bright dense rim band around r=32.5
     } else {
-      r = 1.6 + Math.pow(Math.random(), 1.1) * 20.0;
-      a = Math.random() * Math.PI * 2;
-      yj = (Math.random() - 0.5) * (1.2 + r * 0.16);
-      sz = 0.75 + Math.random() * 0.95;
-      al = 0.1 + Math.random() * 0.28;
+      r = 35.0 + Math.pow(Math.random(), 0.95) * 55.0; // sweeping outer upper/lower bowl walls
     }
-    pRad[i] = r;
-    pAng[i] = a;
-    pSpd[i] = 0.06 + 1.15 / Math.pow(r, 1.18);
-    pY[i] = yj;
-    pSz[i] = sz;
-    pAl[i] = al;
-    pSeed[i] = Math.random() * 6.2831;
+
+    const startAng = Math.random() * Math.PI * 2;
+    const stepAng = (0.0065 + Math.random() * 0.017) * (r < 12 ? 1.45 : 1.0);
+    const dotsInArc = Math.min(arcTarget - idx, 55 + Math.floor(Math.random() * 165));
+    const arcAlpha = 0.28 + Math.random() * 0.62;
+    const arcYJitter = (Math.random() - 0.5) * (0.08 + r * 0.005);
+
+    for (let j = 0; j < dotsInArc; j++) {
+      const t = j / Math.max(1, dotsInArc - 1);
+      // Taper arc ends smoothly so arcs look like natural cosmic streams
+      const endFade = Math.sin(t * Math.PI);
+      const rLocal = r + (Math.random() - 0.5) * (0.04 + r * 0.003);
+      pRad[idx] = rLocal;
+      pAng[idx] = startAng + j * stepAng;
+      pSpd[idx] = 1.65 / Math.pow(Math.max(1.8, rLocal), 1.18);
+      pY[idx] = arcYJitter + (Math.random() - 0.5) * 0.07;
+      pSz[idx] = 0.78 + Math.random() * 1.12;
+      pAl[idx] = arcAlpha * (0.25 + 0.75 * endFade);
+      pSeed[idx] = Math.random() * 6.2831;
+      idx++;
+    }
+  }
+
+  // Remaining 20%: fine inter-ring & outer sweeping cosmic dust
+  for (; idx < ptCount; idx++) {
+    const r = 2.0 + Math.pow(Math.random(), 0.85) * 90.0;
+    pRad[idx] = r;
+    pAng[idx] = Math.random() * Math.PI * 2;
+    pSpd[idx] = 1.65 / Math.pow(Math.max(1.8, r), 1.18);
+    pY[idx] = (Math.random() - 0.5) * (0.35 + r * 0.032);
+    pSz[idx] = 0.72 + Math.random() * 1.0;
+    pAl[idx] = 0.12 + Math.random() * 0.38;
+    pSeed[idx] = Math.random() * 6.2831;
   }
 
   const ptGeo = new THREE.BufferGeometry();
@@ -378,64 +415,68 @@ function initHeroVortex() {
       uniform float uScroll;
       uniform float uPixelRatio;
       varying float vAlpha;
+      ${BOWL_GLSL}
 
       void main() {
-        float ang = aAngle + uTime * aSpeed * (1.0 + uScroll * 2.1);
-        float funnelDepth = 2.4 + uScroll * 10.5;
-        float y = -funnelDepth / (pow(aRadius * 0.72, 1.25) + 0.32) + aYJitter;
+        float ang = aAngle + uTime * aSpeed * (1.0 + uScroll * 2.2);
+        float y = bowlY(aRadius) + aYJitter;
         vec3 pos = vec3(cos(ang) * aRadius, y, sin(ang) * aRadius);
 
-        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-        gl_Position = projectionMatrix * mvPosition;
+        vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+        gl_Position = projectionMatrix * mvPos;
 
-        // Strictly razor-sharp 1px–2.2px pinpoint sparkle (never puffy blobs!)
-        float perspective = 9.5 / max(2.0, -mvPosition.z);
-        gl_PointSize = clamp(aSize * perspective * uPixelRatio, 0.9, 2.35);
+        float dist = max(6.0, -mvPos.z);
+        gl_PointSize = clamp(aSize * (34.0 / dist) * uPixelRatio, 0.85, 2.2);
 
-        float twinkle = 0.72 + 0.28 * sin(uTime * 2.6 + aSeed);
-        float innerBoost = smoothstep(4.2, 1.38, aRadius) * 0.28;
-        vAlpha = clamp((aAlpha + innerBoost) * twinkle, 0.04, 0.9);
+        float twinkle = 0.76 + 0.24 * sin(uTime * 2.4 + aSeed);
+        vAlpha = clamp(aAlpha * brightnessShape(aRadius, pos.z) * twinkle, 0.0, 0.95);
       }
     `,
     fragmentShader: `
       varying float vAlpha;
       void main() {
-        vec2 uv = gl_PointCoord - vec2(0.5);
-        float d = length(uv);
+        if (vAlpha < 0.008) discard;
+        float d = length(gl_PointCoord - vec2(0.5));
         if (d > 0.5) discard;
-        float sharp = smoothstep(0.5, 0.12, d);
-        gl_FragColor = vec4(0.95, 0.97, 1.0, sharp * vAlpha);
+        float sprite = smoothstep(0.5, 0.12, d);
+        gl_FragColor = vec4(0.92, 0.95, 0.99, sprite * vAlpha);
       }
     `,
   });
-  vortexGroup.add(new THREE.Points(ptGeo, ptMat));
+  const ptObj = new THREE.Points(ptGeo, ptMat);
+  ptObj.frustumCulled = false;
+  scene.add(ptObj);
 
-  // --- PASS 2: 7,500 GPU TANGENTIAL MOTION-BLUR MICRO-TRAILS (CONNECTS DOTS INTO SILKY WIND!) ---
-  const segCount = isMobile ? 3200 : 7500;
+  // --- LAYER B: 42,000 SHORT CURVE-HUGGING MOTION-BLUR STREAKS (SEG = 0.045 RAD, QUADRATIC FALLOFF) ---
+  const segCount = isMobile ? 14000 : 42000;
   const sPos = new Float32Array(segCount * 2 * 3);
   const sRad = new Float32Array(segCount * 2);
   const sAng = new Float32Array(segCount * 2);
   const sSpd = new Float32Array(segCount * 2);
   const sY = new Float32Array(segCount * 2);
-  const sTail = new Float32Array(segCount * 2); // 1 = bright head, 0 = fading tail
+  const sTail = new Float32Array(segCount * 2);
   const sAlpha = new Float32Array(segCount * 2);
 
   for (let i = 0; i < segCount; i++) {
-    const b = Math.floor(Math.pow(Math.random(), 0.88) * bandCount);
-    const r = bandRadii[b] + (Math.random() - 0.5) * 0.06;
+    const u = Math.random();
+    let r;
+    if (u < 0.25) {
+      r = 2.6 + Math.pow(Math.random(), 1.1) * 14.0;
+    } else if (u < 0.65) {
+      r = 16.0 + Math.random() * 22.0;
+    } else {
+      r = 36.0 + Math.pow(Math.random(), 0.95) * 54.0;
+    }
     const baseA = Math.random() * Math.PI * 2;
-    // Short angular motion-blur tail (longer near outer sweeping wind, tighter near inner rim)
-    const trailAng = (0.045 + Math.random() * 0.14) / Math.pow(r * 0.42, 0.55);
-    const spd = 0.06 + 1.15 / Math.pow(r, 1.18);
-    const yj = (Math.random() - 0.5) * (0.04 + r * 0.01);
-    const al = (0.14 + Math.random() * 0.34) * Math.max(0.14, 1 - (r - 1.38) / 18.0);
+    const segLen = 0.032 + Math.random() * 0.028; // tight 0.045 rad curved-aligned hairlines
+    const spd = 1.65 / Math.pow(Math.max(1.8, r), 1.18);
+    const yj = (Math.random() - 0.5) * (0.09 + r * 0.006);
+    const al = 0.16 + Math.random() * 0.34;
 
     const v0 = i * 2;
     const v1 = v0 + 1;
-    // Tail vertex
-    sRad[v0] = r; sAng[v0] = baseA - trailAng; sSpd[v0] = spd; sY[v0] = yj; sTail[v0] = 0.0; sAlpha[v0] = al;
-    // Head vertex
-    sRad[v1] = r; sAng[v1] = baseA; sSpd[v1] = spd; sY[v1] = yj; sTail[v1] = 1.0; sAlpha[v1] = al;
+    sRad[v0] = r; sAng[v0] = baseA - segLen; sSpd[v0] = spd; sY[v0] = yj; sTail[v0] = 0.0; sAlpha[v0] = al;
+    sRad[v1] = r; sAng[v1] = baseA;          sSpd[v1] = spd; sY[v1] = yj; sTail[v1] = 1.0; sAlpha[v1] = al;
   }
 
   const segGeo = new THREE.BufferGeometry();
@@ -461,41 +502,179 @@ function initHeroVortex() {
       attribute float aAlpha;
       uniform float uTime;
       uniform float uScroll;
-      varying float vFade;
+      varying float vTail;
+      varying float vAlpha;
+      ${BOWL_GLSL}
 
       void main() {
-        float ang = aAngle + uTime * aSpeed * (1.0 + uScroll * 2.1);
-        float funnelDepth = 2.4 + uScroll * 10.5;
-        float y = -funnelDepth / (pow(aRadius * 0.72, 1.25) + 0.32) + aYJitter;
+        float ang = aAngle + uTime * aSpeed * (1.0 + uScroll * 2.2);
+        float y = bowlY(aRadius) + aYJitter;
         vec3 pos = vec3(cos(ang) * aRadius, y, sin(ang) * aRadius);
         gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
-        vFade = aTail * aAlpha;
+        vTail = aTail;
+        vAlpha = aAlpha * brightnessShape(aRadius, pos.z);
       }
     `,
     fragmentShader: `
-      varying float vFade;
+      varying float vTail;
+      varying float vAlpha;
       void main() {
-        gl_FragColor = vec4(0.86, 0.90, 0.95, vFade);
+        float fade = vTail * vTail * vAlpha;
+        if (fade < 0.005) discard;
+        gl_FragColor = vec4(0.88, 0.92, 0.97, fade);
       }
     `,
   });
-  vortexGroup.add(new THREE.LineSegments(segGeo, segMat));
+  const segObj = new THREE.LineSegments(segGeo, segMat);
+  segObj.frustumCulled = false;
+  scene.add(segObj);
 
-  // Clean Pitch-Black Center Eye
-  const blackHole = new THREE.Mesh(
-    new THREE.SphereGeometry(1.18, 32, 32),
-    new THREE.MeshBasicMaterial({ color: 0x000000 })
-  );
-  blackHole.position.y = -2.0;
-  vortexGroup.add(blackHole);
+  // --- LAYER C: 180 SMOOTH MODULATED LONG-EXPOSURE CONCENTRIC RINGS (128 SEGS EACH) ---
+  const ringRadii = [];
+  // Inner throat (2.2..8.5)
+  for (let i = 0; i < 24; i++) ringRadii.push({ r: 2.2 + (i / 24) * 6.3, amp: 0.14 });
+  // Mid disk (8.5..27)
+  for (let i = 0; i < 66; i++) ringRadii.push({ r: 8.5 + (i / 66) * 18.5, amp: 0.16 });
+  // Bright rim band (27..36.5)
+  for (let i = 0; i < 48; i++) ringRadii.push({ r: 27.0 + (i / 48) * 9.5, amp: 0.24 });
+  // Sweeping outer bowl (37..88)
+  for (let i = 0; i < 44; i++) ringRadii.push({ r: 37.0 + Math.pow(i / 44, 1.1) * 51.0, amp: 0.14 });
+
+  const segsPerRing = isMobile ? 72 : 128;
+  const totalRingVerts = ringRadii.length * segsPerRing * 2;
+  const rPos = new Float32Array(totalRingVerts * 3);
+  const rRad = new Float32Array(totalRingVerts);
+  const rAng = new Float32Array(totalRingVerts);
+  const rAmp = new Float32Array(totalRingVerts);
+  const rPhase = new Float32Array(totalRingVerts);
+
+  let rv = 0;
+  ringRadii.forEach((ring) => {
+    const phase = Math.random() * Math.PI * 2;
+    const yOff = (Math.random() - 0.5) * 0.06;
+    const yVal = bowlSurfaceY(ring.r) + yOff;
+    for (let s = 0; s < segsPerRing; s++) {
+      const a0 = (s / segsPerRing) * Math.PI * 2;
+      const a1 = ((s + 1) / segsPerRing) * Math.PI * 2;
+      // Vertex 0
+      rPos[rv * 3] = Math.cos(a0) * ring.r;
+      rPos[rv * 3 + 1] = yVal;
+      rPos[rv * 3 + 2] = Math.sin(a0) * ring.r;
+      rRad[rv] = ring.r;
+      rAng[rv] = a0;
+      rAmp[rv] = ring.amp;
+      rPhase[rv] = phase;
+      rv++;
+      // Vertex 1
+      rPos[rv * 3] = Math.cos(a1) * ring.r;
+      rPos[rv * 3 + 1] = yVal;
+      rPos[rv * 3 + 2] = Math.sin(a1) * ring.r;
+      rRad[rv] = ring.r;
+      rAng[rv] = a1;
+      rAmp[rv] = ring.amp;
+      rPhase[rv] = phase;
+      rv++;
+    }
+  });
+
+  const ringGeo = new THREE.BufferGeometry();
+  ringGeo.setAttribute("position", new THREE.BufferAttribute(rPos, 3));
+  ringGeo.setAttribute("aRadius", new THREE.BufferAttribute(rRad, 1));
+  ringGeo.setAttribute("aAngle", new THREE.BufferAttribute(rAng, 1));
+  ringGeo.setAttribute("aAmp", new THREE.BufferAttribute(rAmp, 1));
+  ringGeo.setAttribute("aPhase", new THREE.BufferAttribute(rPhase, 1));
+
+  const ringMat = new THREE.ShaderMaterial({
+    uniforms,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `
+      attribute float aRadius;
+      attribute float aAngle;
+      attribute float aAmp;
+      attribute float aPhase;
+      uniform float uTime;
+      varying float vAlpha;
+      ${BOWL_GLSL}
+
+      void main() {
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        // Organic slow-drifting long-exposure modulation so rings fade naturally in/out
+        float drift = aAngle - uTime * (0.35 / pow(max(2.0, aRadius), 0.9));
+        float mod1 = 0.5 + 0.5 * sin(drift * 3.0 + aPhase);
+        float mod2 = 0.5 + 0.5 * sin(drift * 7.0 - aPhase * 1.7);
+        float organic = pow(mod1 * 0.65 + mod2 * 0.35, 1.5);
+        vAlpha = aAmp * organic * brightnessShape(aRadius, position.z);
+      }
+    `,
+    fragmentShader: `
+      varying float vAlpha;
+      void main() {
+        if (vAlpha < 0.006) discard;
+        gl_FragColor = vec4(0.86, 0.90, 0.96, vAlpha);
+      }
+    `,
+  });
+  const ringObj = new THREE.LineSegments(ringGeo, ringMat);
+  ringObj.frustumCulled = false;
+  scene.add(ringObj);
+
+  // --- LAYER D: 4,000 DISTANT SPHERICAL BACKGROUND STARS ---
+  const starCount = isMobile ? 1600 : 4000;
+  const stPos = new Float32Array(starCount * 3);
+  const stAl = new Float32Array(starCount);
+  for (let i = 0; i < starCount; i++) {
+    const u = Math.random();
+    const v = Math.random();
+    const theta = u * Math.PI * 2;
+    const phi = Math.acos(2 * v - 1);
+    const R = 360.0 + Math.random() * 80.0;
+    stPos[i * 3] = R * Math.sin(phi) * Math.cos(theta);
+    stPos[i * 3 + 1] = R * Math.cos(phi);
+    stPos[i * 3 + 2] = R * Math.sin(phi) * Math.sin(theta);
+    stAl[i] = 0.14 + Math.random() * 0.45;
+  }
+  const stGeo = new THREE.BufferGeometry();
+  stGeo.setAttribute("position", new THREE.BufferAttribute(stPos, 3));
+  stGeo.setAttribute("aAlpha", new THREE.BufferAttribute(stAl, 1));
+  const stMat = new THREE.ShaderMaterial({
+    uniforms,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `
+      attribute float aAlpha;
+      uniform float uPixelRatio;
+      varying float vAlpha;
+      void main() {
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = clamp(1.15 * uPixelRatio, 0.9, 1.7);
+        vAlpha = aAlpha;
+      }
+    `,
+    fragmentShader: `
+      varying float vAlpha;
+      void main() {
+        float d = length(gl_PointCoord - vec2(0.5));
+        if (d > 0.5) discard;
+        gl_FragColor = vec4(0.92, 0.95, 1.0, smoothstep(0.5, 0.1, d) * vAlpha);
+      }
+    `,
+  });
+  const stObj = new THREE.Points(stGeo, stMat);
+  stObj.frustumCulled = false;
+  scene.add(stObj);
 
   let mx = 0;
   let my = 0;
   window.addEventListener("mousemove", (e) => {
-    mx = (e.clientX / window.innerWidth - 0.5) * 0.38;
-    my = (e.clientY / window.innerHeight - 0.5) * 0.25;
+    mx = (e.clientX / window.innerWidth - 0.5) * 2.0;
+    my = (e.clientY / window.innerHeight - 0.5) * 2.0;
   });
 
+  let smoothMx = 0;
+  let smoothMy = 0;
   let lerpedP = 0;
   const clock = new THREE.Clock();
 
@@ -509,24 +688,32 @@ function initHeroVortex() {
 
     const rawP = Math.min(1, Math.max(0, -trackRect.top / scrollable));
     lerpedP += (rawP - lerpedP) * 0.065;
-    const p = lerpedP;
+    smoothMx += (mx - smoothMx) * 0.045;
+    smoothMy += (my - smoothMy) * 0.045;
 
-    uniforms.uTime.value = clock.getElapsedTime();
+    const p = lerpedP;
+    const t = clock.getElapsedTime();
+    uniforms.uTime.value = t;
     uniforms.uScroll.value = p;
 
-    // Smooth cinematic tilt & dive straight into the sparkling black-hole eye
-    const targetRotX = 0.34 + p * 1.12 + my * 0.18;
-    const targetRotZ = -0.11 + mx * 0.16 + p * 0.18;
-    vortexGroup.rotation.x += (targetRotX - vortexGroup.rotation.x) * 0.065;
-    vortexGroup.rotation.z += (targetRotZ - vortexGroup.rotation.z) * 0.065;
-    vortexGroup.position.x = (isMobile ? 0.3 : 1.15) * (1 - p);
-    vortexGroup.position.y = -0.15 - p * 1.0;
-    blackHole.position.y = -(2.4 + p * 10.5) / 1.18;
+    // Exact Wellspin grazing bowl camera at e=0 -> plunging smoothly into the black-hole throat on scroll
+    const rad = 47.5 - p * 35.5;
+    const ang = 1.5708 + p * 0.42 + smoothMx * 0.055 + Math.sin(t * 0.22) * 0.012;
+    const clearance = 1.7 + p * 4.5 + smoothMy * 0.85;
+    const camY = bowlSurfaceY(rad) + clearance;
 
-    camera.position.z = 10.6 - p * 6.5;
-    camera.position.y = 4.4 - p * 4.0;
-    camera.position.x += (mx * 0.75 - camera.position.x) * 0.05;
-    camera.lookAt(0.4 * (1 - p), -0.45 * (1 - p), -2.2 * p);
+    camera.position.set(Math.cos(ang) * rad, camY, Math.sin(ang) * rad);
+
+    // Off-center lookAt (-15, 2.0, 0) puts the black hole pit slightly right-of-center behind headline!
+    const lookX = (isMobile ? -5.0 : -15.0) * (1 - p);
+    const lookY = 2.0 * (1 - p) - p * 5.2;
+    camera.lookAt(lookX, lookY, 0);
+
+    const targetFov = 57.3 + p * 32.0;
+    if (Math.abs(camera.fov - targetFov) > 0.05) {
+      camera.fov = targetFov;
+      camera.updateProjectionMatrix();
+    }
 
     if (introEl) {
       const fade = Math.max(0, 1 - p * 2.2);
@@ -547,7 +734,7 @@ function initHeroVortex() {
 }
 window.addEventListener("load", initHeroVortex);
 
-// 2B. CONNECTED PINPOINT STARLIGHT + MICRO-TRAIL VORTEX IN CHAPTER 4 (EXPERTISE & FAQ)
+// 2B. CONNECTED 3D BOWL STARLIGHT VORTEX IN CHAPTER 4 (EXPERTISE & FAQ)
 function initJourneyVortex() {
   const canvas = document.getElementById("journeyVortexCanvas");
   const sec = document.getElementById("expertise");
@@ -559,9 +746,9 @@ function initJourneyVortex() {
   renderer.setPixelRatio(dpr);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 120);
-  camera.position.set(0, 4.2, 11.2);
-  camera.lookAt(0, -0.4, 0);
+  const camera = new THREE.PerspectiveCamera(56, 1, 0.1, 600);
+  camera.position.set(0, bowlSurfaceY(46) + 2.2, 46);
+  camera.lookAt(-10, 1.5, 0);
 
   function resize() {
     const w = canvas.clientWidth || window.innerWidth;
@@ -573,19 +760,37 @@ function initJourneyVortex() {
   resize();
   window.addEventListener("resize", resize);
 
-  const count = isMobile ? 5000 : 12000;
+  const count = isMobile ? 12000 : 32000;
   const pos = new Float32Array(count * 3);
   const rad = new Float32Array(count);
   const ang = new Float32Array(count);
   const spd = new Float32Array(count);
   const al = new Float32Array(count);
 
-  for (let i = 0; i < count; i++) {
-    const r = 1.5 + Math.pow(Math.random(), 1.45) * 15.0;
-    rad[i] = r;
-    ang[i] = Math.random() * Math.PI * 2;
-    spd[i] = 0.05 + 0.9 / Math.pow(r, 1.15);
-    al[i] = (0.14 + Math.random() * 0.38) * Math.max(0.12, 1 - r / 16.5);
+  let idx = 0;
+  const numArcs = isMobile ? 120 : 280;
+  const arcTarget = Math.floor(count * 0.8);
+  for (let a = 0; a < numArcs && idx < arcTarget; a++) {
+    const r = 3.0 + Math.pow(Math.random(), 0.95) * 76.0;
+    const startA = Math.random() * Math.PI * 2;
+    const step = 0.012 + Math.random() * 0.022;
+    const dots = Math.min(arcTarget - idx, 50 + Math.floor(Math.random() * 90));
+    const baseAl = 0.14 + Math.random() * 0.28;
+    for (let j = 0; j < dots; j++) {
+      const t = j / Math.max(1, dots - 1);
+      rad[idx] = r + (Math.random() - 0.5) * 0.08;
+      ang[idx] = startA + j * step;
+      spd[idx] = 1.4 / Math.pow(Math.max(2.0, r), 1.18);
+      al[idx] = baseAl * (0.25 + 0.75 * Math.sin(t * Math.PI));
+      idx++;
+    }
+  }
+  for (; idx < count; idx++) {
+    const r = 3.0 + Math.pow(Math.random(), 0.9) * 80.0;
+    rad[idx] = r;
+    ang[idx] = Math.random() * Math.PI * 2;
+    spd[idx] = 1.4 / Math.pow(Math.max(2.0, r), 1.18);
+    al[idx] = 0.08 + Math.random() * 0.18;
   }
 
   const geo = new THREE.BufferGeometry();
@@ -619,25 +824,26 @@ function initJourneyVortex() {
         varying float vAlpha;
         void main() {
           float a = aAngle + uTime * aSpeed * (1.0 + uScroll * 1.4);
-          float y = -(2.2 + uScroll * 4.2) / (pow(aRadius * 0.72, 1.2) + 0.35);
+          float yf = -9.0 / (aRadius * 0.45 + 0.35);
+          float y = yf + 36.0 * pow(clamp(aRadius / 90.0, 0.0, 1.5), 1.6);
           vec4 mv = modelViewMatrix * vec4(cos(a) * aRadius, y, sin(a) * aRadius, 1.0);
           gl_Position = projectionMatrix * mv;
-          gl_PointSize = clamp((10.0 / max(2.0, -mv.z)) * uPixelRatio, 0.85, 1.9);
-          vAlpha = aAlpha;
+          gl_PointSize = clamp((30.0 / max(8.0, -mv.z)) * uPixelRatio, 0.85, 1.9);
+          vAlpha = aAlpha * smoothstep(-3.4, -1.25, yf);
         }
       `,
       fragmentShader: `
         varying float vAlpha;
         void main() {
+          if (vAlpha < 0.008) discard;
           float d = length(gl_PointCoord - vec2(0.5));
           if (d > 0.5) discard;
-          gl_FragColor = vec4(0.92, 0.95, 0.99, smoothstep(0.5, 0.1, d) * vAlpha);
+          gl_FragColor = vec4(0.90, 0.94, 0.99, smoothstep(0.5, 0.12, d) * vAlpha);
         }
       `,
     })
   );
-  pts.rotation.x = 0.28;
-  pts.rotation.z = 0.1;
+  pts.frustumCulled = false;
   scene.add(pts);
 
   let lerpedSecP = 0;
@@ -654,7 +860,9 @@ function initJourneyVortex() {
 
     uniforms.uTime.value = clock.getElapsedTime();
     uniforms.uScroll.value = lerpedSecP;
-    pts.rotation.x = 0.28 + lerpedSecP * 0.45;
+    const radCam = 48.0 - lerpedSecP * 10.0;
+    camera.position.set(0, bowlSurfaceY(radCam) + 2.5 + lerpedSecP * 2.0, radCam);
+    camera.lookAt(-10 + lerpedSecP * 6.0, 1.2 - lerpedSecP * 1.5, 0);
 
     renderer.render(scene, camera);
   }
