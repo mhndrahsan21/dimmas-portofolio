@@ -1358,8 +1358,14 @@ body {
 .carbon-section {
   position: relative;
   overflow: clip;
-  padding: 0 0 180px;
+  padding: 0;
   background: linear-gradient(180deg, #060709 0%, #0a0d12 50%, #14191f 100%);
+}
+
+.journey-exit-runway {
+  position: relative;
+  height: 115vh;
+  pointer-events: none;
 }
 
 .carbon-section::before {
@@ -1528,11 +1534,20 @@ body {
 
 /* FAQ ACCORDION */
 .faq-list {
-  border-top: 1px solid var(--border-dark);
+  background: rgba(8, 10, 14, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius-lg);
+  padding: 6px 28px;
 }
 
 .faq-item {
   border-bottom: 1px solid var(--border-dark);
+}
+
+.faq-item:last-child {
+  border-bottom: none;
 }
 
 .faq-q {

@@ -812,6 +812,7 @@ function initJourneyVortex() {
   const sec = document.getElementById("expertise");
   const jBloomCore = document.getElementById("journeyBloomCore");
   const jBloomWhite = document.getElementById("journeyBloomWhite");
+  const runwayEl = document.getElementById("journeyExitRunway");
   if (!canvas || !sec || typeof THREE === "undefined") return;
 
   const isMobile = window.innerWidth < 768;
@@ -1063,9 +1064,17 @@ function initJourneyVortex() {
       camera.updateProjectionMatrix();
     }
 
-    // Smooth radial white core bloom out of the curved tunnel mouth into the white Footer
-    const glow = smoothstep(0.76, 0.96, p);
-    const white = smoothstep(0.88, 0.99, p);
+    // Smooth radial white core bloom ONLY AFTER FAQ has scrolled out of the reading zone
+    let exitP = 0;
+    if (runwayEl) {
+      const rRect = runwayEl.getBoundingClientRect();
+      const viewH = window.innerHeight;
+      const startTop = viewH * 0.28;
+      const endTop = viewH - runwayEl.offsetHeight;
+      exitP = Math.min(1, Math.max(0, (startTop - rRect.top) / Math.max(120, startTop - endTop)));
+    }
+    const glow = smoothstep(0.04, 0.78, exitP);
+    const white = smoothstep(0.56, 0.98, exitP);
     if (jBloomCore) {
       if (glow > 0.002) {
         mouthProj.copy(tubeCenter(S_END)).project(camera);
