@@ -71,50 +71,65 @@
   </div>
 
   <main>
-    <!-- CHAPTER 1: DARK VOID HERO + THREE.JS 3D PARTICLE VORTEX -->
-    <section id="home" class="chapter-dark hero-vortex-section" data-nav-theme="dark">
-      <canvas id="vortexCanvas" class="vortex-canvas" aria-hidden="true"></canvas>
+    <!-- CHAPTER 1: SCROLL-SCRUBBED DARK VOID HERO -> VORTEX FUNNEL -> 3D FLYING TUNNEL -> WHITE BLOOM -->
+    <section id="home" class="chapter-dark hero-scroll-track" data-nav-theme="dark">
+      <div class="hero-sticky-viewport">
+        <canvas id="vortexCanvas" class="vortex-canvas" aria-hidden="true"></canvas>
 
-      <div class="container hero-vortex-inner">
-        <div class="hero-top-meta">
-          <span class="mono-meta"><span class="red-pulse"></span> OPEN FOR INTERNSHIP &bull; SEM. 6</span>
-          <span class="mono-meta hide-sm">S1 SISTEM INFORMASI &bull; INDONESIA</span>
-        </div>
+        <!-- Stage A: Hero Display Headline (fades out as funnel dives in) -->
+        <div class="container hero-stage-intro" id="heroStageIntro">
+          <div class="hero-top-meta">
+            <span class="mono-meta"><span class="red-pulse"></span> OPEN FOR INTERNSHIP &bull; SEM. 6</span>
+            <span class="mono-meta hide-sm">S1 SISTEM INFORMASI &bull; INDONESIA</span>
+          </div>
 
-        <div class="hero-headline-wrap">
-          <p class="hero-kicker" data-i18n="hero.greeting">Halo, saya</p>
-          <h1 class="hero-display">
-            Dimmas Ahsan
-            <span class="inline-emblem" aria-hidden="true">
-              <svg class="spin-slow" viewBox="0 0 40 40" fill="none">
-                <circle cx="20" cy="20" r="18" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
-                <path d="M20 5C23 11 24 15 20 20C16 15 17 11 20 5Z" fill="#fff"/>
-                <path d="M35 20C29 23 25 24 20 20C25 16 29 17 35 20Z" fill="#fff"/>
-                <path d="M20 35C17 29 16 25 20 20C24 25 23 29 20 35Z" fill="#fff"/>
-                <path d="M5 20C11 17 15 16 20 20C15 24 11 23 5 20Z" fill="#fff"/>
-                <circle cx="20" cy="20" r="3" fill="#ef4444"/>
-              </svg>
-            </span>
-            Mahendra<span class="asterisk-red">*</span>
-          </h1>
-          <p class="hero-lead" data-i18n="hero.bio">
-            Menggabungkan pengalaman nyata di 3 bisnis keluarga, 1 tahun handling jamaah umroh di Arab Saudi, serta keahlian UI/UX Design, Business Process &amp; Marketing.
-          </p>
+          <div class="hero-headline-wrap">
+            <p class="hero-kicker" data-i18n="hero.greeting">Halo, saya</p>
+            <h1 class="hero-display">
+              Dimmas Ahsan
+              <span class="inline-emblem" aria-hidden="true">
+                <svg class="spin-slow" viewBox="0 0 40 40" fill="none">
+                  <circle cx="20" cy="20" r="18" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                  <path d="M20 5C23 11 24 15 20 20C16 15 17 11 20 5Z" fill="#fff"/>
+                  <path d="M35 20C29 23 25 24 20 20C25 16 29 17 35 20Z" fill="#fff"/>
+                  <path d="M20 35C17 29 16 25 20 20C24 25 23 29 20 35Z" fill="#fff"/>
+                  <path d="M5 20C11 17 15 16 20 20C15 24 11 23 5 20Z" fill="#fff"/>
+                  <circle cx="20" cy="20" r="3" fill="#ef4444"/>
+                </svg>
+              </span>
+              Mahendra<span class="asterisk-red">*</span>
+            </h1>
+            <p class="hero-lead" data-i18n="hero.bio">
+              Menggabungkan pengalaman nyata di 3 bisnis keluarga, 1 tahun handling jamaah umroh di Arab Saudi, serta keahlian UI/UX Design, Business Process &amp; Marketing.
+            </p>
 
-          <div class="hero-actions">
-            <a href="#works" class="btn btn-white" data-i18n="hero.ctaWorks">Lihat Selected Works &darr;</a>
-            <button type="button" class="btn btn-outline-dark" id="openCvBtnHero" data-i18n="nav.resume">View CV</button>
+            <div class="hero-actions">
+              <a href="#works" class="btn btn-white" data-i18n="hero.ctaWorks">Lihat Selected Works &darr;</a>
+              <button type="button" class="btn btn-outline-dark" id="openCvBtnHero" data-i18n="nav.resume">View CV</button>
+            </div>
+          </div>
+
+          <div class="hero-bottom-bar">
+            <div class="hero-stat-strip">
+              <span><strong>03</strong> <em data-i18n="about.m1">Family Ventures</em></span>
+              <span><strong>1 YR</strong> <em data-i18n="about.m2">Saudi Arabia</em></span>
+              <span><strong>03</strong> <em data-i18n="about.m3">Languages</em></span>
+            </div>
+            <a href="#works" class="scroll-cue">SCROLL TO DIVE IN &darr;</a>
           </div>
         </div>
 
-        <div class="hero-bottom-bar">
-          <div class="hero-stat-strip">
-            <span><strong>03</strong> <em data-i18n="about.m1">Family Ventures</em></span>
-            <span><strong>1 YR</strong> <em data-i18n="about.m2">Saudi Arabia</em></span>
-            <span><strong>03</strong> <em data-i18n="about.m3">Languages</em></span>
-          </div>
-          <a href="#works" class="scroll-cue">SCROLL TO SPIN &darr;</a>
+        <!-- Stage B: Mid-Scroll 3D Tunnel Overlay & Showreel Pill -->
+        <div class="tunnel-overlay" id="tunnelOverlay">
+          <span class="mono-meta"><span class="red-pulse"></span> VENTURES SHOWCASE TUNNEL</span>
+          <h2 class="tunnel-title" data-i18n="tunnel.title">5 Real Ventures &amp; Case Studies</h2>
+          <button type="button" class="showreel-pill" id="openShowreelBtn">
+            <span class="sr-dot"></span> SHOWREEL &bull; UMRAH &amp; VENTURES
+          </button>
         </div>
+
+        <!-- Stage C: White Bloom Flash into Selected Works -->
+        <div class="bloom-flash" id="bloomFlash" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -340,9 +355,10 @@
       </div>
     </section>
 
-    <!-- CHAPTER 4: DARK CARBON EXPERTISE CARDS & INTERACTIVE FAQ / JOURNEY -->
+    <!-- CHAPTER 4: DARK CARBON EXPERTISE CARDS & INTERACTIVE FAQ / JOURNEY WITH 3D PARTICLE BACKDROP -->
     <section id="expertise" class="chapter-dark carbon-section" data-nav-theme="dark">
-      <div class="container">
+      <canvas id="journeyVortexCanvas" class="journey-vortex-canvas" aria-hidden="true"></canvas>
+      <div class="container carbon-content-layer">
         <div class="carbon-header reveal">
           <div class="eyebrow-row">
             <span class="red-square"></span>
@@ -520,21 +536,48 @@
           </div>
         </form>
 
-        <!-- Signature Wellspin "Click to spin it again!" Back-to-Top Trigger -->
-        <div class="spin-again-wrap reveal">
-          <div class="handwritten-note">
-            <span>Click to spin it again!</span>
-            <svg viewBox="0 0 60 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6 C26 4, 44 10, 50 26"/><path d="M43 22 L50 26 L54 19"/></svg>
+        <!-- Signature Wellspin Scroll-Opening 3D MacBook + "Click to spin it again!" -->
+        <div class="macbook-showcase-wrap" id="macbookSection">
+          <div class="macbook-3d-stage">
+            <div class="macbook-lid" id="macbookLid">
+              <div class="macbook-bezel">
+                <div class="macbook-cam"></div>
+                <div class="macbook-screen">
+                  <div class="ms-nav"><span>Mahendra<em class="red-dot-inline">.</em></span><span>2026</span></div>
+                  <div class="ms-hero">
+                    <span class="ms-tag">S1 SISTEM INFORMASI &bull; SEM. 6</span>
+                    <strong>Dimmas Ahsan Mahendra<em class="red-dot-inline">*</em></strong>
+                    <div class="ms-pills">
+                      <span>3 Ventures</span>
+                      <span>1 Yr Saudi</span>
+                      <span>UI/UX &amp; ISAD</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="macbook-back-shell"></div>
+            </div>
+            <div class="macbook-base">
+              <div class="macbook-notch"></div>
+            </div>
+            <div class="macbook-shadow"></div>
           </div>
-          <a href="#home" class="spin-again-btn" aria-label="Back to top">
-            <svg class="spin-slow" viewBox="0 0 36 36" fill="none">
-              <path d="M18 3C21 9 23 13 18 18C13 13 15 9 18 3Z" fill="#09090b"/>
-              <path d="M33 18C27 21 23 23 18 18C23 13 27 15 33 18Z" fill="#09090b"/>
-              <path d="M18 33C15 27 13 23 18 18C23 23 21 27 18 33Z" fill="#09090b"/>
-              <path d="M3 18C9 15 13 13 18 18C13 23 9 21 3 18Z" fill="#09090b"/>
-              <circle cx="18" cy="18" r="2.8" fill="#ef4444"/>
-            </svg>
-          </a>
+
+          <div class="spin-again-wrap reveal">
+            <div class="handwritten-note">
+              <span>Click to spin it again!</span>
+              <svg viewBox="0 0 60 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6 C26 4, 44 10, 50 26"/><path d="M43 22 L50 26 L54 19"/></svg>
+            </div>
+            <a href="#home" class="spin-again-btn" aria-label="Back to top">
+              <svg class="spin-slow" viewBox="0 0 36 36" fill="none">
+                <path d="M18 3C21 9 23 13 18 18C13 13 15 9 18 3Z" fill="#09090b"/>
+                <path d="M33 18C27 21 23 23 18 18C23 13 27 15 33 18Z" fill="#09090b"/>
+                <path d="M18 33C15 27 13 23 18 18C23 23 21 27 18 33Z" fill="#09090b"/>
+                <path d="M3 18C9 15 13 13 18 18C13 23 9 21 3 18Z" fill="#09090b"/>
+                <circle cx="18" cy="18" r="2.8" fill="#ef4444"/>
+              </svg>
+            </a>
+          </div>
         </div>
 
         <!-- Kinetic Monumental Wordmark -->

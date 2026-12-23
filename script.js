@@ -12,6 +12,7 @@ const translations = {
     "hero.bio":
       "Menggabungkan pengalaman nyata di 3 bisnis keluarga, 1 tahun handling jamaah umroh di Arab Saudi, serta keahlian UI/UX Design, Business Process & Marketing.",
     "hero.ctaWorks": "Lihat Selected Works &darr;",
+    "tunnel.title": "5 Real Ventures & Case Studies",
     "about.m1": "Family Ventures",
     "about.m2": "Saudi Arabia",
     "about.m3": "Languages",
@@ -87,6 +88,7 @@ const translations = {
     "hero.bio":
       "Combining hands-on experience across 3 family businesses, 1 year of Umrah pilgrim handling in Saudi Arabia, and Information Systems expertise in UI/UX, Business Process & Marketing.",
     "hero.ctaWorks": "Explore Selected Works &darr;",
+    "tunnel.title": "5 Real Ventures & Case Studies",
     "about.m1": "Family Ventures",
     "about.m2": "Saudi Arabia",
     "about.m3": "Languages",
@@ -260,18 +262,24 @@ document.getElementById("langSwitchBtn")?.addEventListener("click", () => {
   }, 55);
 })();
 
-// 2. THREE.JS 3D PARTICLE VORTEX / GRAVITATIONAL FUNNEL IN HERO
+// 2. THREE.JS SCROLL-SCRUBBED 3D PARTICLE VORTEX + SPIRAL FLYING VENTURE CARDS + BLOOM FLASH
 function initHeroVortex() {
   const canvas = document.getElementById("vortexCanvas");
-  if (!canvas || typeof THREE === "undefined") return;
+  const track = document.getElementById("home");
+  const introEl = document.getElementById("heroStageIntro");
+  const tunnelEl = document.getElementById("tunnelOverlay");
+  const bloomEl = document.getElementById("bloomFlash");
+  if (!canvas || !track || typeof THREE === "undefined") return;
 
   const isMobile = window.innerWidth < 768;
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isMobile });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75));
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
-  camera.position.set(0, 2.2, 8.2);
+  scene.fog = new THREE.FogExp2(0x000000, 0.045);
+
+  const camera = new THREE.PerspectiveCamera(52, 1, 0.1, 100);
+  camera.position.set(0, 2.2, 8.6);
   camera.lookAt(0, 0, 0);
 
   function resize() {
@@ -284,7 +292,8 @@ function initHeroVortex() {
   resize();
   window.addEventListener("resize", resize);
 
-  const count = isMobile ? 700 : 1450;
+  // A. Swirling Particle Galaxy / Funnel
+  const count = isMobile ? 750 : 1550;
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
   const radii = new Float32Array(count);
@@ -296,20 +305,20 @@ function initHeroVortex() {
   const cRed = new THREE.Color(0xef4444);
 
   for (let i = 0; i < count; i++) {
-    const r = 0.7 + Math.pow(Math.random(), 1.35) * 6.8;
+    const r = 0.7 + Math.pow(Math.random(), 1.3) * 7.4;
     const angle = Math.random() * Math.PI * 2;
-    const funnelY = -2.4 / (r * 0.55 + 0.45) + (Math.random() - 0.5) * 0.35;
+    const funnelY = -2.6 / (r * 0.52 + 0.45) + (Math.random() - 0.5) * 0.4;
 
     radii[i] = r;
     angles[i] = angle;
-    speeds[i] = (0.002 + 0.006 / (r + 0.6));
+    speeds[i] = 0.002 + 0.0065 / (r + 0.6);
 
     positions[i * 3] = Math.cos(angle) * r;
     positions[i * 3 + 1] = funnelY;
     positions[i * 3 + 2] = Math.sin(angle) * r;
 
     const pick = Math.random();
-    const col = pick > 0.92 ? cRed : pick > 0.45 ? cWhite : cSilver;
+    const col = pick > 0.91 ? cRed : pick > 0.45 ? cWhite : cSilver;
     colors[i * 3] = col.r;
     colors[i * 3 + 1] = col.g;
     colors[i * 3 + 2] = col.b;
@@ -318,16 +327,44 @@ function initHeroVortex() {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
   geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-
-  const mat = new THREE.PointsMaterial({
-    size: isMobile ? 0.045 : 0.036,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.85,
-  });
-
-  const points = new THREE.Points(geo, mat);
+  const points = new THREE.Points(
+    geo,
+    new THREE.PointsMaterial({ size: isMobile ? 0.048 : 0.038, vertexColors: true, transparent: true, opacity: 0.88 })
+  );
   scene.add(points);
+
+  // B. 3D Spiral Flying Venture Cards Tunnel (Real Textures from Dimmas's 5 Ventures!)
+  const loader = new THREE.TextureLoader();
+  const cardImages = [
+    "images/bg-auto.jpg",
+    "images/bg-kost.jpg",
+    "images/bg-meat.jpg",
+    "images/bg-umrah.jpg",
+    "images/bg-trimme.jpg",
+  ];
+  const tunnelGroup = new THREE.Group();
+  const tunnelMeshes = [];
+  const cardGeo = new THREE.PlaneGeometry(2.35, 1.48);
+
+  for (let i = 0; i < 10; i++) {
+    const tex = loader.load(cardImages[i % cardImages.length]);
+    const mat = new THREE.MeshBasicMaterial({
+      map: tex,
+      transparent: true,
+      opacity: 0,
+      side: THREE.DoubleSide,
+    });
+    const mesh = new THREE.Mesh(cardGeo, mat);
+    const theta = (i / 10) * Math.PI * 2 * 1.6;
+    const rad = 2.9 + (i % 2) * 0.75;
+    mesh.position.set(Math.cos(theta) * rad, Math.sin(theta) * rad * 0.65, -2.5 - i * 1.55);
+    mesh.rotation.y = -Math.cos(theta) * 0.35;
+    mesh.rotation.x = Math.sin(theta) * 0.2;
+    mesh.userData = { baseZ: mesh.position.z, theta, rad };
+    tunnelGroup.add(mesh);
+    tunnelMeshes.push(mesh);
+  }
+  scene.add(tunnelGroup);
 
   let mx = 0;
   let my = 0;
@@ -339,27 +376,140 @@ function initHeroVortex() {
   function animate() {
     requestAnimationFrame(animate);
     if (document.querySelector(".modal-backdrop.open")) return;
-    if (window.scrollY > window.innerHeight * 1.3) return;
 
-    const scrollRatio = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
+    const trackRect = track.getBoundingClientRect();
+    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+    if (trackRect.bottom < -120) return;
+
+    const p = Math.min(1, Math.max(0, -trackRect.top / scrollable));
+
+    // Update vortex particle swirl
     const pos = geo.attributes.position.array;
-
     for (let i = 0; i < count; i++) {
-      angles[i] += speeds[i] * (1 + scrollRatio * 1.4);
+      angles[i] += speeds[i] * (1 + p * 2.6);
       const r = radii[i];
       pos[i * 3] = Math.cos(angles[i]) * r;
       pos[i * 3 + 2] = Math.sin(angles[i]) * r;
     }
     geo.attributes.position.needsUpdate = true;
 
-    points.rotation.x += (0.28 + scrollRatio * 0.55 + my - points.rotation.x) * 0.04;
-    points.rotation.z += (mx * 0.35 - points.rotation.z) * 0.04;
+    // Tilt vortex into deep funnel as user scrolls
+    points.rotation.x += (0.24 + p * 1.15 + my * 0.4 - points.rotation.x) * 0.06;
+    points.rotation.z += (mx * 0.3 - points.rotation.z) * 0.06;
+    points.position.z = p * 5.2;
+
+    // Animate 3D Flying Venture Cards Tunnel during mid-scroll (p: 0.28 -> 0.88)
+    const tunnelAlpha = p < 0.24 ? 0 : p < 0.42 ? (p - 0.24) / 0.18 : p < 0.82 ? 1 : Math.max(0, (0.94 - p) / 0.12);
+    tunnelGroup.rotation.z = p * 1.6 + mx * 0.25;
+    tunnelMeshes.forEach((m) => {
+      m.position.z = m.userData.baseZ + p * 16.5;
+      m.material.opacity = tunnelAlpha * 0.94;
+    });
+
+    // Stage A (Hero Intro) fades & scales out smoothly (p: 0 -> 0.34)
+    if (introEl) {
+      const introFade = Math.max(0, 1 - p * 3.1);
+      introEl.style.opacity = String(introFade);
+      introEl.style.transform = `translateY(${-p * 90}px) scale(${1 - p * 0.08})`;
+      introEl.style.pointerEvents = introFade > 0.2 ? "auto" : "none";
+    }
+
+    // Stage B (Tunnel Showreel Overlay) appears in mid-scroll (p: 0.38 -> 0.78)
+    if (tunnelEl) {
+      const tVis = p > 0.36 && p < 0.82 ? Math.min(1, (p - 0.36) * 5, (0.82 - p) * 5) : 0;
+      tunnelEl.style.opacity = String(tVis);
+      tunnelEl.style.transform = `translateY(${(1 - tVis) * 24}px)`;
+      tunnelEl.classList.toggle("interactive", tVis > 0.35);
+    }
+
+    // Stage C (White Bloom Flash into Selected Works at end of track: p: 0.84 -> 1.0)
+    if (bloomEl) {
+      const bloom = p > 0.82 ? Math.min(1, (p - 0.82) / 0.16) : 0;
+      bloomEl.style.opacity = String(bloom);
+    }
+
+    camera.position.z = 8.6 - p * 3.2;
+    camera.position.y = 2.2 - p * 2.1;
+    camera.lookAt(0, 0, -2 * p);
 
     renderer.render(scene, camera);
   }
   animate();
 }
 window.addEventListener("load", initHeroVortex);
+
+// Showreel Pill -> Opens Umrah HD Video Modal directly
+document.getElementById("openShowreelBtn")?.addEventListener("click", () => openVentureModal("umrah"));
+
+// 2B. SECOND DARK SWIRLING PARTICLE BACKDROP IN CHAPTER 4 (EXPERTISE & FAQ)
+(function initJourneyParticles() {
+  const canvas = document.getElementById("journeyVortexCanvas");
+  const sec = document.getElementById("expertise");
+  if (!canvas || !sec) return;
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W, H;
+
+  function resize() {
+    W = canvas.clientWidth || window.innerWidth;
+    H = canvas.clientHeight || 900;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  const count = window.innerWidth < 768 ? 45 : 85;
+  const stars = Array.from({ length: count }, () => ({
+    angle: Math.random() * Math.PI * 2,
+    radius: 80 + Math.random() * Math.max(W, H) * 0.55,
+    speed: 0.0008 + Math.random() * 0.0018,
+    r: 1 + Math.random() * 1.4,
+    red: Math.random() > 0.88,
+  }));
+
+  function draw() {
+    requestAnimationFrame(draw);
+    if (document.querySelector(".modal-backdrop.open")) return;
+    const rect = sec.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+
+    ctx.clearRect(0, 0, W, H);
+    const cx = W * 0.5;
+    const cy = H * 0.45;
+    stars.forEach((s) => {
+      s.angle += s.speed;
+      const x = cx + Math.cos(s.angle) * s.radius;
+      const y = cy + Math.sin(s.angle) * s.radius * 0.6;
+      ctx.beginPath();
+      ctx.arc(x, y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.red ? "rgba(239, 68, 68, 0.75)" : "rgba(255, 255, 255, 0.45)";
+      ctx.fill();
+    });
+  }
+  draw();
+})();
+
+// 2C. SCROLL-OPENING 3D MACBOOK LAPTOP IN FOOTER (WELLSPIN SIGNATURE)
+(function initMacBookReveal() {
+  const sec = document.getElementById("macbookSection");
+  const lid = document.getElementById("macbookLid");
+  if (!sec || !lid) return;
+
+  function updateLid() {
+    const rect = sec.getBoundingClientRect();
+    const viewH = window.innerHeight;
+    // Opens smoothly from -86deg (closed) to 0deg (fully open) as it scrolls into center
+    const progress = Math.min(1, Math.max(0, (viewH * 0.92 - rect.top) / (viewH * 0.58)));
+    const angle = -86 * (1 - progress);
+    lid.style.transform = `rotateX(${angle.toFixed(2)}deg)`;
+  }
+
+  window.addEventListener("scroll", updateLid, { passive: true });
+  window.addEventListener("load", updateLid);
+  updateLid();
+})();
 
 // 3. FLOATING NAVBAR DARK <-> LIGHT POLARITY ADAPTATION
 const floatingNav = document.getElementById("floatingNav");
