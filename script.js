@@ -292,7 +292,7 @@ function initHeroVortex() {
   resize();
   window.addEventListener("resize", resize);
 
-  // Soft Glowing Circular Star Sprite (Additive Cosmic Glow)
+  // Soft Glowing Monochrome White/Silver Star Sprite (Exact Wellspin Palette)
   function createStarSprite() {
     const c = document.createElement("canvas");
     c.width = 64;
@@ -300,8 +300,8 @@ function initHeroVortex() {
     const g = c.getContext("2d");
     const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
     grad.addColorStop(0, "rgba(255,255,255,1)");
-    grad.addColorStop(0.22, "rgba(225,235,255,0.85)");
-    grad.addColorStop(0.55, "rgba(140,175,255,0.22)");
+    grad.addColorStop(0.24, "rgba(240,240,245,0.82)");
+    grad.addColorStop(0.58, "rgba(180,180,190,0.18)");
     grad.addColorStop(1, "rgba(0,0,0,0)");
     g.fillStyle = grad;
     g.fillRect(0, 0, 64, 64);
@@ -309,7 +309,7 @@ function initHeroVortex() {
   }
   const starTex = createStarSprite();
 
-  // A. True 5-Arm Logarithmic Spiral Galaxy + Deep Black-Hole Singularity Funnel
+  // A. Pure Monochrome White & Cool-Silver Spiral Galaxy + Deep Black-Hole Singularity Funnel
   const count = isMobile ? 2000 : 4200;
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
@@ -320,12 +320,10 @@ function initHeroVortex() {
 
   const arms = 5;
   const colCore = new THREE.Color(0xffffff);
-  const colMid = new THREE.Color(0x93c5fd);
-  const colOuter = new THREE.Color(0x6366f1);
-  const colRed = new THREE.Color(0xef4444);
+  const colMid = new THREE.Color(0xd4d4d8);
+  const colOuter = new THREE.Color(0x71717a);
 
   for (let i = 0; i < count; i++) {
-    // Keep clean dark singularity eye in the center (min r = 0.65)
     const t = Math.pow(Math.random(), 1.45);
     const r = 0.65 + t * 11.5;
     const armIndex = i % arms;
@@ -343,14 +341,12 @@ function initHeroVortex() {
     positions[i * 3 + 1] = yOffsets[i];
     positions[i * 3 + 2] = Math.sin(angle) * r;
 
-    // Galaxy color gradient: luminous white core -> ice-blue arms -> indigo outer dust + rare red accents
+    // Pure monochrome chrome/white/silver galaxy matching Wellspin.design
     const mixed = colCore.clone();
-    if (Math.random() > 0.94) {
-      mixed.copy(colRed);
-    } else if (t < 0.38) {
-      mixed.lerp(colMid, t / 0.38);
+    if (t < 0.42) {
+      mixed.lerp(colMid, t / 0.42);
     } else {
-      mixed.copy(colMid).lerp(colOuter, (t - 0.38) / 0.62);
+      mixed.copy(colMid).lerp(colOuter, (t - 0.42) / 0.58);
     }
     colors[i * 3] = mixed.r;
     colors[i * 3 + 1] = mixed.g;
@@ -362,11 +358,11 @@ function initHeroVortex() {
   galaxyGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
   const galaxyMat = new THREE.PointsMaterial({
-    size: isMobile ? 0.16 : 0.135,
+    size: isMobile ? 0.13 : 0.105,
     map: starTex,
     vertexColors: true,
     transparent: true,
-    opacity: 0.92,
+    opacity: 0.9,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
@@ -374,13 +370,13 @@ function initHeroVortex() {
   const galaxy = new THREE.Points(galaxyGeo, galaxyMat);
   scene.add(galaxy);
 
-  // Subtle Dark Event-Horizon Ring around the Black-Hole Center
+  // Subtle Monochrome Chrome Event-Horizon Ring
   const horizonRing = new THREE.Mesh(
-    new THREE.RingGeometry(0.55, 0.78, 64),
+    new THREE.RingGeometry(0.55, 0.74, 64),
     new THREE.MeshBasicMaterial({
-      color: 0x93c5fd,
+      color: 0xffffff,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.22,
       side: THREE.DoubleSide,
       blending: THREE.AdditiveBlending,
     })
@@ -589,7 +585,7 @@ document.getElementById("openShowreelBtn")?.addEventListener("click", () => open
       const y = cy + Math.sin(s.angle) * s.radius * 0.6;
       ctx.beginPath();
       ctx.arc(x, y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = s.red ? "rgba(239, 68, 68, 0.75)" : "rgba(255, 255, 255, 0.45)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.48)";
       ctx.fill();
     });
   }

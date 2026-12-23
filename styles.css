@@ -748,6 +748,29 @@ body {
   height: 30px;
 }
 
+.mono-counter-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  border: 1px solid var(--border-light);
+  background: var(--paper-soft);
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+
+.carbon-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #a1a1aa;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
 .mono-sub {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.74rem;
@@ -1577,8 +1600,8 @@ body {
 }
 
 .spin-again-btn svg {
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
 }
 
 .spin-again-btn:hover {
