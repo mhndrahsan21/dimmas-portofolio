@@ -532,6 +532,7 @@ body {
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100svh;
   width: 100%;
   overflow: hidden;
   display: flex;
@@ -1384,6 +1385,7 @@ body {
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100svh;
   width: 100%;
   overflow: hidden;
   pointer-events: none;
@@ -2253,7 +2255,7 @@ body {
   transform: translateY(0);
 }
 
-/* RESPONSIVE */
+/* RESPONSIVE — TABLET & MOBILE OPTIMIZED */
 @media (max-width: 960px) {
   .works-intro-grid,
   .stack-card-inner,
@@ -2274,7 +2276,9 @@ body {
   }
 
   .stack-media-col {
-    height: 240px;
+    order: -1;
+    height: auto;
+    aspect-ratio: 16 / 10;
   }
 
   .switcher-tabs {
@@ -2283,6 +2287,16 @@ body {
 }
 
 @media (max-width: 640px) {
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  .stack-card {
+    touch-action: manipulation;
+  }
+
   .container {
     padding: 0 18px;
   }
@@ -2291,20 +2305,236 @@ body {
     display: none;
   }
 
+  /* Safe-area floating pill navbar */
   .floating-nav {
-    width: calc(100vw - 24px);
-    justify-content: space-between;
+    top: max(12px, env(safe-area-inset-top));
+    width: min(352px, calc(100vw - 24px));
+    padding: 8px 12px;
+    border-radius: 14px;
   }
 
-  .stack-card-inner,
-  .carbon-card,
-  .editorial-form {
-    padding: 24px 20px;
-    border-radius: 24px;
+  .fnav-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .fnav-brand {
+    font-size: 0.96rem;
+  }
+
+  .nav-drawer {
+    padding: max(76px, calc(env(safe-area-inset-top) + 64px)) 14px 20px;
+  }
+
+  .nav-drawer-card {
+    padding: 22px 20px;
+    border-radius: 22px;
+  }
+
+  .drawer-link {
+    font-size: 1.12rem;
+    padding: 12px 10px;
+  }
+
+  /* Preloader mobile sizing */
+  .preloader-stage {
+    width: min(340px, 84vw);
+    gap: 14px;
+  }
+
+  .preloader-eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+  }
+
+  .preloader-wordmark {
+    font-size: clamp(1.75rem, 9.5vw, 2.5rem);
+    letter-spacing: 0.06em;
+  }
+
+  .preloader-meta {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* Hero mobile portrait proportions & comfortable thumb scroll */
+  .hero-scroll-track {
+    height: 240vh;
+    height: 240svh;
+  }
+
+  .hero-stage-intro {
+    padding: max(84px, calc(env(safe-area-inset-top) + 70px)) 16px max(28px, env(safe-area-inset-bottom));
+  }
+
+  .hero-display {
+    font-size: clamp(2.25rem, 11vw, 3.4rem);
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+  }
+
+  .hero-mono-sub {
+    font-size: 0.6rem;
+    line-height: 1.65;
+    letter-spacing: 0.07em;
+  }
+
+  /* Selected Works mobile cards */
+  .works-section {
+    padding: 72px 0 84px;
+  }
+
+  .works-intro-grid {
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+
+  .editorial-h2,
+  .editorial-h2-dark {
+    font-size: clamp(1.65rem, 7.6vw, 2.25rem);
+    line-height: 1.15;
+  }
+
+  .stack-track {
+    gap: 22px;
+  }
+
+  .stack-card-inner {
+    padding: 18px;
+    gap: 18px;
+    border-radius: 22px;
+  }
+
+  .stack-title {
+    font-size: 1.45rem;
+  }
+
+  .stack-desc {
+    font-size: 0.9rem;
+  }
+
+  .stack-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding-top: 14px;
+  }
+
+  .btn-case {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 16px;
+  }
+
+  /* Profile & Strengths switcher mobile */
+  .switcher-section {
+    padding: 72px 0 84px;
+  }
+
+  .switcher-tabs {
+    gap: 4px;
+    margin-bottom: 28px;
+  }
+
+  .sw-tab {
+    padding: 12px 8px;
+    font-size: 0.8rem;
+  }
+
+  .switcher-stage {
+    gap: 26px;
   }
 
   .sw-portrait-box {
-    height: 330px;
+    height: 340px;
+    border-radius: 20px;
+  }
+
+  .sw-portrait-img {
+    object-position: center 32%;
+  }
+
+  .sw-quote {
+    font-size: 1.22rem;
+    line-height: 1.38;
+  }
+
+  .sw-detail {
+    font-size: 0.9rem;
+  }
+
+  .sw-pills span {
+    font-size: 0.68rem;
+    padding: 6px 11px;
+  }
+
+  /* Chapter 4: Dark Carbon Expertise, FAQ & Curved Tunnel mobile */
+  .carbon-section::before {
+    height: 100px;
+  }
+
+  .carbon-content-layer {
+    margin-top: calc(-100svh + 110px);
+  }
+
+  .carbon-header {
+    margin-bottom: 34px;
+  }
+
+  .carbon-grid {
+    gap: 18px;
+    margin-bottom: 56px;
+  }
+
+  .carbon-card {
+    padding: 24px 20px;
+    border-radius: 22px;
+    gap: 14px;
+  }
+
+  .carbon-title {
+    font-size: 1.35rem;
+  }
+
+  .carbon-sub,
+  .carbon-list li {
+    font-size: 0.88rem;
+  }
+
+  .faq-list {
+    padding: 4px 18px;
+    border-radius: 20px;
+  }
+
+  .faq-q {
+    padding: 18px 0;
+    font-size: 0.94rem;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .faq-a p {
+    font-size: 0.88rem;
+    padding-bottom: 18px;
+  }
+
+  .journey-exit-runway {
+    height: 88vh;
+    height: 88svh;
+  }
+
+  /* Chapter 5: Footer, Contact, 3D Scroll MacBook & Wordmark mobile */
+  .footer-contact-section {
+    padding: 72px 0 max(36px, env(safe-area-inset-bottom));
+  }
+
+  .footer-display {
+    font-size: clamp(2rem, 9.5vw, 3rem);
+    line-height: 1.08;
+  }
+
+  .footer-cta-row {
+    gap: 10px;
   }
 
   .hero-actions .btn,
@@ -2312,18 +2542,180 @@ body {
   .ef-actions .btn,
   .modal-footer .btn {
     width: 100%;
+    min-height: 48px;
+    font-size: 0.84rem;
+    padding: 12px 16px;
   }
 
-  .venture-stage {
-    height: 210px;
-  }
-
-  .modal-footer {
-    flex-direction: column;
+  .editorial-form {
+    padding: 22px 18px;
+    border-radius: 22px;
+    margin-bottom: 52px;
   }
 
   .ef-field input,
   .ef-field textarea {
     font-size: 16px;
+  }
+
+  /* 3D Scroll-Driven MacBook compact mobile scaling (zero text overflow inside mini-screen) */
+  .macbook-showcase-wrap {
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+
+  .macbook-3d-stage {
+    width: min(400px, 92vw);
+    perspective: 1100px;
+    padding-top: 12px;
+  }
+
+  .macbook-bezel {
+    border-width: 2px;
+    border-radius: 12px 12px 3px 3px;
+    padding: 6px 6px 9px;
+  }
+
+  .macbook-cam {
+    width: 4px;
+    height: 4px;
+    margin-bottom: 4px;
+  }
+
+  .macbook-screen {
+    border-radius: 5px;
+    padding: 10px 12px;
+  }
+
+  .ms-nav {
+    font-size: 0.5rem;
+  }
+
+  .ms-tag {
+    font-size: 0.46rem;
+    letter-spacing: 0.08em;
+  }
+
+  .ms-hero {
+    gap: 4px;
+  }
+
+  .ms-hero strong {
+    font-size: clamp(0.88rem, 4.2vw, 1.15rem);
+  }
+
+  .ms-pills {
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .ms-pills span {
+    font-size: 0.46rem;
+    padding: 2px 6px;
+  }
+
+  .macbook-shell-logo {
+    font-size: 1.45rem;
+  }
+
+  .macbook-base {
+    height: 12px;
+    border-radius: 2px 2px 11px 11px;
+  }
+
+  .macbook-notch {
+    width: 52px;
+    height: 4px;
+  }
+
+  .spin-again-wrap {
+    gap: 12px;
+  }
+
+  .handwritten-note {
+    font-size: 1.32rem;
+  }
+
+  .handwritten-note svg {
+    width: 40px;
+    height: 22px;
+  }
+
+  .spin-again-btn {
+    width: 56px;
+    height: 56px;
+  }
+
+  /* Monumental Footer Wordmark fits edge-to-edge without overflow on 360px phones */
+  .footer-wordmark {
+    font-size: clamp(2.2rem, 13.6vw, 4.2rem);
+    margin-bottom: 20px;
+  }
+
+  .footer-meta-bar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    font-size: 0.7rem;
+  }
+
+  .footer-meta-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  /* Venture & CV Modals on mobile */
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal-box {
+    padding: 20px 18px;
+    border-radius: 20px;
+    max-height: 90svh;
+  }
+
+  .venture-modal-box {
+    padding: 0;
+  }
+
+  .venture-stage {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .venture-modal-content {
+    padding: 18px 18px 22px;
+  }
+
+  .venture-modal-title {
+    font-size: 1.35rem;
+  }
+
+  .venture-modal-summary,
+  .venture-detail-list {
+    font-size: 0.88rem;
+  }
+
+  .venture-highlights {
+    gap: 8px;
+  }
+
+  .v-highlight-card {
+    padding: 10px 6px;
+  }
+
+  .v-highlight-val {
+    font-size: 0.86rem;
+  }
+
+  .v-highlight-lbl {
+    font-size: 0.64rem;
+  }
+
+  .modal-footer {
+    flex-direction: column;
   }
 }

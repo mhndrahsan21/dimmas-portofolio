@@ -730,18 +730,20 @@ function initHeroVortex() {
     uniforms.uScroll.value = e;
     uniforms.uHole.value = 1.0 - smoothstep(0.30, 0.70, e);
 
-    // --- EXACT WELLSPIN SPIRAL CAMERA FLIGHT INTO DEEP THROAT TUNNEL ---
+    // --- EXACT WELLSPIN SPIRAL CAMERA FLIGHT INTO DEEP THROAT TUNNEL (ADAPTIVE FOR PORTRAIT MOBILE!) ---
+    const isPortrait = camera.aspect < 0.85;
     const swayScale = 0.3 + 0.7 * (1.0 - e);
-    const rad = 47.0 * Math.pow(Math.max(0, 1.0 - e), 1.15) + 0.5;
+    const radStart = isPortrait ? 52.0 : 47.0;
+    const rad = radStart * Math.pow(Math.max(0, 1.0 - e), 1.15) + 0.5;
     const ang = 1.5708 + e * 2.6 + smoothMx * 0.055 * swayScale + Math.sin(now * 0.00022) * 0.012;
-    const clearance = (1.7 * (1.0 - e) + 1.0 * e) + smoothMy * 0.85 * swayScale;
+    const clearance = ((isPortrait ? 2.4 : 1.7) * (1.0 - e) + 1.0 * e) + smoothMy * 0.85 * swayScale;
     const camY = Math.max(-7.5, bowlSurfaceY(rad) + clearance);
 
     camera.position.set(Math.cos(ang) * rad, camY, Math.sin(ang) * rad);
 
     // Smooth lookAt pan from grazing off-center [-15, 2, 0] straight down into throat axis [0, -10, 0]
     const tt = smoothstep(0.08, 0.80, e);
-    const baseLookX = isMobile ? -5.0 : -15.0;
+    const baseLookX = isPortrait ? -5.5 : -15.0;
     const lookX = baseLookX * (1.0 - tt);
     const lookY = 2.0 * (1.0 - tt) + -10.0 * tt;
     camera.lookAt(lookX, lookY, 0);
@@ -750,8 +752,10 @@ function initHeroVortex() {
     const roll = -smoothMx * 0.025 * swayScale + Math.sin(now * 0.00027) * 0.009 + e * e * 0.5;
     camera.rotateZ(roll);
 
-    // Quadratic FOV widening (57.3deg -> 100deg) creates the hypnotic tunnel warp stretch!
-    const targetFov = 57.3 + (100.0 - 57.3) * (e * e);
+    // Quadratic FOV widening (adaptive base FOV on portrait mobile so full bowl rim stays framed!)
+    const baseFov = isPortrait ? 72.0 : 57.3;
+    const maxFov = isPortrait ? 106.0 : 100.0;
+    const targetFov = baseFov + (maxFov - baseFov) * (e * e);
     if (Math.abs(camera.fov - targetFov) > 0.04) {
       camera.fov = targetFov;
       camera.updateProjectionMatrix();
@@ -1047,18 +1051,20 @@ function initJourneyVortex() {
 
     uniforms.uTime.value = now * 0.001;
 
-    // Glide smoothly forward along the curved funnel tunnel; offset slightly left so tunnel mouth frames right-center!
+    // Glide smoothly forward along the curved funnel tunnel; adaptive portrait FOV & framing on mobile!
+    const isPortrait = camera.aspect < 0.85;
     const sCam = S_END * (0.04 + 0.80 * p);
     const sLook = Math.min(S_END, sCam + 115.0);
     const fr = tubeFrame(sCam);
     const lookPt = tubeCenter(sLook);
 
-    const lateralShift = (isMobile ? -6.0 : -14.0) * (1.0 - p * 0.85);
+    const lateralShift = (isPortrait ? -4.5 : -14.0) * (1.0 - p * 0.85);
     camera.position.copy(fr.p).addScaledVector(fr.N, lateralShift).addScaledVector(fr.B, -3.5 * (1.0 - p));
     camera.lookAt(lookPt);
     camera.rotateZ(p * 0.42 + Math.sin(now * 0.0003) * 0.02);
 
-    const targetFov = 64.0 + 26.0 * (p * p);
+    const baseFov = isPortrait ? 76.0 : 64.0;
+    const targetFov = baseFov + 26.0 * (p * p);
     if (Math.abs(camera.fov - targetFov) > 0.05) {
       camera.fov = targetFov;
       camera.updateProjectionMatrix();
@@ -1124,17 +1130,19 @@ window.addEventListener("load", initJourneyVortex);
     return clamped * clamped * (3 - 2 * clamped);
   }
 
-  // Subtle 3D tilt following cursor over the MacBook
-  stage.addEventListener("mousemove", (e) => {
-    if (!rig) return;
-    const r = stage.getBoundingClientRect();
-    const nx = (e.clientX - r.left) / r.width - 0.5;
-    const ny = (e.clientY - r.top) / r.height - 0.5;
-    rig.style.transform = `rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(-ny * 6).toFixed(2)}deg)`;
-  });
-  stage.addEventListener("mouseleave", () => {
-    if (rig) rig.style.transform = "rotateY(0deg) rotateX(0deg)";
-  });
+  // Subtle 3D tilt following pointer on desktop mice only (avoid sticky hover on touch screens)
+  if (window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+    stage.addEventListener("mousemove", (e) => {
+      if (!rig) return;
+      const r = stage.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      rig.style.transform = `rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(-ny * 6).toFixed(2)}deg)`;
+    });
+    stage.addEventListener("mouseleave", () => {
+      if (rig) rig.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+  }
 
   function tick() {
     requestAnimationFrame(tick);
