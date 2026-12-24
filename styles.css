@@ -58,7 +58,7 @@ body {
   to { transform: rotate(360deg); }
 }
 
-/* CINEMATIC SPLIT-CURTAIN KINETIC PRELOADER */
+/* CINEMATIC ORBITAL SPLIT-CURTAIN PRELOADER */
 .preloader {
   position: fixed;
   inset: 0;
@@ -82,18 +82,18 @@ body {
   right: 0;
   height: 50.5%;
   background: #040507;
-  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1);
   will-change: transform;
 }
 
 .preloader-shutter-top {
   top: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .preloader-shutter-bottom {
   bottom: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .preloader.reveal .preloader-shutter-top {
@@ -106,17 +106,87 @@ body {
 
 .preloader-glow {
   position: absolute;
-  width: min(680px, 90vw);
-  height: 260px;
+  width: min(720px, 92vw);
+  height: 280px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(148, 163, 184, 0.14) 0%, rgba(59, 71, 86, 0.05) 45%, transparent 72%);
-  filter: blur(28px);
+  background: radial-gradient(ellipse at center, rgba(148, 163, 184, 0.16) 0%, rgba(59, 71, 86, 0.06) 45%, transparent 72%);
+  filter: blur(32px);
   pointer-events: none;
-  transition: opacity 0.45s ease;
+  animation: preGlowPulse 3.2s ease-in-out infinite alternate;
+  transition: opacity 0.55s ease;
 }
 
 .preloader.reveal .preloader-glow {
   opacity: 0;
+}
+
+@keyframes preGlowPulse {
+  from {
+    transform: scale(0.94);
+    opacity: 0.72;
+  }
+  to {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.preloader-orbit-wrap {
+  position: absolute;
+  z-index: 1;
+  width: min(560px, 92vw);
+  pointer-events: none;
+  transform: rotate(-11deg);
+  opacity: 0;
+  animation: orbitFadeIn 1.1s var(--ease) 0.15s forwards;
+  transition: opacity 0.5s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preloader.reveal .preloader-orbit-wrap {
+  opacity: 0;
+  transform: rotate(-11deg) scale(1.22);
+}
+
+.preloader-orbit-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.orbit-dash-ring {
+  animation: orbitDashSpin 16s linear infinite;
+}
+
+.orbit-satellite {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+  transform-origin: 210px 90px;
+  animation: orbitSatPulse 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes orbitFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-16deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-11deg) scale(1);
+  }
+}
+
+@keyframes orbitDashSpin {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes orbitSatPulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .preloader-stage {
@@ -127,20 +197,37 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 18px;
-  transition: opacity 0.42s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.5s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .preloader.reveal .preloader-stage {
   opacity: 0;
-  transform: translateY(-22px) scale(0.97);
+  transform: translateY(-26px) scale(0.96);
 }
 
 .preloader-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.28em;
-  color: rgba(255, 255, 255, 0.45);
-  animation: preFadeIn 0.6s ease forwards;
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.52);
+  animation: preFadeIn 0.85s ease forwards;
+}
+
+.preloader-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+  animation: preDotBlink 1.2s ease-in-out infinite;
+}
+
+@keyframes preDotBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
 }
 
 .preloader-wordmark {
@@ -149,17 +236,23 @@ body {
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: clamp(2.1rem, 6.2vw, 3.6rem);
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   line-height: 1.05;
   padding: 4px 0;
+  animation: preTrackSettle 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes preTrackSettle {
+  from { letter-spacing: 0.18em; }
+  to { letter-spacing: 0.08em; }
 }
 
 .pw-ch {
   display: inline-block;
   transform: translateY(115%);
   opacity: 0;
-  animation: pwRise 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: calc(var(--d) * 42ms);
+  animation: pwRise 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--d) * 68ms);
 }
 
 .pw-dot {
@@ -199,7 +292,6 @@ body {
   width: 0%;
   border-radius: 999px;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0%, #ffffff 100%);
-  transition: width 0.08s linear;
 }
 
 .preloader-spark {
@@ -211,7 +303,7 @@ body {
   height: 5px;
   border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 12px 2px rgba(255, 255, 255, 0.9);
 }
 
 .preloader-meta {
@@ -220,7 +312,7 @@ body {
   align-items: center;
   justify-content: space-between;
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   letter-spacing: 0.14em;
   color: rgba(255, 255, 255, 0.5);
 }

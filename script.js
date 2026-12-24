@@ -245,30 +245,47 @@ document.getElementById("langSwitchBtn")?.addEventListener("click", () => {
   applyLanguage(currentLang === "id" ? "en" : "id");
 });
 
-// 1. CINEMATIC SPLIT-CURTAIN KINETIC PRELOADER (00% -> 100%)
+// 1. CINEMATIC ORBITAL SPLIT-CURTAIN PRELOADER (DELIBERATE ~2.4s PACE + SATELLITE ORBIT)
 (function initPreloader() {
   const preloader = document.getElementById("preloader");
   const fillEl = document.getElementById("preloaderFill");
   const pctEl = document.getElementById("preloaderPct");
+  const statusEl = document.getElementById("preloaderStatus");
+  const satEl = preloader?.querySelector(".orbit-satellite");
   if (!preloader || !fillEl || !pctEl) return;
 
-  let pct = 0;
   const startTime = performance.now();
-  const duration = 1150; // crisp ~1.15s eased progress ramp
+  const duration = 2400; // deliberate, calm, luxury pacing
 
   function step(now) {
     const t = Math.min(1, (now - startTime) / duration);
-    // Smooth ease-out-cubic progress curve
-    const eased = 1 - Math.pow(1 - t, 3);
-    pct = Math.round(eased * 100);
+    // Smooth ease-in-out-cubic curve so start and finish both feel poised & unhurried
+    const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const pct = Math.round(eased * 100);
+
     pctEl.textContent = `${String(pct).padStart(2, "0")}%`;
-    fillEl.style.width = `${pct}%`;
+    fillEl.style.width = `${(eased * 100).toFixed(2)}%`;
+
+    // Glide tiny luminous satellite dot smoothly along the outer elliptical orbit (rx=196, ry=54)
+    if (satEl) {
+      const angle = eased * Math.PI * 2.15 - 0.35;
+      satEl.setAttribute("cx", (210 + Math.cos(angle) * 196).toFixed(1));
+      satEl.setAttribute("cy", (90 + Math.sin(angle) * 54).toFixed(1));
+    }
+
+    // Subtle live status whisper progression
+    if (statusEl) {
+      if (pct < 36) statusEl.textContent = "INITIALIZING SYSTEMS";
+      else if (pct < 78) statusEl.textContent = "MAPPING BUSINESS & DESIGN";
+      else statusEl.textContent = "READY TO EXPLORE";
+    }
 
     if (t < 1) {
       requestAnimationFrame(step);
     } else {
-      setTimeout(() => preloader.classList.add("reveal"), 180);
-      setTimeout(() => preloader.classList.add("done"), 1080);
+      // Poised 340ms pause at 100% before smoothly parting the split curtains
+      setTimeout(() => preloader.classList.add("reveal"), 340);
+      setTimeout(() => preloader.classList.add("done"), 1320);
     }
   }
   requestAnimationFrame(step);

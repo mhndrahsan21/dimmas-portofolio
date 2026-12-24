@@ -13,13 +13,26 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- CINEMATIC SPLIT-CURTAIN KINETIC PRELOADER -->
+  <!-- CINEMATIC ORBITAL SPLIT-CURTAIN PRELOADER -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader-shutter preloader-shutter-top"></div>
     <div class="preloader-shutter preloader-shutter-bottom"></div>
     <div class="preloader-glow"></div>
+
+    <!-- Delicate tilted orbital ring echoing the 3D galaxy underneath -->
+    <div class="preloader-orbit-wrap" id="preloaderOrbit">
+      <svg class="preloader-orbit-svg" viewBox="0 0 420 180" fill="none">
+        <ellipse cx="210" cy="90" rx="196" ry="54" stroke="rgba(255,255,255,0.10)" stroke-width="0.85" />
+        <ellipse class="orbit-dash-ring" cx="210" cy="90" rx="164" ry="42" stroke="rgba(255,255,255,0.18)" stroke-width="0.75" stroke-dasharray="6 14" />
+        <circle class="orbit-satellite" cx="406" cy="90" r="2.6" fill="#ffffff" />
+      </svg>
+    </div>
+
     <div class="preloader-stage" id="preloaderStage">
-      <div class="preloader-eyebrow">PORTFOLIO // 2026</div>
+      <div class="preloader-eyebrow">
+        <span class="preloader-status-dot"></span>
+        <span id="preloaderStatus">INITIALIZING SYSTEMS</span>
+      </div>
       <div class="preloader-wordmark" aria-label="Mahendra.">
         <span class="pw-ch" style="--d:0">M</span><span class="pw-ch" style="--d:1">A</span><span class="pw-ch" style="--d:2">H</span><span class="pw-ch" style="--d:3">E</span><span class="pw-ch" style="--d:4">N</span><span class="pw-ch" style="--d:5">D</span><span class="pw-ch" style="--d:6">R</span><span class="pw-ch" style="--d:7">A</span><span class="pw-ch pw-dot" style="--d:8">.</span>
       </div>
@@ -29,7 +42,7 @@
         </div>
       </div>
       <div class="preloader-meta">
-        <span>DIMMAS AHSAN MAHENDRA</span>
+        <span>DIMMAS AHSAN MAHENDRA &bull; 2026</span>
         <span class="preloader-pct" id="preloaderPct">00%</span>
       </div>
     </div>
