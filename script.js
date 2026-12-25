@@ -1599,8 +1599,56 @@ const ventureDetails = {
   },
 };
 
+const ventureGalleries = {
+  umrah: {
+    title: { id: "Dokumentasi Lapangan Asli — Arab Saudi", en: "Real Field Documentation — Saudi Arabia" },
+    hint: { id: "Klik foto/video untuk perbesar HD", en: "Click any photo/video for HD view" },
+    videos: [
+      { src: "videos/saudi/saudi-kabah.mp4", cap: { id: "Masjidil Haram • Tawaf", en: "Masjidil Haram • Tawaf" } },
+      { src: "videos/saudi/saudi-bus.mp4", cap: { id: "Handling Bagasi Bus Jamaah", en: "Pilgrim Bus Luggage Handling" } },
+      { src: "videos/saudi/saudi-sai.mp4", cap: { id: "Pendampingan Sa'i Safa–Marwa", en: "Sa'i Corridor Assistance" } },
+    ],
+    photos: [
+      { src: "images/saudi/saudi-nabawi.jpg", cap: { id: "Masjid Nabawi, Madinah", en: "Masjid Nabawi, Madinah" } },
+      { src: "images/saudi/saudi-handling.jpg", cap: { id: "Handling & Tagging Koper", en: "Luggage Handling & Tagging" } },
+      { src: "images/saudi/saudi-luggage.jpg", cap: { id: "Koordinasi Logistik Hotel", en: "Hotel Logistics Coordination" } },
+      { src: "images/saudi/saudi-team.jpg", cap: { id: "Tim Handling & Muthawwif", en: "Handling Team & Muthawwif" } },
+    ],
+  },
+};
+
 const ventureModal = document.getElementById("ventureModal");
 const ventureStage = document.getElementById("ventureStage");
+const ventureGallerySection = document.getElementById("ventureGallerySection");
+const mediaLightbox = document.getElementById("mediaLightbox");
+const lightboxInner = document.getElementById("lightboxInner");
+const lightboxCaption = document.getElementById("lightboxCaption");
+
+function openLightbox(type, src, caption) {
+  if (!mediaLightbox || !lightboxInner) return;
+  if (type === "video") {
+    lightboxInner.innerHTML = `<video src="${src}" controls autoplay loop playsinline></video>`;
+  } else {
+    lightboxInner.innerHTML = `<img src="${src}" alt="${caption}" />`;
+  }
+  if (lightboxCaption) lightboxCaption.textContent = caption || "";
+  mediaLightbox.classList.add("open");
+  mediaLightbox.setAttribute("aria-hidden", "false");
+}
+
+function closeLightbox() {
+  if (!mediaLightbox) return;
+  const v = lightboxInner?.querySelector("video");
+  if (v) v.pause();
+  if (lightboxInner) lightboxInner.innerHTML = "";
+  mediaLightbox.classList.remove("open");
+  mediaLightbox.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("closeLightboxBtn")?.addEventListener("click", closeLightbox);
+mediaLightbox?.addEventListener("click", (e) => {
+  if (e.target === mediaLightbox) closeLightbox();
+});
 
 function openVentureModal(key) {
   const data = ventureDetails[key]?.[currentLang] || ventureDetails[key]?.id;
@@ -1628,6 +1676,49 @@ function openVentureModal(key) {
   document.getElementById("ventureModalList").innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join("");
   document.getElementById("ventureModalWa").href = `https://wa.me/6281327682644?text=${encodeURIComponent(data.waText)}`;
 
+  // Render real HD field documentation gallery if available for this venture
+  const gal = ventureGalleries[key];
+  if (ventureGallerySection) {
+    if (gal) {
+      const lang = currentLang === "en" ? "en" : "id";
+      const videosHtml = (gal.videos || [])
+        .map(
+          (v) => `
+          <button type="button" class="vg-item" data-lb-type="video" data-lb-src="${v.src}" data-lb-cap="${v.cap[lang]}">
+            <video src="${v.src}" autoplay loop muted playsinline preload="metadata"></video>
+            <span class="vg-item-badge">HD VIDEO</span>
+            <span class="vg-item-cap">${v.cap[lang]}</span>
+          </button>`
+        )
+        .join("");
+      const photosHtml = (gal.photos || [])
+        .map(
+          (p) => `
+          <button type="button" class="vg-item" data-lb-type="image" data-lb-src="${p.src}" data-lb-cap="${p.cap[lang]}">
+            <img src="${p.src}" alt="${p.cap[lang]}" loading="lazy" />
+            <span class="vg-item-badge">HD</span>
+            <span class="vg-item-cap">${p.cap[lang]}</span>
+          </button>`
+        )
+        .join("");
+      ventureGallerySection.innerHTML = `
+        <div class="vg-header">
+          <h4 class="venture-subhead" style="margin-bottom:0">${gal.title[lang]}</h4>
+          <span class="vg-hint">${gal.hint[lang]}</span>
+        </div>
+        ${videosHtml ? `<div class="vg-reels-grid">${videosHtml}</div>` : ""}
+        ${photosHtml ? `<div class="vg-photos-grid">${photosHtml}</div>` : ""}
+      `;
+      ventureGallerySection.hidden = false;
+      ventureGallerySection.querySelectorAll(".vg-item").forEach((btn) => {
+        btn.addEventListener("click", () => openLightbox(btn.dataset.lbType, btn.dataset.lbSrc, btn.dataset.lbCap));
+      });
+    } else {
+      ventureGallerySection.innerHTML = "";
+      ventureGallerySection.hidden = true;
+    }
+  }
+
   ventureModal.classList.add("open");
   ventureModal.setAttribute("aria-hidden", "false");
 
@@ -1650,6 +1741,8 @@ function openVentureModal(key) {
 function closeVentureModal() {
   const videoEl = ventureStage.querySelector("video");
   if (videoEl) videoEl.pause();
+  ventureGallerySection?.querySelectorAll("video").forEach((v) => v.pause());
+  closeLightbox();
   ventureModal.classList.remove("open");
   ventureModal.setAttribute("aria-hidden", "true");
 }
@@ -1667,6 +1760,10 @@ ventureModal?.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
+    if (mediaLightbox?.classList.contains("open")) {
+      closeLightbox();
+      return;
+    }
     closeVentureModal();
     closeCvModal();
     closeDrawer();

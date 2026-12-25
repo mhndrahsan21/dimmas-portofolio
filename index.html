@@ -613,6 +613,9 @@
         <h4 class="venture-subhead" id="ventureModalListTitle">Peran &amp; Kontribusi Utama</h4>
         <ul class="venture-detail-list" id="ventureModalList"></ul>
 
+        <!-- Real Field Documentation Gallery (HD Videos & Photos) -->
+        <div class="venture-gallery-section" id="ventureGallerySection" hidden></div>
+
         <div class="modal-footer">
           <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-white" id="ventureModalWa">
             Diskusi via WhatsApp &rarr;
@@ -621,6 +624,13 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- FULLSCREEN HD MEDIA LIGHTBOX -->
+  <div class="lightbox-backdrop" id="mediaLightbox" aria-hidden="true">
+    <button type="button" class="modal-close venture-close lightbox-close" id="closeLightboxBtn" aria-label="Close">&times;</button>
+    <div class="lightbox-inner" id="lightboxInner"></div>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
   </div>
 
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js" defer></script>
