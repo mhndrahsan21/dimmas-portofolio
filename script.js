@@ -12,7 +12,7 @@ const translations = {
     "hero.bio":
       "Menggabungkan pengalaman nyata di 3 bisnis keluarga, 1 tahun handling jamaah umroh di Arab Saudi, serta keahlian UI/UX Design, Business Process & Marketing.",
     "hero.line3": "Business & Systems.",
-    "hero.monoSub": "S1 SISTEM INFORMASI SEMESTER 6 &bull; UI/UX, BUSINESS PROCESS &amp; MARKETING<br/>3 FAMILY VENTURES (MAHENDRA AUTO HOUSE, KOST, RUMINI) &bull; 1 YEAR SAUDI ARABIA",
+    "hero.monoSub": "S1 SISTEM INFORMASI &bull; UI/UX, BUSINESS PROCESS &amp; MARKETING<br/>3 BISNIS KELUARGA &bull; 1 TAHUN HANDLING UMROH ARAB SAUDI",
     "hero.ctaWorks": "EXPLORE SELECTED WORKS &darr;",
     "tunnel.title": "From business process to real-world execution.",
     "about.m1": "Family Ventures",
@@ -77,6 +77,9 @@ const translations = {
     "contact.msgLabel": "PESAN",
     "contact.sendWa": "Kirim via WhatsApp &rarr;",
     "contact.sendGmail": "Kirim via Gmail &rarr;",
+    "mac.status": "TERBUKA UNTUK MAGANG",
+    "mac.headline": "Siap berkontribusi untuk tim Anda.",
+    "mac.sub": "Dari analisis proses bisnis hingga eksekusi nyata di lapangan.",
   },
   en: {
     "nav.menu": "Menu",
@@ -90,7 +93,7 @@ const translations = {
     "hero.bio":
       "Combining hands-on experience across 3 family businesses, 1 year of Umrah pilgrim handling in Saudi Arabia, and Information Systems expertise in UI/UX, Business Process & Marketing.",
     "hero.line3": "Business & Systems.",
-    "hero.monoSub": "B.SC. INFORMATION SYSTEMS SEM. 6 &bull; UI/UX, BUSINESS PROCESS &amp; MARKETING<br/>3 FAMILY VENTURES (MAHENDRA AUTO HOUSE, KOST, RUMINI) &bull; 1 YEAR SAUDI ARABIA",
+    "hero.monoSub": "B.SC. INFORMATION SYSTEMS &bull; UI/UX, BUSINESS PROCESS &amp; MARKETING<br/>3 FAMILY VENTURES &bull; 1 YEAR UMRAH HOSPITALITY IN SAUDI ARABIA",
     "hero.ctaWorks": "EXPLORE SELECTED WORKS &darr;",
     "tunnel.title": "From business process to real-world execution.",
     "about.m1": "Family Ventures",
@@ -155,6 +158,9 @@ const translations = {
     "contact.msgLabel": "MESSAGE",
     "contact.sendWa": "Send via WhatsApp &rarr;",
     "contact.sendGmail": "Send via Gmail &rarr;",
+    "mac.status": "OPEN FOR INTERNSHIP",
+    "mac.headline": "Ready to build &amp; grow with your team.",
+    "mac.sub": "From structured system design to real-world execution.",
   },
 };
 
