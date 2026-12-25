@@ -1099,37 +1099,36 @@ function initJourneyVortex() {
 
     uniforms.uTime.value = now * 0.001;
 
-    // Glide smoothly forward along the curved funnel tunnel; adaptive portrait FOV & framing on mobile!
+    // Glide deep forward along the curved funnel tunnel; adaptive portrait FOV & framing on mobile!
     const isPortrait = camera.aspect < 0.85;
-    const sCam = S_END * (0.04 + 0.80 * p);
-    const sLook = Math.min(S_END, sCam + 115.0);
+    const sCam = S_END * (0.03 + 0.91 * p);
+    const sLook = Math.min(S_END, sCam + 105.0);
     const fr = tubeFrame(sCam);
     const lookPt = tubeCenter(sLook);
 
-    const lateralShift = (isPortrait ? -4.5 : -14.0) * (1.0 - p * 0.85);
+    const lateralShift = (isPortrait ? -4.5 : -14.0) * (1.0 - p * 0.92);
     camera.position.copy(fr.p).addScaledVector(fr.N, lateralShift).addScaledVector(fr.B, -3.5 * (1.0 - p));
     camera.lookAt(lookPt);
-    camera.rotateZ(p * 0.42 + Math.sin(now * 0.0003) * 0.02);
+    camera.rotateZ(p * 0.65 + Math.sin(now * 0.0003) * 0.02);
 
     const baseFov = isPortrait ? 76.0 : 64.0;
-    const targetFov = baseFov + 26.0 * (p * p);
+    const targetFov = baseFov + 36.0 * (p * p);
     if (Math.abs(camera.fov - targetFov) > 0.05) {
       camera.fov = targetFov;
       camera.updateProjectionMatrix();
     }
 
-    // Smooth radial white core bloom ONLY AFTER FAQ has scrolled out of the reading zone
-    // Uses actual stickyBg height + finishes 100% white at 84% so #contact NEVER peeks underneath on iOS or Android!
+    // Deep unobstructed tunnel dive AFTER FAQ scrolls past, with delayed radial core bloom & seamless whiteout (iOS + Android safe)
     let exitP = 0;
     if (runwayEl) {
       const rRect = runwayEl.getBoundingClientRect();
       const viewH = stickyBg ? stickyBg.offsetHeight : window.innerHeight;
-      const startTop = viewH * 0.34;
+      const startTop = viewH * 0.24;
       const endTop = viewH - runwayEl.offsetHeight;
-      exitP = Math.min(1, Math.max(0, (startTop - rRect.top) / Math.max(140, startTop - endTop)));
+      exitP = Math.min(1, Math.max(0, (startTop - rRect.top) / Math.max(160, startTop - endTop)));
     }
-    const glow = smoothstep(0.04, 0.70, exitP);
-    const white = smoothstep(0.42, 0.84, exitP);
+    const glow = smoothstep(0.46, 0.90, exitP);
+    const white = smoothstep(0.78, 0.94, exitP);
     if (jBloomCore) {
       if (glow > 0.002) {
         mouthProj.copy(tubeCenter(S_END)).project(camera);

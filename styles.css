@@ -1768,8 +1768,8 @@ body {
 
 .journey-exit-runway {
   position: relative;
-  height: 120vh;
-  height: 120lvh;
+  height: 220vh;
+  height: 220lvh;
   pointer-events: none;
 }
 
@@ -3431,8 +3431,8 @@ body {
   }
 
   .journey-exit-runway {
-    height: 115vh;
-    height: 115lvh;
+    height: 195vh;
+    height: 195lvh;
   }
 
   /* Chapter 5: Footer, Contact, 3D Scroll MacBook & Wordmark mobile */
