@@ -1596,17 +1596,18 @@ const ventureGalleries = {
     ],
   },
   trimme: {
-    title: { id: "Kurasi UI/UX & Diagram Sistem — TRIMME App", en: "Curated UI/UX & System Artifacts — TRIMME App" },
-    hint: { id: "Klik gambar untuk perbesar HD", en: "Click any screen for HD view" },
+    title: { id: "Figma UI & Arsitektur Sistem — TRIMME App", en: "Figma UI & System Architecture — TRIMME App" },
+    hint: { id: "Klik gambar untuk perbesar HD", en: "Click any slide for HD view" },
+    layout: "wide",
     figmaUrl: "https://www.figma.com/design/G2fZ3qG6oHH3yCVhL8MFIE?node-id=17-2",
     figmaLabel: { id: "Buka Desain Figma ↗", en: "Open Figma Prototype ↗" },
     deckUrl: "docs/TRIMME-Presentation-Deck.pdf",
     deckLabel: { id: "Slide Deck (22 Hal. PDF) ↗", en: "Slide Deck (22-Page PDF) ↗" },
     photos: [
-      { src: "images/trimme/trimme-queue.png", cap: { id: "Antrean Barber Real-Time (UI)", en: "Real-Time Barber Queue (UI)" } },
-      { src: "images/trimme/trimme-otp.png", cap: { id: "Autentikasi & Login OTP (UI)", en: "Auth & OTP Verification (UI)" } },
-      { src: "images/trimme/trimme-rating.png", cap: { id: "Rating & Eskalasi CRM (UI)", en: "Rating & CRM Escalation (UI)" } },
-      { src: "images/trimme/trimme-usecase.png", cap: { id: "Use Case Diagram (4 Aktor)", en: "Use Case Diagram (4 Actors)" } },
+      { src: "images/trimme/trimme-figma-5screens.png", cap: { id: "5 Layar Customer Mobile App (Figma)", en: "5-Screen Customer Mobile App (Figma)" } },
+      { src: "images/trimme/trimme-reports.png", cap: { id: "Output Reports: E-Receipt, Komisi 40% & CRM", en: "Output Reports: E-Receipt, 40% Payroll & CRM" } },
+      { src: "images/trimme/trimme-erd.png", cap: { id: "Entity Relationship Diagram (9 Entitas 3NF)", en: "Entity Relationship Diagram (9 Entities 3NF)" } },
+      { src: "images/trimme/trimme-arch.png", cap: { id: "Component Diagram (3-Layer Architecture)", en: "Component Diagram (3-Layer Architecture)" } },
     ],
   },
 };
@@ -1649,13 +1650,49 @@ function openVentureModal(key) {
   const vid = ventureVideos[key];
   if (!data || !vid) return;
 
-  ventureStage.innerHTML = `
-    <div class="v-scene">
-      <video class="v-scene-video" autoplay loop muted playsinline preload="auto" poster="${vid.poster}">
-        <source src="${vid.src}" type="video/mp4" />
-      </video>
-    </div>
-  `;
+  if (key === "trimme") {
+    const isEn = currentLang === "en";
+    ventureStage.innerHTML = `
+      <div class="trimme-reel">
+        <span class="tr-hud-label"><i class="tr-hud-dot"></i>TRIMME &bull; PRODUCT INTRO REEL</span>
+        <div class="tr-slide tr-slide-1">
+          <span class="tr-brand-eyebrow">DIGITAL BARBERSHOP ECOSYSTEM</span>
+          <div class="tr-brand-title">TRIMME App</div>
+          <p class="tr-brand-sub">${
+            isEn
+              ? "Sharp. Clean. Effortless. Real-time multi-outlet reservation, QR E-Ticket check-in, & automated CRM."
+              : "Reservasi multi-outlet real-time bebas bentrok, QR E-Ticket, Grooming Notes, & CRM otomatis."
+          }</p>
+          <div class="tr-brand-pills">
+            <span>5 Figma Screens</span>
+            <span>9 Entities 3NF</span>
+            <span>3-Layer Architecture</span>
+          </div>
+        </div>
+        <div class="tr-slide tr-slide-2">
+          <img class="tr-media-img" src="images/trimme/trimme-figma-5screens.png" alt="TRIMME 5 Figma Screens" />
+          <span class="tr-slide-cap">01 &bull; CUSTOMER MOBILE APP (FIGMA 5 SCREENS)</span>
+        </div>
+        <div class="tr-slide tr-slide-3">
+          <img class="tr-media-img" src="images/trimme/trimme-reports.png" alt="TRIMME Output Reports" />
+          <span class="tr-slide-cap">02 &bull; E-RECEIPT, 40% BARBER PAYROLL &amp; CRM TICKETS</span>
+        </div>
+        <div class="tr-slide tr-slide-4">
+          <img class="tr-media-img" src="images/trimme/trimme-erd.png" alt="TRIMME ERD 9 Entities 3NF" />
+          <span class="tr-slide-cap">03 &bull; RELATIONAL ERD &amp; 3NF NORMALIZATION (9 ENTITIES)</span>
+        </div>
+        <div class="tr-progress-bar"><div class="tr-progress-fill"></div></div>
+      </div>
+    `;
+  } else {
+    ventureStage.innerHTML = `
+      <div class="v-scene">
+        <video class="v-scene-video" autoplay loop muted playsinline preload="auto" poster="${vid.poster}">
+          <source src="${vid.src}" type="video/mp4" />
+        </video>
+      </div>
+    `;
+  }
 
   document.getElementById("ventureModalBadge").textContent = data.badge;
   document.getElementById("ventureModalRole").textContent = data.role;
@@ -1705,13 +1742,14 @@ function openVentureModal(key) {
       const rightHeaderHtml = actionLinks.length
         ? `<div style="display:flex;flex-wrap:wrap;gap:8px">${actionLinks.join("")}</div>`
         : `<span class="vg-hint">${gal.hint[lang]}</span>`;
+      const photoRowClass = gal.layout === "wide" ? "vg-row-2-wide" : "vg-row-4";
       ventureGallerySection.innerHTML = `
         <div class="vg-header" style="flex-wrap:wrap;align-items:center">
           <h4 class="venture-subhead" style="padding-top:0">${gal.title[lang]}</h4>
           ${rightHeaderHtml}
         </div>
         ${videosHtml ? `<div class="vg-editorial-row vg-row-3">${videosHtml}</div>` : ""}
-        ${photosHtml ? `<div class="vg-editorial-row vg-row-4">${photosHtml}</div>` : ""}
+        ${photosHtml ? `<div class="vg-editorial-row ${photoRowClass}">${photosHtml}</div>` : ""}
       `;
       ventureGallerySection.hidden = false;
       ventureGallerySection.querySelectorAll(".vg-card").forEach((btn) => {

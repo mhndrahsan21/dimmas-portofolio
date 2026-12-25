@@ -2451,6 +2451,165 @@ body {
   grid-template-columns: repeat(4, 1fr);
 }
 
+.vg-row-2-wide {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.vg-row-2-wide .vg-frame {
+  aspect-ratio: 16 / 10;
+  background: #f4f4f6;
+}
+
+.vg-row-2-wide .vg-frame img {
+  object-fit: contain;
+  padding: 6px;
+}
+
+/* ANIMATED TRIMME APP PRODUCT INTRO REEL (60FPS AUTO-LOOPING SHOWCASE) */
+.trimme-reel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #07111d 0%, #0b1c2e 55%, #071320 100%);
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.tr-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 32px 46px;
+  opacity: 0;
+  pointer-events: none;
+  animation: trCycle 16s ease-in-out infinite;
+}
+
+.tr-slide-1 { animation-delay: 0s; }
+.tr-slide-2 { animation-delay: 4s; }
+.tr-slide-3 { animation-delay: 8s; }
+.tr-slide-4 { animation-delay: 12s; }
+
+@keyframes trCycle {
+  0%   { opacity: 0; transform: scale(0.96) translateY(10px); }
+  5%   { opacity: 1; transform: scale(1) translateY(0); }
+  22%  { opacity: 1; transform: scale(1.02) translateY(0); }
+  27%  { opacity: 0; transform: scale(1.04) translateY(-8px); }
+  100% { opacity: 0; }
+}
+
+.tr-brand-eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+.tr-brand-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.tr-brand-sub {
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 10px;
+  text-align: center;
+  max-width: 540px;
+}
+
+.tr-brand-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.tr-brand-pills span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.tr-media-img {
+  width: 92%;
+  max-height: 82%;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  background: #ffffff;
+  padding: 6px;
+}
+
+.tr-slide-cap {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: #7dd3fc;
+  margin-top: 12px;
+  text-transform: uppercase;
+}
+
+.tr-progress-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.tr-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8, #ffffff);
+  animation: trProgress 16s linear infinite;
+}
+
+@keyframes trProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.tr-hud-label {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(7, 17, 29, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.tr-hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
 .vg-card {
   display: flex;
   flex-direction: column;
@@ -2601,6 +2760,19 @@ body {
   .vg-row-4 {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
+  }
+
+  .vg-row-2-wide {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .tr-brand-title {
+    font-size: 1.75rem;
+  }
+
+  .tr-brand-sub {
+    font-size: 0.78rem;
   }
 
   .vg-caption-row {
