@@ -268,10 +268,11 @@
       </div>
     </section>
 
-    <!-- CHAPTER 3: PERSONAL PROFILE & CORE STRENGTHS (CLEAN EDITORIAL — ZERO PROJECT REPETITION) -->
+    <!-- CHAPTER 3: PERSONAL PROFILE & CORE STRENGTHS (EXACT WELLSPIN EDITORIAL CHOREOGRAPHY) -->
     <section id="profile" class="chapter-light profile-switcher-section" data-nav-theme="light">
       <div class="container">
-        <div class="profile-top-bar reveal">
+        <div class="profile-rule" data-wf-reveal="rule" aria-hidden="true"></div>
+        <div class="profile-top-bar" data-wf-reveal="fade">
           <div class="eyebrow-row" style="margin-bottom:0">
             <span class="red-square"></span>
             <span class="mono-eyebrow">PROFILE &amp; STRENGTHS</span>
@@ -279,51 +280,53 @@
           <span class="mono-eyebrow">ABOUT ME &bull; PERSONAL TRAITS</span>
         </div>
 
-        <div class="profile-editorial-grid reveal">
-          <!-- Left: Natural Personal Portrait + Quick Language/Status Strip -->
+        <div class="profile-editorial-grid">
+          <!-- Left: Natural Personal Portrait with Wellspin 2-Phase Diagonal Pixel-Mosaic Dissolve -->
           <div class="profile-left-col">
-            <div class="sw-portrait-box">
-              <img src="images/profile-hd.jpg" alt="Dimmas Ahsan Mahendra" class="sw-portrait-img" />
-              <div class="sw-portrait-caption">
+            <div class="sw-portrait-box" id="profileFaceBox">
+              <img src="images/profile-hd.jpg" alt="Dimmas Ahsan Mahendra" class="sw-portrait-img" id="profileFaceImg" />
+              <canvas class="profile-mosaic-canvas" id="profileMosaicCanvas" aria-hidden="true"></canvas>
+              <div class="sw-portrait-caption" data-wf-reveal="fade" style="--ri: 3">
                 <strong>S1 Sistem Informasi &bull; Semester 6</strong>
                 <span>Indonesia (Native) &bull; العربية (Fluent) &bull; English</span>
               </div>
             </div>
           </div>
 
-          <!-- Right: Personal Bio + 2x2 Core Strengths Grid + Quick Facts -->
+          <!-- Right: Masked Line-Reveal Bio + Staggered 2x2 Core Strengths + Quick Facts -->
           <div class="profile-right-col">
-            <h2 class="profile-bio-heading" data-i18n="prof.heading">
+            <h2 class="profile-bio-heading" data-wf-reveal="lines" data-i18n="prof.heading">
               Berpikir terstruktur seperti analis sistem, bergerak sigap seperti praktisi lapangan.
             </h2>
-            <p class="profile-bio-lead" data-i18n="prof.lead">
+            <p class="profile-bio-lead" data-wf-reveal="row" style="--ri: 2" data-i18n="prof.lead">
               Saya adalah mahasiswa semester 6 S1 Sistem Informasi yang tumbuh di lingkungan usaha nyata dan pengalaman pelayanan internasional. Kombinasi latar belakang akademik, kedisiplinan menghafal Al-Qur'an, dan kebiasaan berinteraksi langsung dengan banyak karakter orang membentuk cara kerja saya: tenang, komunikatif, dan berorientasi pada solusi.
             </p>
 
             <div class="strengths-grid">
-              <div class="strength-card">
+              <div class="strength-card" data-wf-reveal="row" style="--ri: 3">
                 <span class="strength-num">01</span>
                 <h3 data-i18n="str.t1">Komunikasi &amp; Persuasi</h3>
                 <p data-i18n="str.d1">Terbiasa berkomunikasi langsung, bernegosiasi, dan membangun kepercayaan pelanggan dengan pendekatan yang jujur dan empatik.</p>
               </div>
-              <div class="strength-card">
+              <div class="strength-card" data-wf-reveal="row" style="--ri: 4">
                 <span class="strength-num">02</span>
                 <h3 data-i18n="str.t2">Berpikir Analitis &amp; Sistematis</h3>
                 <p data-i18n="str.d2">Mampu memetakan masalah operasional menjadi alur kerja yang jelas, rapi, dan mudah dijalankan oleh tim maupun sistem digital.</p>
               </div>
-              <div class="strength-card">
+              <div class="strength-card" data-wf-reveal="row" style="--ri: 5">
                 <span class="strength-num">03</span>
                 <h3 data-i18n="str.t3">Adaptif &amp; Tangguh di Lapangan</h3>
                 <p data-i18n="str.d3">Teruji menjaga ketenangan di situasi dinamis lintas budaya, cepat belajar hal baru, dan siap bekerja kolaboratif dalam tim.</p>
               </div>
-              <div class="strength-card">
+              <div class="strength-card" data-wf-reveal="row" style="--ri: 6">
                 <span class="strength-num">04</span>
                 <h3 data-i18n="str.t4">Disiplin &amp; Multibahasa</h3>
                 <p data-i18n="str.d4">Latar belakang Tahfidz Al-Qur'an membentuk integritas serta konsistensi, didukung penguasaan Bahasa Indonesia, Arab, dan Inggris.</p>
               </div>
             </div>
 
-            <div class="profile-facts-bar">
+            <div class="profile-facts-rule" data-wf-reveal="rule" aria-hidden="true"></div>
+            <div class="profile-facts-bar" data-wf-reveal="row" style="--ri: 7">
               <div class="pf-item">
                 <span class="pf-lbl" data-i18n="pf.eduLbl">PENDIDIKAN</span>
                 <strong data-i18n="pf.eduVal">S1 Sistem Informasi (Sem. 6)</strong>

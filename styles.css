@@ -1238,9 +1238,29 @@ body {
   color: #71717a;
 }
 
-/* CHAPTER 3: PERSONAL PROFILE & CORE STRENGTHS (CLEAN EDITORIAL) */
+/* CHAPTER 3: PERSONAL PROFILE & CORE STRENGTHS (EXACT WELLSPIN EDITORIAL CHOREOGRAPHY) */
 .profile-switcher-section {
   padding: 96px 0 116px;
+}
+
+.profile-rule,
+.profile-facts-rule {
+  width: 100%;
+  height: 1px;
+  background: rgba(9, 9, 11, 0.14);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+.profile-rule[data-shown="1"],
+.profile-facts-rule[data-shown="1"] {
+  transform: scaleX(1);
+}
+
+.profile-facts-rule {
+  margin-top: 6px;
 }
 
 .profile-top-bar {
@@ -1250,8 +1270,45 @@ body {
   flex-wrap: wrap;
   gap: 12px;
   padding-top: 22px;
-  border-top: 1px solid rgba(9, 9, 11, 0.14);
   margin-bottom: 44px;
+}
+
+[data-wf-reveal="fade"] {
+  opacity: 0;
+  transition: opacity 0.8s ease calc(0.25s + var(--ri, 0) * 80ms);
+}
+
+[data-wf-reveal="fade"][data-shown="1"] {
+  opacity: 1;
+}
+
+[data-wf-reveal="row"] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.65s ease calc(0.18s + var(--ri, 0) * 80ms),
+              transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.18s + var(--ri, 0) * 80ms);
+}
+
+[data-wf-reveal="row"][data-shown="1"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Exact Wellspin masked line-by-line rise */
+.wf-ln {
+  display: block;
+  clip-path: inset(-0.2em -1em -0.28em);
+}
+
+.wf-ln > span {
+  display: block;
+  transform: translateY(130%);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 0.12s);
+  will-change: transform;
+}
+
+[data-wf-reveal="lines"][data-shown="1"] .wf-ln > span {
+  transform: none;
 }
 
 .profile-editorial-grid {
@@ -1264,6 +1321,34 @@ body {
 .profile-left-col {
   position: sticky;
   top: 96px;
+}
+
+/* Wellspin 2-Phase Diagonal Pixel-Mosaic Canvas Dissolve on Portrait */
+#profileFaceBox {
+  background: #f4f4f6;
+}
+
+#profileFaceBox .sw-portrait-img {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+#profileFaceBox[data-state="done"] .sw-portrait-img {
+  opacity: 1;
+}
+
+.profile-mosaic-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+#profileFaceBox[data-state="done"] .profile-mosaic-canvas {
+  opacity: 0;
 }
 
 .profile-right-col {
@@ -1295,6 +1380,8 @@ body {
 }
 
 .strength-card {
+  position: relative;
+  overflow: hidden;
   background: #f4f4f6;
   border: 1px solid rgba(9, 9, 11, 0.07);
   border-radius: 16px;
@@ -1302,13 +1389,33 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: transform 0.28s var(--ease), border-color 0.25s ease, box-shadow 0.28s var(--ease);
+  transition: opacity 0.65s ease calc(0.18s + var(--ri, 0) * 80ms),
+              transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+              border-color 0.25s ease,
+              box-shadow 0.3s ease;
+}
+
+.strength-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--red);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .strength-card:hover {
   transform: translateY(-3px);
   border-color: rgba(9, 9, 11, 0.16);
   box-shadow: 0 14px 32px rgba(9, 9, 11, 0.06);
+}
+
+.strength-card:hover::before {
+  transform: scaleX(1);
 }
 
 .strength-num {
@@ -1339,9 +1446,7 @@ body {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 18px;
-  padding-top: 22px;
-  margin-top: 6px;
-  border-top: 1px solid rgba(9, 9, 11, 0.1);
+  padding-top: 4px;
 }
 
 .pf-item {

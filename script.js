@@ -1435,6 +1435,188 @@ const revealObs = new IntersectionObserver(
 );
 document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
 
+// 8B. EXACT WELLSPIN EDITORIAL CHOREOGRAPHY FOR PROFILE & STRENGTHS
+// (Hairline rule draw-in, masked line-by-line rise, staggered rows, & 2-phase diagonal pixel-mosaic portrait dissolve)
+(function initWellspinProfileMotion() {
+  const profileSec = document.getElementById("profile");
+  if (!profileSec) return;
+
+  // 1) Split headline into measured masked lines (re-runs on resize & language switch)
+  const lineTargets = profileSec.querySelectorAll('[data-wf-reveal="lines"]');
+  function splitIntoLines(el) {
+    const rawText = (el.dataset.rawText || el.textContent).trim().replace(/\s+/g, " ");
+    el.dataset.rawText = rawText;
+    const words = rawText.split(" ");
+    el.innerHTML = words.map((w) => `<span class="wf-w" style="display:inline-block">${w}</span>`).join(" ");
+
+    const wordEls = Array.from(el.querySelectorAll(".wf-w"));
+    const lines = [];
+    let curTop = null;
+    let curLine = [];
+    wordEls.forEach((wEl) => {
+      const top = Math.round(wEl.getBoundingClientRect().top);
+      if (curTop === null || Math.abs(top - curTop) <= 4) {
+        curTop = curTop === null ? top : curTop;
+        curLine.push(wEl.textContent);
+      } else {
+        lines.push(curLine.join(" "));
+        curLine = [wEl.textContent];
+        curTop = top;
+      }
+    });
+    if (curLine.length) lines.push(curLine.join(" "));
+
+    el.innerHTML = lines
+      .map((line, idx) => `<span class="wf-ln" style="--i:${idx}"><span>${line}</span></span>`)
+      .join("");
+  }
+
+  function refreshAllLines() {
+    lineTargets.forEach((el) => {
+      el.dataset.rawText = el.textContent.trim().replace(/\s+/g, " ");
+      splitIntoLines(el);
+    });
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(refreshAllLines);
+  } else {
+    window.addEventListener("load", refreshAllLines);
+  }
+
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => lineTargets.forEach(splitIntoLines), 160);
+  });
+
+  // Re-split lines cleanly whenever user toggles ID/EN language
+  document.getElementById("langSwitchBtn")?.addEventListener("click", () => {
+    setTimeout(() => {
+      lineTargets.forEach((el) => {
+        el.dataset.rawText = el.textContent.trim().replace(/\s+/g, " ");
+        splitIntoLines(el);
+      });
+    }, 20);
+  });
+
+  // 2) Wellspin 2-Phase Diagonal Canvas Pixel-Mosaic Dissolve on Portrait
+  const faceBox = document.getElementById("profileFaceBox");
+  const faceImg = document.getElementById("profileFaceImg");
+  const mosaicCanvas = document.getElementById("profileMosaicCanvas");
+  let mosaicPlayed = false;
+
+  function runPortraitMosaic() {
+    if (mosaicPlayed || !faceBox || !faceImg || !mosaicCanvas) return;
+    mosaicPlayed = true;
+
+    const startDraw = () => {
+      const rect = faceBox.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.max(1, Math.round(rect.width * dpr));
+      const ch = Math.max(1, Math.round(rect.height * dpr));
+      mosaicCanvas.width = cw;
+      mosaicCanvas.height = ch;
+
+      // Render sharp cover-cropped portrait onto offscreen canvas u (object-position: center 38%)
+      const u = document.createElement("canvas");
+      u.width = cw;
+      u.height = ch;
+      const uctx = u.getContext("2d");
+      const imgRatio = faceImg.naturalWidth / Math.max(1, faceImg.naturalHeight);
+      const boxRatio = cw / ch;
+      let sx = 0, sy = 0, sw = faceImg.naturalWidth, sh = faceImg.naturalHeight;
+      if (imgRatio > boxRatio) {
+        sw = faceImg.naturalHeight * boxRatio;
+        sx = (faceImg.naturalWidth - sw) * 0.5;
+      } else {
+        sh = faceImg.naturalWidth / boxRatio;
+        sy = (faceImg.naturalHeight - sh) * 0.38;
+      }
+      uctx.drawImage(faceImg, sx, sy, sw, sh, 0, 0, cw, ch);
+
+      // Coarse 26x32 mosaic source canvas
+      const cols = 26;
+      const rows = 32;
+      const p = document.createElement("canvas");
+      p.width = cols;
+      p.height = rows;
+      const pctx = p.getContext("2d");
+      pctx.drawImage(u, 0, 0, cols, rows);
+
+      const ctx = mosaicCanvas.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      const cellW = cw / cols;
+      const cellH = ch / rows;
+
+      // Exact Wellspin diagonal + jittered threshold per cell (0..900ms)
+      const cells = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const diag = (c / cols + r / rows) * 0.5;
+          const thresh = (diag * 0.65 + Math.random() * 0.35) * 850;
+          cells.push({ c, r, thresh, stage: 0 });
+        }
+      }
+
+      const t0 = performance.now();
+      function frame(now) {
+        const elapsed = now - t0;
+        let allDone = true;
+        for (let i = 0; i < cells.length; i++) {
+          const cell = cells[i];
+          if (cell.stage === 0 && elapsed >= cell.thresh) {
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(
+              p,
+              cell.c, cell.r, 1, 1,
+              Math.floor(cell.c * cellW), Math.floor(cell.r * cellH),
+              Math.ceil(cellW) + 1, Math.ceil(cellH) + 1
+            );
+            cell.stage = 1;
+          }
+          if (cell.stage === 1 && elapsed >= cell.thresh + 170) {
+            ctx.imageSmoothingEnabled = true;
+            const dx = Math.floor(cell.c * cellW);
+            const dy = Math.floor(cell.r * cellH);
+            const dw = Math.ceil(cellW) + 1;
+            const dh = Math.ceil(cellH) + 1;
+            ctx.drawImage(u, dx, dy, dw, dh, dx, dy, dw, dh);
+            cell.stage = 2;
+          }
+          if (cell.stage < 2) allDone = false;
+        }
+        if (!allDone) {
+          requestAnimationFrame(frame);
+        } else {
+          setTimeout(() => faceBox.setAttribute("data-state", "done"), 60);
+        }
+      }
+      requestAnimationFrame(frame);
+    };
+
+    if (faceImg.complete && faceImg.naturalWidth > 0) startDraw();
+    else faceImg.addEventListener("load", startDraw, { once: true });
+  }
+
+  // 3) IntersectionObserver triggering all [data-wf-reveal] elements & portrait mosaic
+  const wfObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute("data-shown", "1");
+          if (entry.target === faceBox) runPortraitMosaic();
+          wfObs.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -10% 0px", threshold: 0.05 }
+  );
+
+  profileSec.querySelectorAll("[data-wf-reveal]").forEach((el) => wfObs.observe(el));
+  if (faceBox) wfObs.observe(faceBox);
+})();
+
 // 9. CV MODAL
 const cvModal = document.getElementById("cvModal");
 function openCvModal() {
