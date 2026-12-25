@@ -306,6 +306,7 @@ function smoothstep(edge0, edge1, x) {
 function initHeroVortex() {
   const canvas = document.getElementById("vortexCanvas");
   const track = document.getElementById("home");
+  const stickyEl = track?.querySelector(".hero-sticky-viewport");
   const introEl = document.getElementById("heroStageIntro");
   const centerStack = introEl?.querySelector(".hero-center-stack");
   const bottomCaption = introEl?.querySelector(".hero-bottom-caption");
@@ -740,7 +741,8 @@ function initHeroVortex() {
     lastNow = now;
 
     const trackRect = track.getBoundingClientRect();
-    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+    const viewH = stickyEl ? stickyEl.offsetHeight : window.innerHeight;
+    const scrollable = Math.max(1, track.offsetHeight - viewH);
     if (trackRect.bottom < -160) return;
 
     const rawP = Math.min(1, Math.max(0, -trackRect.top / scrollable));
@@ -809,8 +811,9 @@ function initHeroVortex() {
     }
 
     // --- EXACT WELLSPIN RADIAL THROAT-CORE BLOOM -> SEAMLESS PURE WHITE ---
-    const coreGlow = smoothstep(0.40, 0.94, e);
-    const whiteout = smoothstep(0.82, 0.985, e);
+    // Reaches 100% pure white by e=0.92 so sticky viewport is already solid white BEFORE #works scrolls in (zero seam on iOS/Android!)
+    const coreGlow = smoothstep(0.38, 0.88, e);
+    const whiteout = smoothstep(0.74, 0.92, e);
 
     if (bloomCore) {
       if (coreGlow > 0.002) {

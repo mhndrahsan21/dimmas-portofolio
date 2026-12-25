@@ -617,14 +617,14 @@ body {
 .hero-scroll-track {
   position: relative;
   height: 310vh;
-  background: #ffffff;
+  background: #040507;
 }
 
 .hero-sticky-viewport {
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100svh;
+  height: 100lvh;
   width: 100%;
   overflow: hidden;
   display: flex;
@@ -1477,7 +1477,7 @@ body {
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100svh;
+  height: 100lvh;
   width: 100%;
   overflow: hidden;
   pointer-events: none;
@@ -2449,10 +2449,10 @@ body {
     letter-spacing: 0.1em;
   }
 
-  /* Hero mobile portrait proportions — matching desktop tunnel transition pacing */
+  /* Hero mobile portrait proportions — full lvh coverage so iOS Safari never shows a bottom white strip */
   .hero-scroll-track {
     height: 275vh;
-    height: 275svh;
+    height: 275lvh;
   }
 
   .hero-stage-intro {
