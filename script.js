@@ -1370,7 +1370,7 @@ const ventureVideos = {
   auto: { src: "videos/auto.mp4", poster: "images/bg-auto.jpg", tag: "// AUTOMOTIVE • MAHENDRA AUTO HOUSE" },
   kost: { src: "videos/kost.mp4", poster: "images/bg-kost.jpg", tag: "// RESIDENTIAL • KOST ENDANG SUPRAPTI" },
   meat: { src: "videos/meat.mp4", poster: "images/bg-meat.jpg", tag: "// FRESH SUPPLY • RUMINI MEAT SUPPLY" },
-  umrah: { src: "videos/umrah.mp4", poster: "images/saudi/saudi-nabawi.jpg", tag: "// TAWAF • MASJIDIL HARAM, MAKKAH" },
+  umrah: { src: "videos/umrah.mp4", poster: "images/saudi/saudi-handling.jpg", tag: "// TAWAF • MASJIDIL HARAM, MAKKAH" },
   trimme: { src: "videos/trimme.mp4", poster: "images/bg-trimme.jpg", tag: "// UI/UX & SYSTEM ANALYSIS • TRIMME APP" },
 };
 
