@@ -144,6 +144,7 @@ const translations = {
 
 const switcherSlides = [
   {
+    media: { src: "images/profile-hd.jpg", pos: "center 38%", title: "Business & Sales", sub: "3 Family Ventures • Direct Negotiation", showLangCard: false },
     id: {
       kicker: "// 01 — ENTREPRENEURIAL MINDSET",
       quote: "“Kepercayaan pelanggan dibangun dari komunikasi yang jujur, respons cepat, dan eksekusi konsisten di lapangan.”",
@@ -160,6 +161,7 @@ const switcherSlides = [
     },
   },
   {
+    media: { src: "images/trimme/trimme-brand-thumb.png", pos: "center 48%", title: "UI/UX & System Design", sub: "S1 Sistem Informasi • Figma, BPMN & ERD 3NF", showLangCard: false },
     id: {
       kicker: "// 02 — S1 SISTEM INFORMASI (SEM. 6)",
       quote: "“Menghubungkan alur proses bisnis yang rapi dengan antarmuka UI/UX yang bersih dan mudah dipakai.”",
@@ -176,6 +178,7 @@ const switcherSlides = [
     },
   },
   {
+    media: { src: "images/saudi/saudi-handling.jpg", pos: "center 52%", title: "Saudi Arabia • 1 Year", sub: "Pilgrim Handling & Muthawwif Collaboration", showLangCard: false },
     id: {
       kicker: "// 03 — 1 YEAR IN SAUDI ARABIA",
       quote: "“Satu tahun menangani jamaah umroh di Arab Saudi mengajarkan empati, ketenangan, dan koordinasi lintas budaya.”",
@@ -192,6 +195,7 @@ const switcherSlides = [
     },
   },
   {
+    media: { src: "images/saudi/saudi-nabawi.jpg", pos: "center 35%", title: "Languages & Values", sub: "Indonesian • Arabic • English", showLangCard: true },
     id: {
       kicker: "// 04 — LANGUAGES & PERSONAL VALUES",
       quote: "“Latar belakang menghafal Al-Qur'an membentuk kedisiplinan, integritas, dan kelancaran Bahasa Arab saya.”",
@@ -1296,29 +1300,92 @@ function triggerPixelShutter() {
   });
 }
 
+const swPortraitImg = document.getElementById("swPortraitImg");
+const swCaptionBox = document.getElementById("swCaptionBox");
+const swCapTitle = document.getElementById("swCapTitle");
+const swCapSub = document.getElementById("swCapSub");
+const swLangCard = document.getElementById("swLangCard");
+const swCopyBox = document.getElementById("swCopyBox");
+const swBgNum = document.getElementById("swBgNum");
+const profileSection = document.getElementById("profile");
+let swAutoTimer = null;
+let swPaused = false;
+
+function restartSwAuto() {
+  if (swAutoTimer) clearInterval(swAutoTimer);
+  swAutoTimer = setInterval(() => {
+    if (!swPaused && !document.querySelector(".modal-backdrop.open")) {
+      renderSwitcherSlide(activeSlide + 1, true);
+    }
+  }, 6500);
+}
+
+profileSection?.addEventListener("mouseenter", () => {
+  swPaused = true;
+  profileSection.classList.add("is-paused");
+});
+profileSection?.addEventListener("mouseleave", () => {
+  swPaused = false;
+  profileSection.classList.remove("is-paused");
+});
+
 function renderSwitcherSlide(idx, animate = true) {
   activeSlide = (idx + switcherSlides.length) % switcherSlides.length;
-  const data = switcherSlides[activeSlide][currentLang] || switcherSlides[activeSlide].id;
+  const slide = switcherSlides[activeSlide];
+  const data = slide[currentLang] || slide.id;
+  const media = slide.media;
 
-  if (animate) triggerPixelShutter();
+  if (animate) {
+    triggerPixelShutter();
+    swCopyBox?.classList.add("is-switching");
+  }
 
-  document.getElementById("switcherCounter").textContent = `${activeSlide + 1}/${switcherSlides.length}`;
-  document.getElementById("swKicker").textContent = data.kicker;
-  document.getElementById("swQuote").textContent = data.quote;
-  document.getElementById("swDetail").textContent = data.detail;
-  document.getElementById("swPills").innerHTML = data.pills.map((p) => `<span>${p}</span>`).join("");
+  const swapDelay = animate ? 150 : 0;
+  setTimeout(() => {
+    if (swPortraitImg && media) {
+      swPortraitImg.src = media.src;
+      swPortraitImg.style.objectPosition = media.pos || "center center";
+    }
+    if (swCapTitle && media) swCapTitle.textContent = media.title;
+    if (swCapSub && media) swCapSub.textContent = media.sub;
+    if (swLangCard) swLangCard.hidden = !media?.showLangCard;
+    if (swCaptionBox) swCaptionBox.style.display = media?.showLangCard ? "none" : "flex";
+
+    document.getElementById("switcherCounter").textContent = `${activeSlide + 1}/${switcherSlides.length}`;
+    if (swBgNum) swBgNum.textContent = `0${activeSlide + 1}`;
+    document.getElementById("swKicker").textContent = data.kicker;
+    document.getElementById("swQuote").textContent = data.quote;
+    document.getElementById("swDetail").textContent = data.detail;
+    document.getElementById("swPills").innerHTML = data.pills.map((p) => `<span>${p}</span>`).join("");
+
+    swCopyBox?.classList.remove("is-switching");
+  }, swapDelay);
 
   document.querySelectorAll(".sw-tab").forEach((tab, i) => {
-    tab.classList.toggle("active", i === activeSlide);
+    tab.classList.remove("active");
+    if (i === activeSlide) {
+      void tab.offsetWidth; // restart progress line animation cleanly
+      tab.classList.add("active");
+    }
   });
 }
 
 document.querySelectorAll(".sw-tab").forEach((tab) => {
-  tab.addEventListener("click", () => renderSwitcherSlide(parseInt(tab.dataset.idx, 10), true));
+  tab.addEventListener("click", () => {
+    renderSwitcherSlide(parseInt(tab.dataset.idx, 10), true);
+    restartSwAuto();
+  });
 });
-document.getElementById("swPrev")?.addEventListener("click", () => renderSwitcherSlide(activeSlide - 1, true));
-document.getElementById("swNext")?.addEventListener("click", () => renderSwitcherSlide(activeSlide + 1, true));
+document.getElementById("swPrev")?.addEventListener("click", () => {
+  renderSwitcherSlide(activeSlide - 1, true);
+  restartSwAuto();
+});
+document.getElementById("swNext")?.addEventListener("click", () => {
+  renderSwitcherSlide(activeSlide + 1, true);
+  restartSwAuto();
+});
 renderSwitcherSlide(0, false);
+restartSwAuto();
 
 // 7. INTERACTIVE FAQ ACCORDION
 document.querySelectorAll(".faq-q").forEach((btn) => {

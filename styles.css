@@ -1328,6 +1328,93 @@ body {
 
 .sw-tab.active::after {
   transform: scaleX(1);
+  animation: swTabProgress 6.5s linear forwards;
+}
+
+.profile-switcher-section.is-paused .sw-tab.active::after {
+  animation-play-state: paused;
+}
+
+@keyframes swTabProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.sw-copy-box {
+  position: relative;
+  transition: opacity 0.28s ease, transform 0.32s var(--ease);
+}
+
+.sw-copy-box.is-switching {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.sw-bg-num {
+  position: absolute;
+  top: -28px;
+  right: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(5rem, 10vw, 8.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: rgba(9, 9, 11, 0.045);
+  pointer-events: none;
+  user-select: none;
+}
+
+.sw-lang-card {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 3;
+  background: rgba(9, 9, 11, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 14px 16px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sw-lang-card[hidden] {
+  display: none;
+}
+
+.sw-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.sw-lang-row em {
+  font-style: normal;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  color: #a1a1aa;
+}
+
+.sw-lang-bar {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 3px;
+}
+
+.sw-lang-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ffffff 0%, #ef4444 100%);
+  border-radius: 999px;
 }
 
 .switcher-stage {

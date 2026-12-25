@@ -291,18 +291,27 @@
           <button type="button" class="sw-tab" data-idx="3"><span class="sw-tab-num">04</span> <span data-i18n="sw.t3">Languages &amp; Values</span></button>
         </div>
 
-        <!-- Portrait (Pixel Shutter Reveal) + Editorial Pull Statement -->
+        <!-- Dynamic Per-Tab Visual (Pixel Shutter Reveal) + Editorial Pull Statement -->
         <div class="switcher-stage reveal">
           <div class="sw-portrait-box">
             <img src="images/profile-hd.jpg" alt="Dimmas Ahsan Mahendra" class="sw-portrait-img" id="swPortraitImg" />
             <div class="pixel-shutter" id="pixelShutter" aria-hidden="true"></div>
-            <div class="sw-portrait-caption">
-              <strong>Business &amp; Systems</strong>
-              <span>S1 Sistem Informasi &bull; Semester 6</span>
+            <div class="sw-lang-card" id="swLangCard" hidden>
+              <div class="sw-lang-row"><span>Bahasa Indonesia</span><em>Native</em></div>
+              <div class="sw-lang-bar"><i style="width: 100%"></i></div>
+              <div class="sw-lang-row"><span>العربية &bull; Arabic</span><em>Fluent</em></div>
+              <div class="sw-lang-bar"><i style="width: 90%"></i></div>
+              <div class="sw-lang-row"><span>English</span><em>Working</em></div>
+              <div class="sw-lang-bar"><i style="width: 78%"></i></div>
+            </div>
+            <div class="sw-portrait-caption" id="swCaptionBox">
+              <strong id="swCapTitle">Business &amp; Systems</strong>
+              <span id="swCapSub">3 Family Ventures &bull; Direct Negotiation</span>
             </div>
           </div>
 
-          <div class="sw-copy-box">
+          <div class="sw-copy-box" id="swCopyBox">
+            <span class="sw-bg-num" id="swBgNum" aria-hidden="true">01</span>
             <div class="sw-badge-row">
               <span class="sw-kicker" id="swKicker">// ENTREPRENEURIAL MINDSET</span>
             </div>
