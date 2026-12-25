@@ -584,32 +584,42 @@
     </div>
   </div>
 
-  <!-- VENTURE DETAIL & REAL HD VIDEO MODAL -->
+  <!-- VENTURE CASE STUDY — CLEAN WHITE EDITORIAL SHEET (WELLSPIN STYLE) -->
   <div class="modal-backdrop" id="ventureModal" aria-hidden="true">
     <div class="modal-box venture-modal-box" role="dialog" aria-modal="true" aria-labelledby="ventureModalTitle">
-      <button type="button" class="modal-close venture-close" id="closeVentureBtn" aria-label="Close">&times;</button>
-      <div class="venture-stage" id="ventureStage"></div>
-      <div class="venture-modal-content">
-        <div class="venture-modal-meta">
+      <div class="cs-topbar">
+        <div class="cs-topbar-meta">
+          <span class="red-square"></span>
           <span class="venture-modal-badge" id="ventureModalBadge"></span>
+          <span class="cs-meta-sep">&bull;</span>
           <span class="venture-modal-role" id="ventureModalRole"></span>
         </div>
-        <h3 class="venture-modal-title" id="ventureModalTitle"></h3>
-        <p class="venture-modal-summary" id="ventureModalSummary"></p>
+        <button type="button" class="cs-close-btn" id="closeVentureBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="venture-modal-content">
+        <header class="cs-hero-header">
+          <h3 class="venture-modal-title" id="ventureModalTitle"></h3>
+          <p class="venture-modal-summary" id="ventureModalSummary"></p>
+        </header>
 
         <div class="venture-highlights" id="ventureModalHighlights"></div>
 
-        <h4 class="venture-subhead" id="ventureModalListTitle">Peran &amp; Kontribusi Utama</h4>
-        <ul class="venture-detail-list" id="ventureModalList"></ul>
+        <div class="venture-stage" id="ventureStage"></div>
 
-        <!-- Real Field Documentation Gallery (HD Videos & Photos) -->
+        <div class="cs-story-grid">
+          <h4 class="venture-subhead" id="ventureModalListTitle">Peran &amp; Kontribusi Utama</h4>
+          <ul class="venture-detail-list" id="ventureModalList"></ul>
+        </div>
+
+        <!-- Clean White-Editorial Field Documentation Showcase -->
         <div class="venture-gallery-section" id="ventureGallerySection" hidden></div>
 
-        <div class="modal-footer">
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-white" id="ventureModalWa">
+        <div class="modal-footer cs-footer">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-dark-solid" id="ventureModalWa">
             Diskusi via WhatsApp &rarr;
           </a>
-          <button type="button" class="btn btn-outline-dark" id="closeVentureBtnFooter">Tutup</button>
+          <button type="button" class="btn btn-light-pill" id="closeVentureBtnFooter">Tutup</button>
         </div>
       </div>
     </div>

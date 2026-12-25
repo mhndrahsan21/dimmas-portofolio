@@ -1638,8 +1638,6 @@ function openVentureModal(key) {
       <video class="v-scene-video" autoplay loop muted playsinline preload="auto" poster="${vid.poster}">
         <source src="${vid.src}" type="video/mp4" />
       </video>
-      <div class="v-scene-vignette"></div>
-      <div class="v-scene-hud"><span class="v-hud-tag">${vid.tag}</span></div>
     </div>
   `;
 
@@ -1654,99 +1652,45 @@ function openVentureModal(key) {
   document.getElementById("ventureModalList").innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join("");
   document.getElementById("ventureModalWa").href = `https://wa.me/6281327682644?text=${encodeURIComponent(data.waText)}`;
 
-  // Render editorial Spotlight + Filmstrip gallery if available for this venture
+  // Render clean white-editorial documentation showcase (captions below frames, zero blur, zero noisy badges)
   const gal = ventureGalleries[key];
   if (ventureGallerySection) {
     if (gal) {
       const lang = currentLang === "en" ? "en" : "id";
-      const items = [
-        ...(gal.videos || []).map((v) => ({ type: "video", src: v.src, cap: v.cap[lang] })),
-        ...(gal.photos || []).map((p) => ({ type: "image", src: p.src, cap: p.cap[lang] })),
-      ];
-      let activeIdx = 0;
-
+      const videosHtml = (gal.videos || [])
+        .map(
+          (v) => `
+          <button type="button" class="vg-card" data-lb-type="video" data-lb-src="${v.src}" data-lb-cap="${v.cap[lang]}">
+            <div class="vg-frame">
+              <video src="${v.src}" autoplay loop muted playsinline preload="metadata"></video>
+            </div>
+            <span class="vg-caption-row"><span class="vg-video-dot"></span><span>${v.cap[lang]}</span></span>
+          </button>`
+        )
+        .join("");
+      const photosHtml = (gal.photos || [])
+        .map(
+          (p) => `
+          <button type="button" class="vg-card" data-lb-type="image" data-lb-src="${p.src}" data-lb-cap="${p.cap[lang]}">
+            <div class="vg-frame">
+              <img src="${p.src}" alt="${p.cap[lang]}" loading="lazy" />
+            </div>
+            <span class="vg-caption-row"><span>${p.cap[lang]}</span></span>
+          </button>`
+        )
+        .join("");
       ventureGallerySection.innerHTML = `
         <div class="vg-header">
-          <h4 class="venture-subhead" style="margin-bottom:0">${gal.title[lang]}</h4>
-          <div class="vg-controls">
-            <span class="vg-counter" id="vgCounter">01 / ${String(items.length).padStart(2, "0")}</span>
-            <button type="button" class="vg-nav-btn" id="vgPrev" aria-label="Previous">&#8592;</button>
-            <button type="button" class="vg-nav-btn" id="vgNext" aria-label="Next">&#8594;</button>
-          </div>
+          <h4 class="venture-subhead" style="padding-top:0">${gal.title[lang]}</h4>
+          <span class="vg-hint">${gal.hint[lang]}</span>
         </div>
-        <div class="vg-spotlight" id="vgSpotlight" role="button" tabindex="0"></div>
-        <div class="vg-filmstrip" id="vgFilmstrip">
-          ${items
-            .map(
-              (item, idx) => `
-            <button type="button" class="vg-thumb ${idx === 0 ? "active" : ""}" data-idx="${idx}" aria-label="${item.cap}">
-              ${
-                item.type === "video"
-                  ? `<video src="${item.src}#t=0.5" muted playsinline preload="metadata"></video><span class="vg-thumb-play">&#9654;</span>`
-                  : `<img src="${item.src}" alt="${item.cap}" loading="lazy" />`
-              }
-            </button>`
-            )
-            .join("")}
-        </div>
+        ${videosHtml ? `<div class="vg-editorial-row vg-row-3">${videosHtml}</div>` : ""}
+        ${photosHtml ? `<div class="vg-editorial-row vg-row-4">${photosHtml}</div>` : ""}
       `;
       ventureGallerySection.hidden = false;
-
-      const spotEl = ventureGallerySection.querySelector("#vgSpotlight");
-      const counterEl = ventureGallerySection.querySelector("#vgCounter");
-      const thumbEls = ventureGallerySection.querySelectorAll(".vg-thumb");
-
-      function renderSpotlight(idx) {
-        activeIdx = (idx + items.length) % items.length;
-        const item = items[activeIdx];
-        const expandLbl = lang === "en" ? "FULLSCREEN ⤢" : "PERBESAR HD ⤢";
-
-        if (counterEl) {
-          counterEl.textContent = `${String(activeIdx + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
-        }
-        thumbEls.forEach((btn, i) => btn.classList.toggle("active", i === activeIdx));
-
-        if (spotEl) {
-          if (item.type === "video") {
-            spotEl.innerHTML = `
-              <video class="vg-spot-bg" src="${item.src}" autoplay loop muted playsinline></video>
-              <video class="vg-spot-media" src="${item.src}" autoplay loop muted playsinline></video>
-              <div class="vg-spot-bar">
-                <span class="vg-spot-cap">${item.cap}</span>
-                <span class="vg-spot-expand">${expandLbl}</span>
-              </div>
-            `;
-            spotEl.querySelectorAll("video").forEach((v) => {
-              v.muted = true;
-              v.loop = true;
-              v.playsInline = true;
-              const pr = v.play();
-              if (pr && typeof pr.catch === "function") pr.catch(() => {});
-            });
-          } else {
-            spotEl.innerHTML = `
-              <img class="vg-spot-bg" src="${item.src}" alt="" />
-              <img class="vg-spot-media" src="${item.src}" alt="${item.cap}" />
-              <div class="vg-spot-bar">
-                <span class="vg-spot-cap">${item.cap}</span>
-                <span class="vg-spot-expand">${expandLbl}</span>
-              </div>
-            `;
-          }
-        }
-      }
-
-      spotEl?.addEventListener("click", () => {
-        const cur = items[activeIdx];
-        openLightbox(cur.type, cur.src, cur.cap);
+      ventureGallerySection.querySelectorAll(".vg-card").forEach((btn) => {
+        btn.addEventListener("click", () => openLightbox(btn.dataset.lbType, btn.dataset.lbSrc, btn.dataset.lbCap));
       });
-      ventureGallerySection.querySelector("#vgPrev")?.addEventListener("click", () => renderSpotlight(activeIdx - 1));
-      ventureGallerySection.querySelector("#vgNext")?.addEventListener("click", () => renderSpotlight(activeIdx + 1));
-      thumbEls.forEach((btn) => {
-        btn.addEventListener("click", () => renderSpotlight(parseInt(btn.dataset.idx, 10)));
-      });
-
-      renderSpotlight(0);
     } else {
       ventureGallerySection.innerHTML = "";
       ventureGallerySection.hidden = true;
