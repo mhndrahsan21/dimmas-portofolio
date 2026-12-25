@@ -315,21 +315,27 @@ function initHeroVortex() {
 
   const isMobile = window.innerWidth < 768;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
-  const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2);
   renderer.setPixelRatio(dpr);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(57.3, 1, 0.1, 900);
 
-  function resize() {
+  let lastResizeW = 0;
+  let lastResizeH = 0;
+  function resize(force = false) {
     const w = canvas.clientWidth || window.innerWidth;
     const h = canvas.clientHeight || window.innerHeight;
+    // Ignore minor mobile URL-bar height shifts (<120px) during scroll to prevent WebGL stutter
+    if (!force && isMobile && w === lastResizeW && Math.abs(h - lastResizeH) < 120) return;
+    lastResizeW = w;
+    lastResizeH = h;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   }
-  resize();
-  window.addEventListener("resize", resize);
+  resize(true);
+  window.addEventListener("resize", () => resize(false));
 
   const uniforms = {
     uTime: { value: 0 },
@@ -362,8 +368,8 @@ function initHeroVortex() {
     }
   `;
 
-  // --- LAYER A: 145,000 FRAGMENTED ORBITAL DOT-ARCS + INTER-RING & OUTER COSMIC DUST ---
-  const ptCount = isMobile ? 52000 : 145000;
+  // --- LAYER A: FRAGMENTED ORBITAL DOT-ARCS + INTER-RING & OUTER COSMIC DUST ---
+  const ptCount = isMobile ? 24000 : 145000;
   const pPos = new Float32Array(ptCount * 3);
   const pRad = new Float32Array(ptCount);
   const pAng = new Float32Array(ptCount);
@@ -376,7 +382,7 @@ function initHeroVortex() {
   // 80% grouped into crisp fragmented concentric dotted arcs with uniform angular spacing
   const arcTarget = Math.floor(ptCount * 0.8);
   let idx = 0;
-  const numArcs = isMobile ? 420 : 1150;
+  const numArcs = isMobile ? 260 : 1150;
   for (let aIdx = 0; aIdx < numArcs && idx < arcTarget; aIdx++) {
     // Distribute rings densely across inner throat, mid disk, bright rim (26..36), and sweeping outer bowl (36..90)
     const u = Math.random();
@@ -484,8 +490,8 @@ function initHeroVortex() {
   ptObj.frustumCulled = false;
   scene.add(ptObj);
 
-  // --- LAYER B: 42,000 SHORT CURVE-HUGGING MOTION-BLUR STREAKS (SEG = 0.045 RAD, QUADRATIC FALLOFF) ---
-  const segCount = isMobile ? 14000 : 42000;
+  // --- LAYER B: SHORT CURVE-HUGGING MOTION-BLUR STREAKS (SEG = 0.045 RAD, QUADRATIC FALLOFF) ---
+  const segCount = isMobile ? 6500 : 42000;
   const sPos = new Float32Array(segCount * 2 * 3);
   const sRad = new Float32Array(segCount * 2);
   const sAng = new Float32Array(segCount * 2);
@@ -566,18 +572,23 @@ function initHeroVortex() {
   segObj.frustumCulled = false;
   scene.add(segObj);
 
-  // --- LAYER C: 180 SMOOTH MODULATED LONG-EXPOSURE CONCENTRIC RINGS (128 SEGS EACH) ---
+  // --- LAYER C: SMOOTH MODULATED LONG-EXPOSURE CONCENTRIC RINGS ---
   const ringRadii = [];
+  const rScale = isMobile ? 0.52 : 1.0;
   // Inner throat (2.2..8.5)
-  for (let i = 0; i < 24; i++) ringRadii.push({ r: 2.2 + (i / 24) * 6.3, amp: 0.14 });
+  const nInner = Math.round(24 * rScale);
+  for (let i = 0; i < nInner; i++) ringRadii.push({ r: 2.2 + (i / nInner) * 6.3, amp: 0.14 });
   // Mid disk (8.5..27)
-  for (let i = 0; i < 66; i++) ringRadii.push({ r: 8.5 + (i / 66) * 18.5, amp: 0.16 });
+  const nMid = Math.round(66 * rScale);
+  for (let i = 0; i < nMid; i++) ringRadii.push({ r: 8.5 + (i / nMid) * 18.5, amp: 0.16 });
   // Bright rim band (27..36.5)
-  for (let i = 0; i < 48; i++) ringRadii.push({ r: 27.0 + (i / 48) * 9.5, amp: 0.24 });
+  const nRim = Math.round(48 * rScale);
+  for (let i = 0; i < nRim; i++) ringRadii.push({ r: 27.0 + (i / nRim) * 9.5, amp: 0.24 });
   // Sweeping outer bowl (37..88)
-  for (let i = 0; i < 44; i++) ringRadii.push({ r: 37.0 + Math.pow(i / 44, 1.1) * 51.0, amp: 0.14 });
+  const nOut = Math.round(44 * rScale);
+  for (let i = 0; i < nOut; i++) ringRadii.push({ r: 37.0 + Math.pow(i / nOut, 1.1) * 51.0, amp: 0.14 });
 
-  const segsPerRing = isMobile ? 72 : 128;
+  const segsPerRing = isMobile ? 48 : 128;
   const totalRingVerts = ringRadii.length * segsPerRing * 2;
   const rPos = new Float32Array(totalRingVerts * 3);
   const rRad = new Float32Array(totalRingVerts);
@@ -657,8 +668,8 @@ function initHeroVortex() {
   ringObj.frustumCulled = false;
   scene.add(ringObj);
 
-  // --- LAYER D: 4,000 DISTANT SPHERICAL BACKGROUND STARS ---
-  const starCount = isMobile ? 1600 : 4000;
+  // --- LAYER D: DISTANT SPHERICAL BACKGROUND STARS ---
+  const starCount = isMobile ? 900 : 4000;
   const stPos = new Float32Array(starCount * 3);
   const stAl = new Float32Array(starCount);
   for (let i = 0; i < starCount; i++) {
@@ -733,8 +744,8 @@ function initHeroVortex() {
     if (trackRect.bottom < -160) return;
 
     const rawP = Math.min(1, Math.max(0, -trackRect.top / scrollable));
-    // Exact Wellspin exponential damping: 1 - exp(-dt * 7)
-    const damp = 1 - Math.exp(-dt * 7.0);
+    // Exact Wellspin exponential damping (slightly snappier on mobile touch inertia)
+    const damp = 1 - Math.exp(-dt * (isMobile ? 9.5 : 7.0));
     lerpedP += (rawP - lerpedP) * damp;
     if (Math.abs(rawP - lerpedP) < 0.0004) lerpedP = rawP;
     smoothMx += (mx - smoothMx) * (1 - Math.exp(-dt * 4.5));
@@ -838,21 +849,26 @@ function initJourneyVortex() {
 
   const isMobile = window.innerWidth < 768;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
-  const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.75);
+  const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.2 : 1.75);
   renderer.setPixelRatio(dpr);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(64, 1, 0.5, 1200);
 
-  function resize() {
+  let lastJW = 0;
+  let lastJH = 0;
+  function resize(force = false) {
     const w = canvas.clientWidth || window.innerWidth;
     const h = canvas.clientHeight || window.innerHeight;
+    if (!force && isMobile && w === lastJW && Math.abs(h - lastJH) < 120) return;
+    lastJW = w;
+    lastJH = h;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   }
-  resize();
-  window.addEventListener("resize", resize);
+  resize(true);
+  window.addEventListener("resize", () => resize(false));
 
   // Curving 3D funnel tube centerline matching Wellspin's journey2.js CONCEPTS['1h']
   const RT = 320.0;
@@ -888,8 +904,8 @@ function initJourneyVortex() {
     uPixelRatio: { value: dpr },
   };
 
-  // --- LAYER 1: 58,000 SPIRALING TUNNEL WALL PINPOINT STARS (FRAGMENTED CIRCULAR ARCS!) ---
-  const ptCount = isMobile ? 20000 : 58000;
+  // --- LAYER 1: SPIRALING TUNNEL WALL PINPOINT STARS (FRAGMENTED CIRCULAR ARCS!) ---
+  const ptCount = isMobile ? 11000 : 58000;
   const pPos = new Float32Array(ptCount * 3);
   const pS = new Float32Array(ptCount);
   const pTheta = new Float32Array(ptCount);
@@ -984,9 +1000,9 @@ function initJourneyVortex() {
   ptsObj.frustumCulled = false;
   scene.add(ptsObj);
 
-  // --- LAYER 2: 120 CURVED TUNNEL RINGS (SILKY LONG-EXPOSURE CONTOUR LINES AROUND THE TUNNEL MOUTH) ---
-  const ringCount = isMobile ? 55 : 120;
-  const segsPerRing = isMobile ? 64 : 96;
+  // --- LAYER 2: CURVED TUNNEL RINGS (SILKY LONG-EXPOSURE CONTOUR LINES AROUND THE TUNNEL MOUTH) ---
+  const ringCount = isMobile ? 36 : 120;
+  const segsPerRing = isMobile ? 44 : 96;
   const rPos = new Float32Array(ringCount * segsPerRing * 2 * 3);
   const rAl = new Float32Array(ringCount * segsPerRing * 2);
   let rv = 0;
@@ -1167,8 +1183,9 @@ window.addEventListener("load", initJourneyVortex);
     if (rect.top > window.innerHeight + 240 || rect.bottom < -240) return;
 
     const target = getScrollProgress();
-    // Responsive silky damping tied directly to scroll up/down
-    currentP += (target - currentP) * 0.14;
+    // Responsive silky damping tied directly to scroll up/down (snappier on mobile touch)
+    const lerpRate = window.innerWidth < 768 ? 0.22 : 0.14;
+    currentP += (target - currentP) * lerpRate;
     if (Math.abs(target - currentP) < 0.0008) currentP = target;
 
     // Closed: -89.5deg (flat shut onto base) <-> Open: -3deg (fully open display)
