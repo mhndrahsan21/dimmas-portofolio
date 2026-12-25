@@ -811,9 +811,9 @@ function initHeroVortex() {
     }
 
     // --- EXACT WELLSPIN RADIAL THROAT-CORE BLOOM -> SEAMLESS PURE WHITE ---
-    // Reaches 100% pure white by e=0.92 so sticky viewport is already solid white BEFORE #works scrolls in (zero seam on iOS/Android!)
-    const coreGlow = smoothstep(0.38, 0.88, e);
-    const whiteout = smoothstep(0.74, 0.92, e);
+    // Reaches 100% pure white by e=0.88 so sticky viewport is already solid white well BEFORE #works enters on ALL iOS & Android browsers
+    const coreGlow = smoothstep(0.36, 0.84, e);
+    const whiteout = smoothstep(0.68, 0.88, e);
 
     if (bloomCore) {
       if (coreGlow > 0.002) {
@@ -848,6 +848,7 @@ function initJourneyVortex() {
   const jBloomCore = document.getElementById("journeyBloomCore");
   const jBloomWhite = document.getElementById("journeyBloomWhite");
   const runwayEl = document.getElementById("journeyExitRunway");
+  const stickyBg = sec?.querySelector(".journey-sticky-bg");
   if (!canvas || !sec || typeof THREE === "undefined") return;
 
   const isMobile = window.innerWidth < 768;
@@ -1107,16 +1108,17 @@ function initJourneyVortex() {
     }
 
     // Smooth radial white core bloom ONLY AFTER FAQ has scrolled out of the reading zone
+    // Uses actual stickyBg height + finishes 100% white at 84% so #contact NEVER peeks underneath on iOS or Android!
     let exitP = 0;
     if (runwayEl) {
       const rRect = runwayEl.getBoundingClientRect();
-      const viewH = window.innerHeight;
-      const startTop = viewH * 0.28;
+      const viewH = stickyBg ? stickyBg.offsetHeight : window.innerHeight;
+      const startTop = viewH * 0.34;
       const endTop = viewH - runwayEl.offsetHeight;
-      exitP = Math.min(1, Math.max(0, (startTop - rRect.top) / Math.max(120, startTop - endTop)));
+      exitP = Math.min(1, Math.max(0, (startTop - rRect.top) / Math.max(140, startTop - endTop)));
     }
-    const glow = smoothstep(0.04, 0.78, exitP);
-    const white = smoothstep(0.56, 0.98, exitP);
+    const glow = smoothstep(0.04, 0.70, exitP);
+    const white = smoothstep(0.42, 0.84, exitP);
     if (jBloomCore) {
       if (glow > 0.002) {
         mouthProj.copy(tubeCenter(S_END)).project(camera);
