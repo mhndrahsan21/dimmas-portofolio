@@ -304,7 +304,7 @@ document.getElementById("langSwitchBtn")?.addEventListener("click", () => {
 
 // 2. EXACT WELLSPIN 3D BOWL + THROAT ACCRETION GALAXY (4-PASS GPU SHADER)
 function bowlSurfaceY(r) {
-  const yf = -9.0 / (r * 0.45 + 0.35);
+  const yf = -9.0 / (r * 0.45 + 0.35) - 5.5 * Math.exp(-r * 0.32);
   const bowl = 36.0 * Math.pow(r / 90.0, 1.6);
   return yf + bowl;
 }
@@ -356,11 +356,11 @@ function initHeroVortex() {
     uPixelRatio: { value: dpr },
   };
 
-  // Shared GLSL surface & lighting helper matching Wellspin's exact upward bowl + dark throat + tunnel reveal
+  // Shared GLSL surface & lighting helper matching Wellspin's exact upward bowl + deeper dark throat tunnel
   const BOWL_GLSL = `
     uniform float uHole;
     float bowlY(float r) {
-      float yf = -9.0 / (r * 0.45 + 0.35);
+      float yf = -9.0 / (r * 0.45 + 0.35) - 5.5 * exp(-r * 0.32);
       float bowl = 36.0 * pow(clamp(r / 90.0, 0.0, 1.5), 1.6);
       return yf + bowl;
     }
@@ -399,9 +399,9 @@ function initHeroVortex() {
     // Distribute rings densely across inner throat, mid disk, bright rim (26..36), and sweeping outer bowl (36..90)
     const u = Math.random();
     let r;
-    if (u < 0.22) {
-      r = 2.2 + Math.pow(Math.random(), 1.15) * 11.5; // inner swirling throat rim
-    } else if (u < 0.56) {
+    if (u < 0.28) {
+      r = 1.15 + Math.pow(Math.random(), 1.2) * 12.5; // deep inner swirling throat tunnel walls
+    } else if (u < 0.58) {
       r = 12.0 + Math.random() * 19.0; // mid disk concentric rings
     } else if (u < 0.78) {
       r = 28.0 + (Math.random() - 0.5) * 9.0; // bright dense rim band around r=32.5
@@ -587,9 +587,9 @@ function initHeroVortex() {
   // --- LAYER C: SMOOTH MODULATED LONG-EXPOSURE CONCENTRIC RINGS ---
   const ringRadii = [];
   const rScale = isMobile ? 0.52 : 1.0;
-  // Inner throat (2.2..8.5)
-  const nInner = Math.round(24 * rScale);
-  for (let i = 0; i < nInner; i++) ringRadii.push({ r: 2.2 + (i / nInner) * 6.3, amp: 0.14 });
+  // Inner throat tunnel (1.15..8.5) — denser walls for deep plunge
+  const nInner = Math.round(36 * rScale);
+  for (let i = 0; i < nInner; i++) ringRadii.push({ r: 1.15 + (i / nInner) * 7.35, amp: 0.16 });
   // Mid disk (8.5..27)
   const nMid = Math.round(66 * rScale);
   for (let i = 0; i < nMid; i++) ringRadii.push({ r: 8.5 + (i / nMid) * 18.5, amp: 0.16 });
@@ -738,7 +738,7 @@ function initHeroVortex() {
   let lerpedP = 0;
   let simTime = 0;
   let lastNow = performance.now();
-  const coreWorld = new THREE.Vector3(0, -10.0, 0);
+  const coreWorld = new THREE.Vector3(0, -16.5, 0);
   const coreProj = new THREE.Vector3();
 
   function animate(now) {
@@ -771,31 +771,31 @@ function initHeroVortex() {
     uniforms.uScroll.value = e;
     uniforms.uHole.value = 1.0 - smoothstep(0.30, 0.70, e);
 
-    // --- EXACT WELLSPIN SPIRAL CAMERA FLIGHT INTO DEEP THROAT TUNNEL (ADAPTIVE FOR PORTRAIT MOBILE!) ---
+    // --- EXACT WELLSPIN DEEP SPIRAL CAMERA FLIGHT INTO THROAT TUNNEL (ADAPTIVE FOR PORTRAIT MOBILE!) ---
     const isPortrait = camera.aspect < 0.85;
     const swayScale = 0.3 + 0.7 * (1.0 - e);
     const radStart = isPortrait ? 52.0 : 47.0;
-    const rad = radStart * Math.pow(Math.max(0, 1.0 - e), 1.15) + 0.5;
-    const ang = 1.5708 + e * 2.6 + smoothMx * 0.055 * swayScale + Math.sin(now * 0.00022) * 0.012;
-    const clearance = ((isPortrait ? 2.4 : 1.7) * (1.0 - e) + 1.0 * e) + smoothMy * 0.85 * swayScale;
-    const camY = Math.max(-7.5, bowlSurfaceY(rad) + clearance);
+    const rad = radStart * Math.pow(Math.max(0, 1.0 - e), 1.25) + 0.45;
+    const ang = 1.5708 + e * 3.4 + smoothMx * 0.055 * swayScale + Math.sin(now * 0.00022) * 0.012;
+    const clearance = ((isPortrait ? 2.4 : 1.7) * (1.0 - e) + 0.85 * e) + smoothMy * 0.85 * swayScale;
+    const camY = Math.max(-11.8, bowlSurfaceY(rad) + clearance);
 
     camera.position.set(Math.cos(ang) * rad, camY, Math.sin(ang) * rad);
 
-    // Smooth lookAt pan from grazing off-center [-15, 2, 0] straight down into throat axis [0, -10, 0]
-    const tt = smoothstep(0.08, 0.80, e);
+    // Smooth lookAt pan from grazing off-center [-15, 2, 0] deep down into throat axis [0, -16.5, 0]
+    const tt = smoothstep(0.08, 0.78, e);
     const baseLookX = isPortrait ? -5.5 : -15.0;
     const lookX = baseLookX * (1.0 - tt);
-    const lookY = 2.0 * (1.0 - tt) + -10.0 * tt;
+    const lookY = 2.0 * (1.0 - tt) + -16.5 * tt;
     camera.lookAt(lookX, lookY, 0);
 
-    // Subtle cinematic banking roll as camera spirals down the throat (up to 0.5 rad)
-    const roll = -smoothMx * 0.025 * swayScale + Math.sin(now * 0.00027) * 0.009 + e * e * 0.5;
+    // Cinematic banking roll as camera spirals deep down the throat (up to 0.62 rad)
+    const roll = -smoothMx * 0.025 * swayScale + Math.sin(now * 0.00027) * 0.009 + e * e * 0.62;
     camera.rotateZ(roll);
 
     // Quadratic FOV widening (adaptive base FOV on portrait mobile so full bowl rim stays framed!)
     const baseFov = isPortrait ? 72.0 : 57.3;
-    const maxFov = isPortrait ? 106.0 : 100.0;
+    const maxFov = isPortrait ? 108.0 : 104.0;
     const targetFov = baseFov + (maxFov - baseFov) * (e * e);
     if (Math.abs(camera.fov - targetFov) > 0.04) {
       camera.fov = targetFov;
@@ -804,7 +804,7 @@ function initHeroVortex() {
 
     // --- EXACT WELLSPIN HERO COPY FLY-THROUGH ZOOM (FLIES PAST CAMERA INTO TUNNEL!) ---
     if (introEl) {
-      const i = Math.min(1, e / 0.5);
+      const i = Math.min(1, e / 0.42);
       const flown = i >= 1;
       introEl.style.visibility = flown ? "hidden" : "visible";
       introEl.style.pointerEvents = i < 0.35 ? "auto" : "none";
@@ -821,10 +821,10 @@ function initHeroVortex() {
       }
     }
 
-    // --- EXACT WELLSPIN RADIAL THROAT-CORE BLOOM -> SEAMLESS PURE WHITE ---
-    // Reaches 100% pure white by e=0.88 so sticky viewport is already solid white well BEFORE #works enters on ALL iOS & Android browsers
-    const coreGlow = smoothstep(0.36, 0.84, e);
-    const whiteout = smoothstep(0.68, 0.88, e);
+    // --- DELAYED DEEP-TUNNEL RADIAL CORE BLOOM -> SEAMLESS PURE WHITE ---
+    // Keeps the full deep starry tunnel dark & visible until e=0.56, finishing 100% pure white by e=0.95 (zero iOS/Android seam)
+    const coreGlow = smoothstep(0.56, 0.92, e);
+    const whiteout = smoothstep(0.82, 0.95, e);
 
     if (bloomCore) {
       if (coreGlow > 0.002) {

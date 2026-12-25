@@ -616,7 +616,7 @@ body {
 
 .hero-scroll-track {
   position: relative;
-  height: 310vh;
+  height: 390vh;
   background: #040507;
 }
 
@@ -3238,10 +3238,10 @@ body {
     letter-spacing: 0.1em;
   }
 
-  /* Hero mobile portrait proportions — full lvh coverage so iOS Safari never shows a bottom white strip */
+  /* Hero mobile portrait proportions — full lvh coverage & deeper tunnel runway */
   .hero-scroll-track {
-    height: 275vh;
-    height: 275lvh;
+    height: 340vh;
+    height: 340lvh;
   }
 
   .hero-stage-intro {
