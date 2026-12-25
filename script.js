@@ -31,10 +31,22 @@ const translations = {
     "v4.scopeNote": "Saudi Arabia (1 Tahun) &bull; Pilgrim Hospitality, Logistik Lapangan, &amp; 7 Dokumentasi Asli HD.",
     "v5.lead": "<strong>TRIMME App</strong> — studi kasus analisis sistem &amp; UI/UX booking antrean barbershop end-to-end dari riset, BPMN, ERD hingga prototipe.",
     "v5.scopeNote": "S1 Sistem Informasi &bull; User Research, BPO/BPMN, Database ERD, &amp; Figma UI/UX Prototype.",
-    "sw.t0": "Business & Sales",
-    "sw.t1": "UI/UX & ISAD",
-    "sw.t2": "Umrah & Arabic",
-    "sw.t3": "Languages & Values",
+    "prof.heading": "Berpikir terstruktur seperti analis sistem, bergerak sigap seperti praktisi lapangan.",
+    "prof.lead": "Saya adalah mahasiswa semester 6 S1 Sistem Informasi yang tumbuh di lingkungan usaha nyata dan pengalaman pelayanan internasional. Kombinasi latar belakang akademik, kedisiplinan menghafal Al-Qur'an, dan kebiasaan berinteraksi langsung dengan banyak karakter orang membentuk cara kerja saya: tenang, komunikatif, dan berorientasi pada solusi.",
+    "str.t1": "Komunikasi & Persuasi",
+    "str.d1": "Terbiasa berkomunikasi langsung, bernegosiasi, dan membangun kepercayaan pelanggan dengan pendekatan yang jujur dan empatik.",
+    "str.t2": "Berpikir Analitis & Sistematis",
+    "str.d2": "Mampu memetakan masalah operasional menjadi alur kerja yang jelas, rapi, dan mudah dijalankan oleh tim maupun sistem digital.",
+    "str.t3": "Adaptif & Tangguh di Lapangan",
+    "str.d3": "Teruji menjaga ketenangan di situasi dinamis lintas budaya, cepat belajar hal baru, dan siap bekerja kolaboratif dalam tim.",
+    "str.t4": "Disiplin & Multibahasa",
+    "str.d4": "Latar belakang Tahfidz Al-Qur'an membentuk integritas serta konsistensi, didukung penguasaan Bahasa Indonesia, Arab, dan Inggris.",
+    "pf.eduLbl": "PENDIDIKAN",
+    "pf.eduVal": "S1 Sistem Informasi (Sem. 6)",
+    "pf.langLbl": "BAHASA",
+    "pf.statLbl": "STATUS",
+    "pf.statVal": "Terbuka untuk Magang",
+    "pf.cvBtn": "Lihat CV &rarr;",
     "exp.heading": "Dari analisis sistem hingga eksekusi pemasaran di lapangan.",
     "c1.title": "UI/UX, Coding & System Analysis",
     "c1.sub": "Pondasi teknis S1 Sistem Informasi untuk merancang produk digital dan proses bisnis yang terstruktur.",
@@ -101,10 +113,22 @@ const translations = {
     "v4.scopeNote": "Saudi Arabia (1 Year) &bull; Pilgrim Hospitality, Field Logistics, &amp; 7 Real HD Field Docs.",
     "v5.lead": "<strong>TRIMME App</strong> — end-to-end barbershop booking &amp; queue system case study from user research, BPMN, and ERD to Figma UI/UX.",
     "v5.scopeNote": "B.Sc. Information Systems &bull; User Research, BPO/BPMN, Database ERD, &amp; Interactive Prototype.",
-    "sw.t0": "Business & Sales",
-    "sw.t1": "UI/UX & ISAD",
-    "sw.t2": "Umrah & Arabic",
-    "sw.t3": "Languages & Values",
+    "prof.heading": "Structured like a systems analyst, agile like a field operator.",
+    "prof.lead": "I am a 6th-semester Information Systems undergraduate shaped by hands-on business environments and international hospitality. Combining academic rigor, the discipline of Qur'an memorization, and daily people-facing experience defines how I work: calm, communicative, and solution-driven.",
+    "str.t1": "Communication & Persuasion",
+    "str.d1": "Experienced in direct buyer conversations, negotiation, and building lasting trust through honest, empathetic communication.",
+    "str.t2": "Analytical & Systems Thinking",
+    "str.d2": "Skilled at breaking down operational bottlenecks into clear, structured workflows ready for teams and digital systems.",
+    "str.t3": "Field Resilience & Adaptability",
+    "str.d3": "Proven composure in fast-moving, cross-cultural environments — a quick learner who thrives in collaborative teams.",
+    "str.t4": "Discipline & Multilingual",
+    "str.d4": "Grounded by a Tahfidz Al-Qur'an background that instills integrity and consistency, fluent in Indonesian, Arabic, and working English.",
+    "pf.eduLbl": "EDUCATION",
+    "pf.eduVal": "B.Sc. Information Systems (Sem. 6)",
+    "pf.langLbl": "LANGUAGES",
+    "pf.statLbl": "AVAILABILITY",
+    "pf.statVal": "Open for Internship",
+    "pf.cvBtn": "View CV &rarr;",
     "exp.heading": "From system analysis to real-world marketing execution.",
     "c1.title": "UI/UX, Coding & System Analysis",
     "c1.sub": "B.Sc. Information Systems technical foundation for crafting digital products and structured business workflows.",
@@ -226,7 +250,6 @@ function applyLanguage(lang) {
   });
   const langBtn = document.getElementById("langSwitchBtn");
   if (langBtn) langBtn.textContent = lang.toUpperCase();
-  renderSwitcherSlide(activeSlide, false);
 }
 
 document.getElementById("langSwitchBtn")?.addEventListener("click", () => {
@@ -1330,6 +1353,7 @@ profileSection?.addEventListener("mouseleave", () => {
 });
 
 function renderSwitcherSlide(idx, animate = true) {
+  if (!document.getElementById("switcherCounter")) return;
   activeSlide = (idx + switcherSlides.length) % switcherSlides.length;
   const slide = switcherSlides[activeSlide];
   const data = slide[currentLang] || slide.id;
@@ -1422,7 +1446,7 @@ function closeCvModal() {
   cvModal.classList.remove("open");
   cvModal.setAttribute("aria-hidden", "true");
 }
-["openCvBtnDrawer", "openCvBtnHero", "openCvBtnFooter"].forEach((id) => {
+["openCvBtnDrawer", "openCvBtnHero", "openCvBtnProfile", "openCvBtnFooter"].forEach((id) => {
   document.getElementById(id)?.addEventListener("click", openCvModal);
 });
 ["closeCvBtn", "closeCvBtnFooter"].forEach((id) => {

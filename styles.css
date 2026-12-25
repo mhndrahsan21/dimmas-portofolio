@@ -1238,10 +1238,134 @@ body {
   color: #71717a;
 }
 
-/* CHAPTER 3: PROFILE & STRENGTHS SWITCHER (WELLSPIN STYLE + PIXEL SHUTTER) */
+/* CHAPTER 3: PERSONAL PROFILE & CORE STRENGTHS (CLEAN EDITORIAL) */
 .profile-switcher-section {
-  padding: 96px 0 120px;
-  border-top: 1px solid var(--border-light);
+  padding: 96px 0 116px;
+}
+
+.profile-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(9, 9, 11, 0.14);
+  margin-bottom: 44px;
+}
+
+.profile-editorial-grid {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.profile-left-col {
+  position: sticky;
+  top: 96px;
+}
+
+.profile-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-bio-heading {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.65rem, 2.9vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.profile-bio-lead {
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--ink-muted);
+}
+
+.strengths-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.strength-card {
+  background: #f4f4f6;
+  border: 1px solid rgba(9, 9, 11, 0.07);
+  border-radius: 16px;
+  padding: 22px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.28s var(--ease), border-color 0.25s ease, box-shadow 0.28s var(--ease);
+}
+
+.strength-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(9, 9, 11, 0.16);
+  box-shadow: 0 14px 32px rgba(9, 9, 11, 0.06);
+}
+
+.strength-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: 0.08em;
+}
+
+.strength-card h3 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.04rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.strength-card p {
+  font-size: 0.88rem;
+  line-height: 1.56;
+  color: var(--ink-muted);
+}
+
+.profile-facts-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 22px;
+  margin-top: 6px;
+  border-top: 1px solid rgba(9, 9, 11, 0.1);
+}
+
+.pf-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pf-lbl {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.pf-item strong {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pf-cv-btn {
+  margin-left: auto;
 }
 
 .switcher-header {
@@ -2883,10 +3007,15 @@ body {
 @media (max-width: 960px) {
   .works-intro-grid,
   .stack-card-inner,
-  .switcher-stage,
+  .profile-editorial-grid,
   .carbon-grid,
   .ef-row {
     grid-template-columns: 1fr;
+  }
+
+  .profile-left-col {
+    position: relative;
+    top: 0;
   }
 
   .works-intro-right {
@@ -3099,8 +3228,29 @@ body {
     gap: 26px;
   }
 
+  .profile-switcher-section {
+    padding: 72px 0 84px;
+  }
+
+  .profile-editorial-grid {
+    gap: 28px;
+  }
+
+  .strengths-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .profile-facts-bar {
+    gap: 14px;
+  }
+
+  .pf-cv-btn {
+    margin-left: 0;
+  }
+
   .sw-portrait-box {
-    height: 340px;
+    height: 360px;
     border-radius: 20px;
   }
 

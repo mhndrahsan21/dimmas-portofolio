@@ -268,56 +268,76 @@
       </div>
     </section>
 
-    <!-- CHAPTER 3: LIGHT PROFILE & STRENGTHS SWITCHER (WELLSPIN TESTIMONIAL-STYLE + PIXEL SHUTTER) -->
+    <!-- CHAPTER 3: PERSONAL PROFILE & CORE STRENGTHS (CLEAN EDITORIAL — ZERO PROJECT REPETITION) -->
     <section id="profile" class="chapter-light profile-switcher-section" data-nav-theme="light">
       <div class="container">
-        <div class="switcher-header reveal">
-          <div class="eyebrow-row">
+        <div class="profile-top-bar reveal">
+          <div class="eyebrow-row" style="margin-bottom:0">
             <span class="red-square"></span>
             <span class="mono-eyebrow">PROFILE &amp; STRENGTHS</span>
           </div>
-          <div class="switcher-controls">
-            <span class="switcher-counter" id="switcherCounter">1/4</span>
-            <button type="button" class="sw-arrow" id="swPrev" aria-label="Previous">&larr;</button>
-            <button type="button" class="sw-arrow" id="swNext" aria-label="Next">&rarr;</button>
-          </div>
+          <span class="mono-eyebrow">ABOUT ME &bull; PERSONAL TRAITS</span>
         </div>
 
-        <!-- 4-Column Tab Strip with Red Active Progress Line -->
-        <div class="switcher-tabs" role="tablist">
-          <button type="button" class="sw-tab active" data-idx="0"><span class="sw-tab-num">01</span> <span data-i18n="sw.t0">Business &amp; Sales</span></button>
-          <button type="button" class="sw-tab" data-idx="1"><span class="sw-tab-num">02</span> <span data-i18n="sw.t1">UI/UX &amp; ISAD</span></button>
-          <button type="button" class="sw-tab" data-idx="2"><span class="sw-tab-num">03</span> <span data-i18n="sw.t2">Umrah &amp; Arabic</span></button>
-          <button type="button" class="sw-tab" data-idx="3"><span class="sw-tab-num">04</span> <span data-i18n="sw.t3">Languages &amp; Values</span></button>
-        </div>
-
-        <!-- Dynamic Per-Tab Visual (Pixel Shutter Reveal) + Editorial Pull Statement -->
-        <div class="switcher-stage reveal">
-          <div class="sw-portrait-box">
-            <img src="images/profile-hd.jpg" alt="Dimmas Ahsan Mahendra" class="sw-portrait-img" id="swPortraitImg" />
-            <div class="pixel-shutter" id="pixelShutter" aria-hidden="true"></div>
-            <div class="sw-lang-card" id="swLangCard" hidden>
-              <div class="sw-lang-row"><span>Bahasa Indonesia</span><em>Native</em></div>
-              <div class="sw-lang-bar"><i style="width: 100%"></i></div>
-              <div class="sw-lang-row"><span>العربية &bull; Arabic</span><em>Fluent</em></div>
-              <div class="sw-lang-bar"><i style="width: 90%"></i></div>
-              <div class="sw-lang-row"><span>English</span><em>Working</em></div>
-              <div class="sw-lang-bar"><i style="width: 78%"></i></div>
-            </div>
-            <div class="sw-portrait-caption" id="swCaptionBox">
-              <strong id="swCapTitle">Business &amp; Systems</strong>
-              <span id="swCapSub">3 Family Ventures &bull; Direct Negotiation</span>
+        <div class="profile-editorial-grid reveal">
+          <!-- Left: Natural Personal Portrait + Quick Language/Status Strip -->
+          <div class="profile-left-col">
+            <div class="sw-portrait-box">
+              <img src="images/profile-hd.jpg" alt="Dimmas Ahsan Mahendra" class="sw-portrait-img" />
+              <div class="sw-portrait-caption">
+                <strong>S1 Sistem Informasi &bull; Semester 6</strong>
+                <span>Indonesia (Native) &bull; العربية (Fluent) &bull; English</span>
+              </div>
             </div>
           </div>
 
-          <div class="sw-copy-box" id="swCopyBox">
-            <span class="sw-bg-num" id="swBgNum" aria-hidden="true">01</span>
-            <div class="sw-badge-row">
-              <span class="sw-kicker" id="swKicker">// ENTREPRENEURIAL MINDSET</span>
+          <!-- Right: Personal Bio + 2x2 Core Strengths Grid + Quick Facts -->
+          <div class="profile-right-col">
+            <h2 class="profile-bio-heading" data-i18n="prof.heading">
+              Berpikir terstruktur seperti analis sistem, bergerak sigap seperti praktisi lapangan.
+            </h2>
+            <p class="profile-bio-lead" data-i18n="prof.lead">
+              Saya adalah mahasiswa semester 6 S1 Sistem Informasi yang tumbuh di lingkungan usaha nyata dan pengalaman pelayanan internasional. Kombinasi latar belakang akademik, kedisiplinan menghafal Al-Qur'an, dan kebiasaan berinteraksi langsung dengan banyak karakter orang membentuk cara kerja saya: tenang, komunikatif, dan berorientasi pada solusi.
+            </p>
+
+            <div class="strengths-grid">
+              <div class="strength-card">
+                <span class="strength-num">01</span>
+                <h3 data-i18n="str.t1">Komunikasi &amp; Persuasi</h3>
+                <p data-i18n="str.d1">Terbiasa berkomunikasi langsung, bernegosiasi, dan membangun kepercayaan pelanggan dengan pendekatan yang jujur dan empatik.</p>
+              </div>
+              <div class="strength-card">
+                <span class="strength-num">02</span>
+                <h3 data-i18n="str.t2">Berpikir Analitis &amp; Sistematis</h3>
+                <p data-i18n="str.d2">Mampu memetakan masalah operasional menjadi alur kerja yang jelas, rapi, dan mudah dijalankan oleh tim maupun sistem digital.</p>
+              </div>
+              <div class="strength-card">
+                <span class="strength-num">03</span>
+                <h3 data-i18n="str.t3">Adaptif &amp; Tangguh di Lapangan</h3>
+                <p data-i18n="str.d3">Teruji menjaga ketenangan di situasi dinamis lintas budaya, cepat belajar hal baru, dan siap bekerja kolaboratif dalam tim.</p>
+              </div>
+              <div class="strength-card">
+                <span class="strength-num">04</span>
+                <h3 data-i18n="str.t4">Disiplin &amp; Multibahasa</h3>
+                <p data-i18n="str.d4">Latar belakang Tahfidz Al-Qur'an membentuk integritas serta konsistensi, didukung penguasaan Bahasa Indonesia, Arab, dan Inggris.</p>
+              </div>
             </div>
-            <blockquote class="sw-quote" id="swQuote"></blockquote>
-            <p class="sw-detail" id="swDetail"></p>
-            <div class="sw-pills" id="swPills"></div>
+
+            <div class="profile-facts-bar">
+              <div class="pf-item">
+                <span class="pf-lbl" data-i18n="pf.eduLbl">PENDIDIKAN</span>
+                <strong data-i18n="pf.eduVal">S1 Sistem Informasi (Sem. 6)</strong>
+              </div>
+              <div class="pf-item">
+                <span class="pf-lbl" data-i18n="pf.langLbl">BAHASA</span>
+                <strong>ID &bull; AR &bull; EN</strong>
+              </div>
+              <div class="pf-item">
+                <span class="pf-lbl" data-i18n="pf.statLbl">STATUS</span>
+                <strong data-i18n="pf.statVal">Terbuka untuk Magang</strong>
+              </div>
+              <button type="button" class="btn-case pf-cv-btn" id="openCvBtnProfile" data-i18n="pf.cvBtn">Lihat CV &rarr;</button>
+            </div>
           </div>
         </div>
       </div>
