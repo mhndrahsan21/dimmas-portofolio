@@ -1538,39 +1538,41 @@ const ventureDetails = {
   trimme: {
     id: {
       badge: "UI/UX & ISAD",
-      role: "Final Project • Sistem Informasi",
-      title: "TRIMME — Barbershop Booking & Queue System",
+      role: "Final Project • S1 Sistem Informasi",
+      title: "TRIMME — Digital Barbershop Ecosystem",
       summary:
-        "Studi kasus perancangan sistem informasi dan UI/UX untuk aplikasi pemesanan & manajemen antrean barbershop, dari riset pengguna hingga prototipe antarmuka.",
+        "Perancangan ekosistem barbershop digital multi-outlet end-to-end: menghilangkan antrean fisik dan bentrok jadwal lewat reservasi online berbasis QR E-Ticket, Grooming Notes lintas cabang, serta CRM otomatis.",
       highlights: [
-        { val: "User Research", lbl: "Interview & Kuesioner" },
-        { val: "BPO & ERD", lbl: "Analisis Sistem" },
-        { val: "5+ Screens", lbl: "UI/UX Prototype" },
+        { val: "9 Entitas 3NF", lbl: "ERD & Normalisasi" },
+        { val: "5 Layar Figma", lbl: "Customer Mobile UI" },
+        { val: "4 Aktor • 3 Layer", lbl: "Arsitektur Sistem" },
       ],
       listTitle: "Ruang Lingkup & Hasil Kerja",
       bullets: [
-        "Melakukan riset pengguna melalui kuesioner dan wawancara untuk memetakan masalah antrean barbershop.",
-        "Menyusun Business Process Overview (BPO), Flowchart, Use Case, serta ERD & Normalisasi database.",
-        "Merancang layar utama: Login OTP, Booking Jadwal, Barber Queue real-time, Digital E-Ticket, dan Rating & Feedback.",
+        "Analisis bisnis lengkap: Business Model Operation (BPO), Flowchart Operasional, Fishbone (Ishikawa), Event Table (5 peristiwa), & Use Case Diagram (4 aktor).",
+        "Pemodelan sistem 3 lapis (View – Domain – Data Access): Domain Model, Updated Design Class Diagram, Three-Layer Sequence, Communication, & Package Diagram.",
+        "Perancangan basis data relasional (Normalisasi UNF → 3NF, ERD Crow's Foot 9 entitas, & aturan Referential Integrity).",
+        "Desain 5 layar prototipe Figma Customer App (Home, Booking, QR E-Ticket, Visit History, Profile VIP) serta 3 laporan output (E-Receipt, Komisi Barber 40%, Tiket Keluhan CRM otomatis saat rating ≤ 3★).",
       ],
       waText: "Halo Dimmas, saya tertarik dengan studi kasus UI/UX & System Analysis TRIMME App Anda.",
     },
     en: {
       badge: "UI/UX & ISAD",
-      role: "Final Project • Information Systems",
-      title: "TRIMME — Barbershop Booking & Queue System",
+      role: "Final Project • B.Sc. Information Systems",
+      title: "TRIMME — Digital Barbershop Ecosystem",
       summary:
-        "End-to-end Information Systems & UI/UX case study for a barbershop booking and queue management app, from user research to interactive UI prototypes.",
+        "End-to-end multi-outlet digital barbershop ecosystem eliminating physical queues and scheduling conflicts through real-time QR E-Ticket booking, cross-branch Grooming Notes, and automated CRM escalation.",
       highlights: [
-        { val: "User Research", lbl: "Surveys & Interviews" },
-        { val: "BPO & ERD", lbl: "System Analysis" },
-        { val: "5+ Screens", lbl: "UI/UX Prototype" },
+        { val: "9 Entities (3NF)", lbl: "ERD & Normalization" },
+        { val: "5 Figma Screens", lbl: "Customer Mobile UI" },
+        { val: "4 Actors • 3-Layer", lbl: "System Architecture" },
       ],
       listTitle: "Scope & Deliverables",
       bullets: [
-        "Conducted user research via surveys and interviews to identify barbershop queueing pain points.",
-        "Designed Business Process Overview (BPO), Flowcharts, Use Cases, and normalized ERD specifications.",
-        "Crafted core UI/UX flows: OTP Login, Appointment Booking, Live Barber Queue, Digital E-Ticket, and Rating & Feedback.",
+        "Full business analysis: Business Model Operation (BPO), Operational Flowcharts, Fishbone (Ishikawa), Event Table (5 events), & 4-Actor Use Case Diagram.",
+        "3-Layer Object-Oriented Design (View – Domain – Data Access): Domain Model, Updated Design Class Diagram, Three-Layer Sequence, Communication, & Package Diagrams.",
+        "Relational database engineering: UNF → 3NF Normalization, 9-entity Crow's Foot ERD, and Referential Integrity rules.",
+        "5-screen Figma Customer Mobile App (Home, Booking, QR E-Ticket, Visit History, Gold VIP Profile) plus 3 system reports (E-Receipt, 40% Barber Commission, auto-triggered CRM Complaint Tickets for ratings ≤ 3★).",
       ],
       waText: "Hello Dimmas, I would like to discuss your TRIMME App UI/UX & System Analysis case study.",
     },
@@ -1598,6 +1600,8 @@ const ventureGalleries = {
     hint: { id: "Klik gambar untuk perbesar HD", en: "Click any screen for HD view" },
     figmaUrl: "https://www.figma.com/design/G2fZ3qG6oHH3yCVhL8MFIE?node-id=17-2",
     figmaLabel: { id: "Buka Desain Figma ↗", en: "Open Figma Prototype ↗" },
+    deckUrl: "docs/TRIMME-Presentation-Deck.pdf",
+    deckLabel: { id: "Slide Deck (22 Hal. PDF) ↗", en: "Slide Deck (22-Page PDF) ↗" },
     photos: [
       { src: "images/trimme/trimme-queue.png", cap: { id: "Antrean Barber Real-Time (UI)", en: "Real-Time Barber Queue (UI)" } },
       { src: "images/trimme/trimme-otp.png", cap: { id: "Autentikasi & Login OTP (UI)", en: "Auth & OTP Verification (UI)" } },
@@ -1691,13 +1695,20 @@ function openVentureModal(key) {
           </button>`
         )
         .join("");
-      const figmaBtnHtml = gal.figmaUrl
-        ? `<a href="${gal.figmaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-dark-solid" style="padding:8px 16px;font-size:0.78rem">${gal.figmaLabel[lang]}</a>`
+      const actionLinks = [];
+      if (gal.figmaUrl) {
+        actionLinks.push(`<a href="${gal.figmaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-dark-solid" style="padding:8px 14px;font-size:0.76rem">${gal.figmaLabel[lang]}</a>`);
+      }
+      if (gal.deckUrl) {
+        actionLinks.push(`<a href="${gal.deckUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-light-pill" style="padding:8px 14px;font-size:0.76rem">${gal.deckLabel[lang]}</a>`);
+      }
+      const rightHeaderHtml = actionLinks.length
+        ? `<div style="display:flex;flex-wrap:wrap;gap:8px">${actionLinks.join("")}</div>`
         : `<span class="vg-hint">${gal.hint[lang]}</span>`;
       ventureGallerySection.innerHTML = `
-        <div class="vg-header">
+        <div class="vg-header" style="flex-wrap:wrap;align-items:center">
           <h4 class="venture-subhead" style="padding-top:0">${gal.title[lang]}</h4>
-          ${figmaBtnHtml}
+          ${rightHeaderHtml}
         </div>
         ${videosHtml ? `<div class="vg-editorial-row vg-row-3">${videosHtml}</div>` : ""}
         ${photosHtml ? `<div class="vg-editorial-row vg-row-4">${photosHtml}</div>` : ""}
