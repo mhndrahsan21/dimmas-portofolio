@@ -1371,7 +1371,7 @@ const ventureVideos = {
   kost: { src: "videos/kost.mp4", poster: "images/bg-kost.jpg", tag: "// RESIDENTIAL • KOST ENDANG SUPRAPTI" },
   meat: { src: "videos/meat.mp4", poster: "images/bg-meat.jpg", tag: "// FRESH SUPPLY • RUMINI MEAT SUPPLY" },
   umrah: { src: "videos/umrah.mp4", poster: "images/saudi/saudi-handling.jpg", tag: "// TAWAF • MASJIDIL HARAM, MAKKAH" },
-  trimme: { src: "videos/trimme.mp4", poster: "images/bg-trimme.jpg", tag: "// UI/UX & SYSTEM ANALYSIS • TRIMME APP" },
+  trimme: { src: "videos/trimme.mp4", poster: "images/trimme/trimme-showcase.png", tag: "// UI/UX & SYSTEM ANALYSIS • TRIMME APP" },
 };
 
 const ventureDetails = {
@@ -1593,6 +1593,18 @@ const ventureGalleries = {
       { src: "images/saudi/saudi-team.jpg", cap: { id: "Tim Handling & Muthawwif", en: "Handling Team & Muthawwif" } },
     ],
   },
+  trimme: {
+    title: { id: "Kurasi UI/UX & Diagram Sistem — TRIMME App", en: "Curated UI/UX & System Artifacts — TRIMME App" },
+    hint: { id: "Klik gambar untuk perbesar HD", en: "Click any screen for HD view" },
+    figmaUrl: "https://www.figma.com/design/G2fZ3qG6oHH3yCVhL8MFIE?node-id=17-2",
+    figmaLabel: { id: "Buka Desain Figma ↗", en: "Open Figma Prototype ↗" },
+    photos: [
+      { src: "images/trimme/trimme-queue.png", cap: { id: "Antrean Barber Real-Time (UI)", en: "Real-Time Barber Queue (UI)" } },
+      { src: "images/trimme/trimme-otp.png", cap: { id: "Autentikasi & Login OTP (UI)", en: "Auth & OTP Verification (UI)" } },
+      { src: "images/trimme/trimme-rating.png", cap: { id: "Rating & Eskalasi CRM (UI)", en: "Rating & CRM Escalation (UI)" } },
+      { src: "images/trimme/trimme-usecase.png", cap: { id: "Use Case Diagram (4 Aktor)", en: "Use Case Diagram (4 Actors)" } },
+    ],
+  },
 };
 
 const ventureModal = document.getElementById("ventureModal");
@@ -1679,10 +1691,13 @@ function openVentureModal(key) {
           </button>`
         )
         .join("");
+      const figmaBtnHtml = gal.figmaUrl
+        ? `<a href="${gal.figmaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-dark-solid" style="padding:8px 16px;font-size:0.78rem">${gal.figmaLabel[lang]}</a>`
+        : `<span class="vg-hint">${gal.hint[lang]}</span>`;
       ventureGallerySection.innerHTML = `
         <div class="vg-header">
           <h4 class="venture-subhead" style="padding-top:0">${gal.title[lang]}</h4>
-          <span class="vg-hint">${gal.hint[lang]}</span>
+          ${figmaBtnHtml}
         </div>
         ${videosHtml ? `<div class="vg-editorial-row vg-row-3">${videosHtml}</div>` : ""}
         ${photosHtml ? `<div class="vg-editorial-row vg-row-4">${photosHtml}</div>` : ""}
